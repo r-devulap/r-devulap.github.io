@@ -2,7 +2,14 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Raghuveer Devulapalli</title>
-<meta name="description" content="Senior Staff Software Engineer at IBM, creator of x86-simd-sort and NumPy maintainer. SIMD and CPU performance work, with links to the code.">
+<meta name="description" content="Senior Staff Software Engineer at IBM and SIMD lead for JVector, creator of x86-simd-sort and NumPy maintainer. CPU performance work, with links to the code.">
+<link rel="canonical" href="https://r-devulap.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://r-devulap.github.io/">
+<meta property="og:title" content="Raghuveer Devulapalli: SIMD and CPU performance">
+<meta property="og:description" content="SIMD lead for JVector at IBM, creator of x86-simd-sort and NumPy maintainer. Measured speedups, with links to the code.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23075a60'/%3E%3Cpath d='M6 26v-6h4v6zM12 26V16h4v10zM18 26V11h4v15zM24 26V6h4v20z' fill='%23ffd23f'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1819);--ink:light-dark(#102324,#e6f0ef);--soft:light-dark(#4a5f60,#a5b9b8);--line:light-dark(#c9d6d5,#2b4243);--hero:light-dark(#075a60,#063f44);--tint:light-dark(#ffe9a8,#3a3212);--hot:light-dark(#c73a28,#ff8a75);--link:light-dark(#075a60,#7fd3d0)}
@@ -20,117 +27,772 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffd23f;outline-offset:3p
 
 <style>
 .hero{background:var(--hero);color:#fff;padding-top:14px;padding-bottom:32px}.hero a{color:#fff}
-nav{display:flex;flex-wrap:wrap;gap:0 22px;margin-bottom:clamp(20px,4vw,48px)}nav a{padding:10px 0;text-decoration:none;font-weight:600;font-size:16px}nav a:hover{text-decoration:underline}
+nav{display:flex;flex-wrap:wrap;gap:0 22px;margin-bottom:clamp(20px,4vw,48px)}nav a{padding:10px 0;text-decoration:none;font-weight:600;font-size:16px}nav a:hover{text-decoration:underline}nav .cv{order:1;margin-left:auto;padding:10px 18px;border-radius:6px;background:#ffd23f;color:#102324}nav .cv:hover{background:#ffe27a}@media(max-width:760px){nav .cv{order:-1;margin:0 40% 6px 0;white-space:nowrap}}
 .hero h1{font-size:clamp(34px,5.4vw,52px)}.lead{font-size:clamp(18px,2vw,21px);margin-top:14px;max-width:60ch}
 .go{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:14px}.go a{padding:8px 0;font-weight:600;overflow-wrap:anywhere}
-#net{display:block;width:100%;height:clamp(250px,36vw,370px);margin-top:18px}
-.cap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:10px}.cap p{font-size:15px}
+[hidden]{display:none!important}header.hero{padding-bottom:22px}#merge{padding-top:0}#merge #net{margin-top:0}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,.3)}.pick label{flex:1 1 100%;font-weight:600;font-size:clamp(18px,2vw,21px);line-height:1.35}.pick label span{font-weight:400}
+.pick select{flex:0 1 430px;min-height:46px;padding:0 44px 0 14px;font:600 17px Figtree,system-ui,sans-serif;color:#102324;background:#ffd23f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23102324' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat right 16px center;border:0;border-radius:6px;appearance:none;cursor:pointer;text-overflow:ellipsis}.pick option{background:#fff;color:#102324}.pick select:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:600px){.pick select{flex-basis:100%}}
+#net{display:block;width:100%;height:clamp(370px,42vw,480px);margin-top:20px}
+#say{margin-top:12px;font-weight:600;min-height:1.55em}@media(max-width:700px){#say{min-height:4.65em}}
+.cap{display:flex;gap:14px;align-items:center;margin-top:8px}.cap button{flex:none}.cap input{flex:1 1 60px;height:44px;margin:0;accent-color:#ffd23f}#play{min-width:84px}#merge .sorts{grid-template-columns:repeat(3,auto);border-color:#fff;margin-bottom:0}#merge .sorts button{color:#fff}#merge .sorts button:hover{background:rgba(255,255,255,.15)}#merge .sorts button[aria-pressed=true]{background:#fff;color:#102324}#merge #sintro{font-size:17px;margin:14px 0 18px;max-width:78ch}#merge code{background:rgba(255,255,255,.13);padding:2px 6px;border-radius:4px}#merge table code{background:none;padding:0}
+.strips{display:grid;gap:14px;margin-top:16px}.strips:empty{display:none}#sarr{margin:0 0 22px}.strips p{font-size:15px;font-weight:600;margin-bottom:5px;max-width:none}.strips div div{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;transition:opacity .3s}.strips i{font-style:normal;font-weight:600;text-align:center;border-radius:3px;color:#102324;line-height:28px;font-variant-numeric:tabular-nums}.strips small{display:block;text-align:center;font-size:13px;line-height:1.5;color:#fff}
+@media(max-width:600px){#merge .sorts{display:grid;grid-template-columns:repeat(3,1fr)}#merge .sorts button{padding:8px 4px}#merge code{white-space:nowrap}.strips div div{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.uses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 52px;margin-top:26px;padding-top:24px;border-top:1px solid rgba(255,255,255,.3)}.uses p{margin-top:8px}.uses dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 18px;margin-top:14px}.uses table{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}.uses th,.uses td{padding:7px 0;border-bottom:1px solid rgba(255,255,255,.22);text-align:left;font-weight:400}.uses td{text-align:right;font-weight:800;white-space:nowrap;padding-left:12px}.uses code{font-size:.95em}@media(max-width:760px){.uses{grid-template-columns:minmax(0,1fr)}}
+.how{font-size:15px;margin-top:10px;max-width:80ch}
 button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:6px;background:#ffd23f;color:#102324;cursor:pointer}button:hover{background:#ffe27a}
 </style>
 <header class="band hero"><div class="in">
-<nav aria-label="Sections"><a href="#results">Results</a><a href="#projects">Open source</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Sections"><a href="#results">Results</a><a href="#projects">Open source</a><a href="#experience">Experience</a><a href="#demos">Demos</a><a href="#publications">Publications</a><a href="#education">Education</a><a href="#contact">Contact</a><a class="cv" href="Raghuveer-Devulapalli-CV.pdf" download>Download CV (PDF)</a></nav>
 <h1>Raghuveer Devulapalli</h1>
-<p class="lead">I make databases, AI and scientific software run faster on modern CPUs. Senior Staff Software Engineer at IBM, creator of x86-simd-sort and NumPy maintainer.</p>
+<p class="lead">I make databases, AI and scientific software run faster on modern CPUs. Senior Staff Software Engineer at IBM and SIMD lead for JVector, creator of x86-simd-sort and NumPy maintainer. Winner of the 2021 Intel Achievement Award, Intel's top individual honor. Ph.D. from the University of Minnesota and B.Tech. from IIT Kharagpur.</p>
 <div class="go"><a href="https://github.com/r-devulap">GitHub</a><a href="https://www.linkedin.com/in/raghuveer-devulapalli-27685917/">LinkedIn</a><a href="mailto:devulapalli.raghuveer@gmail.com">devulapalli.raghuveer@gmail.com</a></div>
-<svg id="net" role="img" aria-label="Eight numbers enter a sorting network on the left and leave in order on the right"></svg>
-<div class="cap"><p>A sorting network: 19 compare-and-swaps in 6 steps, whatever the input. With no branches to predict, each step suits SIMD min and max instructions.</p><button id="mix" type="button">Shuffle the input</button></div>
+<div class="hl"><div><b><small>about </small>16x</b><span>faster <a href="https://github.com/numpy/numpy/pull/22315">16-bit sorting in NumPy</a>, with AVX-512</span></div><div><b>57%</b><span>less JVector index build time from <a href="https://github.com/datastax/jvector/pull/681">removing lock contention</a></span></div><div><b>3x</b><span>faster CRC32C checksums in PostgreSQL</span></div><div><b>30 million</b><span>developers served by NumPy and OpenJDK, which ship x86-simd-sort (<a href="#projects">estimate</a>)</span></div></div>
 </div></header>
 
 <style>
-.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 28px;padding:13px 0;border-top:1px solid var(--line);align-items:center}
-.row span{color:var(--soft);font-size:15px;display:block}.bar{display:flex;align-items:center;gap:12px}
-.bar i{height:24px;background:var(--hot);flex:none;min-width:3px}.bar b{font-size:22px;font-weight:800;white-space:nowrap}
+#results{padding-block:clamp(32px,4vw,52px)}#results h2{margin-bottom:20px}
+#bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 52px}#bars h3{font-size:18px;padding-bottom:5px;border-bottom:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,14fr) minmax(0,5fr) 88px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.3}
+.row i{height:14px;background:var(--hot);min-width:3px}.row b{font-weight:800;text-align:right;white-space:nowrap}
+@media(max-width:760px){#bars{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,13fr) minmax(0,5fr) 84px;padding:7px 0}}
+#results .note{margin-top:16px;max-width:none}
 .note{font-size:15px;color:var(--soft);margin-top:20px}
-@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
 </style>
+<div class="tr trA" aria-hidden="true"><svg viewBox="0 0 1600 180" preserveAspectRatio="none"><path d="M0 79H260C350 79 350 58 440 58C530 58 530 16 620 16C710 16 710 16 800 16C890 16 890 16 980 16C1070 16 1070 16 1160 16C1250 16 1250 16 1340 16H1600" style="stroke:#ffd23f"/><path d="M0 142H260C350 142 350 142 440 142C530 142 530 100 620 100C710 100 710 100 800 100C890 100 890 100 980 100C1070 100 1070 58 1160 58C1250 58 1250 37 1340 37H1600" style="stroke:#ffb03f"/><path d="M0 37H260C350 37 350 16 440 16C530 16 530 58 620 58C710 58 710 37 800 37C890 37 890 37 980 37C1070 37 1070 37 1160 37C1250 37 1250 58 1340 58H1600" style="stroke:#ff8a75"/><path d="M0 121H260C350 121 350 100 440 100C530 100 530 142 620 142C710 142 710 121 800 121C890 121 890 121 980 121C1070 121 1070 79 1160 79C1250 79 1250 79 1340 79H1600" style="stroke:#e0533c"/><path d="M0 163H260C350 163 350 163 440 163C530 163 530 121 620 121C710 121 710 142 800 142C890 142 890 58 980 58C1070 58 1070 100 1160 100C1250 100 1250 100 1340 100H1600" style="stroke:#f3a7c0"/><path d="M0 16H260C350 16 350 37 440 37C530 37 530 37 620 37C710 37 710 58 800 58C890 58 890 142 980 142C1070 142 1070 142 1160 142C1250 142 1250 121 1340 121H1600" style="stroke:#7fd3d0"/><path d="M0 100H260C350 100 350 121 440 121C530 121 530 163 620 163C710 163 710 163 800 163C890 163 890 79 980 79C1070 79 1070 121 1160 121C1250 121 1250 142 1340 142H1600" style="stroke:#2a9a94"/><path d="M0 58H260C350 58 350 79 440 79C530 79 530 79 620 79C710 79 710 79 800 79C890 79 890 163 980 163C1070 163 1070 163 1160 163C1250 163 1250 163 1340 163H1600" style="stroke:light-dark(#075a60,#4f8f94)"/></svg></div>
 <section class="band" id="results"><div class="in"><h2>Measured speedups in widely used software</h2>
 <div id="bars"></div>
-<p class="note">Each figure is relative to the code it replaced, except the sorting figures, which are relative to C++ <code>std::sort</code> on random data with AVX-512. Results vary with hardware and data.</p>
+<p class="basis">Each figure compares with the code it replaced, with a few exceptions listed below.</p>
+<details class="more"><summary>How these were measured</summary><p class="note">Each figure is relative to the code it replaced, with three exceptions. The 16-bit and 64-bit sorts are relative to C++ <code>std::sort</code>, int8 search to the same vectors stored as float32, and the Graviton results to JVector's Panama backend when Arm support was released. The exp and log figures are with AVX-512. All sorting figures are for random data with AVX-512, and the 32-bit range covers int32, uint32 and float32. The two JVector index build figures are separate changes, both on 1 million OpenAI vectors: removing lock contention was measured with the C++ backend on an AWS x8i.24xlarge, and the move from Java to C++ on an x8i.8xlarge. Results vary with hardware and data.</p></details>
 </div></section>
 
 <style>
-.tint{background:var(--tint)}.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px}.duo p{margin-top:8px}
-.big{grid-column:1/-1}.big h3{font-size:clamp(26px,3.4vw,36px);font-weight:800}.big p{font-size:19px}
-@media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}}
+.tint{background:var(--tint)}.pj{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);gap:10px 44px;padding:26px 0;border-top:1px solid color-mix(in srgb,var(--ink) 35%,transparent);align-items:start}
+.pj:first-of-type{border-top:3px solid var(--ink)}.pj:last-child{padding-bottom:0}.pj h3{font-size:22px;font-weight:800;text-wrap:balance}.pj h3 a{color:inherit;text-decoration-thickness:2px}
+.pj p+p{margin-top:8px}.pj .use{font-size:15px;margin-top:12px}.pj .use b{margin-right:4px}.est{font-size:14px;line-height:1.45;max-width:none;margin-top:26px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--ink) 35%,transparent)}
+.fig b{display:block;font-size:34px;font-weight:800;line-height:1;letter-spacing:-.02em;color:light-dark(#b23020,#ff9a88)}.fig b small{font-size:16px;letter-spacing:0}.fig span{display:block;font-size:15px;line-height:1.35;margin-top:6px}
+.lead1 h3{font-size:clamp(30px,3.6vw,40px);line-height:1}.lead1 .txt{grid-column:2/-1;font-size:19px}.lead1 .txt .use{font-size:16px}
+.trio{grid-column:2/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 28px;margin-top:12px}.trio b{font-size:clamp(34px,4.4vw,50px)}
+@media(max-width:760px){.pj{grid-template-columns:minmax(0,1fr);gap:12px;padding:22px 0}.lead1 .txt,.trio{grid-column:auto}}
+@media(max-width:480px){.trio{grid-template-columns:minmax(0,1fr)}.trio .fig,.pj>.fig{display:grid;grid-template-columns:126px minmax(0,1fr);gap:12px;align-items:center}.trio b,.fig b{font-size:32px}.fig span{margin:0}}
 </style>
-<section class="band tint" id="projects"><div class="in"><h2>Open source</h2><div class="duo">
-<article class="big"><h3><a href="https://github.com/numpy/x86-simd-sort">x86-simd-sort</a></h3><p>I created and lead this C++ library for sorting with AVX-512 and AVX2. It covers quicksort, nth-element, top-k, index sort and key-value sort, and picks the best instruction set at run time.</p><p>Its optimizations have been adopted by <a href="https://github.com/numpy/numpy/pull/22315">NumPy</a>, <a href="https://github.com/pytorch/pytorch/pull/127936">PyTorch</a> and <a href="https://github.com/openjdk/jdk/pull/14227">OpenJDK</a>.</p></article>
-<article><h3><a href="https://github.com/numpy/numpy/pulls?q=is%3Apr+author%3Ar-devulap+is%3Aclosed">NumPy</a></h3><p>As a maintainer, I lead x86 SIMD work: math kernels, run-time dispatch, sorting, and the integration of Intel's short vector math library, which made half-precision functions up to 140x faster.</p></article>
-<article><h3><a href="https://github.com/datastax/jvector">JVector</a></h3><p>I led the <a href="https://github.com/datastax/jvector/pull/668">port of its vector search kernels</a> from Java's Panama API to C++ with Google Highway, covering x86 and Arm.</p></article>
-<article><h3>PostgreSQL and Valkey</h3><p>SIMD work on checksums, CRC32C and bit counting, developed with the upstream communities.</p></article>
-<article><h3>ONNX Runtime, glibc and Pixman</h3><p>A <a href="https://github.com/microsoft/onnxruntime/pull/20612">tanh kernel</a> up to 40% faster in ONNX Runtime, a new 512-bit string search for glibc, and 1.7x faster alpha compositing in Pixman.</p></article>
-</div></div></section>
+<div class="tr trB" aria-hidden="true"><svg viewBox="0 0 1594 180" preserveAspectRatio="none"><path d="M0 180V171h34V180zM40 180V170h34V180zM80 180V169h34V180zM120 180V167h34V180zM160 180V165h34V180zM200 180V162h34V180zM240 180V160h34V180zM280 180V157h34V180zM320 180V154h34V180zM360 180V152h34V180zM400 180V148h34V180zM440 180V145h34V180zM480 180V142h34V180zM520 180V138h34V180zM560 180V134h34V180zM600 180V131h34V180zM640 180V127h34V180zM680 180V122h34V180zM720 180V118h34V180zM760 180V114h34V180zM800 180V110h34V180zM840 180V105h34V180zM880 180V100h34V180zM920 180V96h34V180zM960 180V91h34V180zM1000 180V86h34V180zM1040 180V81h34V180zM1080 180V76h34V180zM1120 180V71h34V180zM1160 180V65h34V180zM1200 180V60h34V180zM1240 180V55h34V180zM1280 180V49h34V180zM1320 180V43h34V180zM1360 180V38h34V180zM1400 180V32h34V180zM1440 180V26h34V180zM1480 180V20h34V180zM1520 180V14h34V180zM1560 180V8h34V180z"/></svg></div>
+<section class="band tint" id="projects"><div class="in"><h2>Open source</h2>
+<article class="pj lead1"><h3><a href="https://github.com/datastax/jvector">JVector</a></h3>
+<div class="txt"><p>I lead SIMD work on this vector search engine. I led the <a href="https://github.com/datastax/jvector/pull/668">port of its kernels</a> from Java's Panama API to C++ with Google Highway, then <a href="https://github.com/datastax/jvector/pull/723">extended them from x86 to Arm</a>. <a href="#jvector">Try the demo</a></p>
+<p class="use"><b>Powers vector search in</b> <a href="https://docs.spring.io/spring-ai/reference/2.1/api/vectordbs/apache-cassandra.html">Apache Cassandra</a>, <a href="https://github.com/datastax/cassandra">DataStax Astra DB</a>, <a href="https://docs.arcadedb.com/arcadedb/concepts/vector-search">ArcadeDB</a> and <a href="https://github.com/opensearch-project/opensearch-jvector">OpenSearch</a>, through a plugin started by DataStax</p></div>
+<div class="trio"><div class="fig"><b>57%</b><span>less time to build an index of 1 million OpenAI vectors, from <a href="https://github.com/datastax/jvector/pull/681">removing lock contention</a></span></div>
+<div class="fig"><b><small>up to </small>40%</b><span>lower search latency on AWS Graviton</span></div>
+<div class="fig"><b>3.6x</b><span>the queries per second with <a href="https://github.com/datastax/jvector/pull/709">int8 vectors</a>, compared with float32</span></div></div></article>
+<article class="pj"><h3><a href="https://github.com/numpy/x86-simd-sort">x86-simd-sort</a></h3>
+<div><p>I created and lead this C++ library for sorting with AVX-512 and AVX2. It covers quicksort, nth-element, top-k, index sort and key-value sort, and picks the best instruction set at run time. On CPUs with AVX2 or AVX-512, it speeds up <a href="https://github.com/numpy/numpy/pull/22315"><code>np.sort</code></a> in Python and <a href="https://github.com/openjdk/jdk/pull/14227"><code>Arrays.sort</code></a> on numbers in Java. <a href="#merge">Try the demo</a></p>
+<p class="use"><b>Used in</b> NumPy, OpenJDK, <a href="https://github.com/pytorch/pytorch/pull/127936">PyTorch</a> and <a href="https://github.com/uxlfoundation/oneDAL/pull/4074">oneDAL</a>, whose team measured random forest and extra trees algorithms running about 1.3x faster on average with 16 threads</p></div>
+<div class="fig"><b>30 million</b><span>developers served by NumPy and OpenJDK, which ship it (estimate)</span></div></article>
+<article class="pj"><h3><a href="https://github.com/numpy/numpy/pulls?q=is%3Apr+author%3Ar-devulap+is%3Aclosed">NumPy</a></h3>
+<div><p>As a maintainer, I lead x86 SIMD work: math kernels such as <a href="https://github.com/numpy/numpy/pull/13134">exp and log</a> and <a href="https://github.com/numpy/numpy/pull/15408">complex arithmetic</a>, run-time dispatch, sorting, and the integration of Intel's short vector math library. <a href="#numpy">Try the demo</a></p></div>
+<div class="fig"><b><small>up to </small>140x</b><span>faster half-precision math functions</span></div></article>
+<article class="pj"><h3>PostgreSQL and Valkey</h3>
+<div><p>SIMD work on checksums, CRC32C and bit counting, developed with the upstream communities.</p></div>
+<div class="fig"><b>3x</b><span>faster CRC32C in PostgreSQL</span></div></article>
+<article class="pj"><h3>ONNX Runtime, glibc and Pixman</h3>
+<div><p>A faster <a href="https://github.com/microsoft/onnxruntime/pull/22952">AVX-VNNI kernel for quantized matrix multiplication</a> in ONNX Runtime, which cut average inference time by 7% on a small quantized model where all kernels have M=1 (a single row). Also a new 512-bit string search for glibc, and 1.7x faster alpha compositing in Pixman.</p></div>
+<div class="fig"><b>30%</b><span>faster single-threaded kernel in ONNX Runtime (M=1, Intel Core i9-13900K)</span></div></article>
+<details class="more"><summary>How the 30 million is estimated</summary><p class="est">How the 30 million is estimated: <a href="https://research-development.slashdata.co/research/sizing-programming-language-communities">23 million Java and 24 million Python developers</a> (SlashData, 2025), counting only the <a href="https://blog.jetbrains.com/pycharm/2025/07/the-state-of-python-2025/">51% of Python developers who work with data</a> (JetBrains, 2025) and subtracting about 6 million likely to use both.</p></details>
+</div></section>
 
 <style>
 .job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:10px 40px;padding:28px 0;border-top:3px solid var(--ink)}
 .job>p{font-weight:600}.job ul{padding-left:20px;margin-top:12px}.job li{margin-bottom:9px}.org{color:var(--soft)}
 @media(max-width:700px){.job{grid-template-columns:minmax(0,1fr)}}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px;margin:22px 0 24px}.kpi b{display:block;font-size:clamp(34px,4vw,46px);font-weight:800;line-height:1.05;color:var(--hot)}.kpi small{font-size:17px;letter-spacing:0}.kpi span{display:block;font-size:15px;line-height:1.4;margin-top:6px}.role{margin-top:12px;font-size:19px}
+@media(max-width:900px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<div class="tr trC" aria-hidden="true"><svg viewBox="0 0 1757 154" preserveAspectRatio="xMidYMin slice"><path d="M-5 -2H1765V20H-5zM0 22h19v19h-19zM22 22h19v19h-19zM44 22h19v19h-19zM66 22h19v19h-19zM88 22h19v19h-19zM110 22h19v19h-19zM132 22h19v19h-19zM154 22h19v19h-19zM176 22h19v19h-19zM198 22h19v19h-19zM220 22h19v19h-19zM242 22h19v19h-19zM264 22h19v19h-19zM286 22h19v19h-19zM308 22h19v19h-19zM330 22h19v19h-19zM352 22h19v19h-19zM396 22h19v19h-19zM418 22h19v19h-19zM462 22h19v19h-19zM484 22h19v19h-19zM506 22h19v19h-19zM528 22h19v19h-19zM550 22h19v19h-19zM572 22h19v19h-19zM594 22h19v19h-19zM616 22h19v19h-19zM638 22h19v19h-19zM660 22h19v19h-19zM682 22h19v19h-19zM704 22h19v19h-19zM726 22h19v19h-19zM748 22h19v19h-19zM770 22h19v19h-19zM792 22h19v19h-19zM814 22h19v19h-19zM836 22h19v19h-19zM858 22h19v19h-19zM880 22h19v19h-19zM902 22h19v19h-19zM924 22h19v19h-19zM946 22h19v19h-19zM968 22h19v19h-19zM990 22h19v19h-19zM1012 22h19v19h-19zM1034 22h19v19h-19zM1056 22h19v19h-19zM1078 22h19v19h-19zM1122 22h19v19h-19zM1144 22h19v19h-19zM1166 22h19v19h-19zM1188 22h19v19h-19zM1210 22h19v19h-19zM1232 22h19v19h-19zM1254 22h19v19h-19zM1276 22h19v19h-19zM1298 22h19v19h-19zM1320 22h19v19h-19zM1342 22h19v19h-19zM1364 22h19v19h-19zM1386 22h19v19h-19zM1408 22h19v19h-19zM1430 22h19v19h-19zM1452 22h19v19h-19zM1496 22h19v19h-19zM1518 22h19v19h-19zM1540 22h19v19h-19zM1562 22h19v19h-19zM1584 22h19v19h-19zM1628 22h19v19h-19zM1650 22h19v19h-19zM1672 22h19v19h-19zM1694 22h19v19h-19zM1716 22h19v19h-19zM1738 22h19v19h-19zM0 44h19v19h-19zM22 44h19v19h-19zM44 44h19v19h-19zM66 44h19v19h-19zM88 44h19v19h-19zM110 44h19v19h-19zM176 44h19v19h-19zM198 44h19v19h-19zM242 44h19v19h-19zM264 44h19v19h-19zM286 44h19v19h-19zM330 44h19v19h-19zM352 44h19v19h-19zM374 44h19v19h-19zM396 44h19v19h-19zM418 44h19v19h-19zM506 44h19v19h-19zM528 44h19v19h-19zM572 44h19v19h-19zM616 44h19v19h-19zM638 44h19v19h-19zM660 44h19v19h-19zM682 44h19v19h-19zM704 44h19v19h-19zM726 44h19v19h-19zM792 44h19v19h-19zM814 44h19v19h-19zM836 44h19v19h-19zM924 44h19v19h-19zM968 44h19v19h-19zM1012 44h19v19h-19zM1034 44h19v19h-19zM1078 44h19v19h-19zM1100 44h19v19h-19zM1254 44h19v19h-19zM1298 44h19v19h-19zM1320 44h19v19h-19zM1364 44h19v19h-19zM1430 44h19v19h-19zM1452 44h19v19h-19zM1474 44h19v19h-19zM1540 44h19v19h-19zM1584 44h19v19h-19zM1672 44h19v19h-19zM1716 44h19v19h-19zM0 66h19v19h-19zM66 66h19v19h-19zM88 66h19v19h-19zM132 66h19v19h-19zM198 66h19v19h-19zM330 66h19v19h-19zM374 66h19v19h-19zM396 66h19v19h-19zM440 66h19v19h-19zM462 66h19v19h-19zM484 66h19v19h-19zM550 66h19v19h-19zM638 66h19v19h-19zM704 66h19v19h-19zM770 66h19v19h-19zM836 66h19v19h-19zM858 66h19v19h-19zM990 66h19v19h-19zM1078 66h19v19h-19zM1100 66h19v19h-19zM1188 66h19v19h-19zM1254 66h19v19h-19zM1386 66h19v19h-19zM1430 66h19v19h-19zM1474 66h19v19h-19zM1496 66h19v19h-19zM1562 66h19v19h-19zM1606 66h19v19h-19zM1628 66h19v19h-19zM1650 66h19v19h-19zM1694 66h19v19h-19zM1738 66h19v19h-19zM44 88h19v19h-19zM66 88h19v19h-19zM88 88h19v19h-19zM176 88h19v19h-19zM330 88h19v19h-19zM396 88h19v19h-19zM418 88h19v19h-19zM528 88h19v19h-19zM572 88h19v19h-19zM616 88h19v19h-19zM638 88h19v19h-19zM660 88h19v19h-19zM682 88h19v19h-19zM704 88h19v19h-19zM726 88h19v19h-19zM770 88h19v19h-19zM814 88h19v19h-19zM1122 88h19v19h-19zM1144 88h19v19h-19zM1166 88h19v19h-19zM1188 88h19v19h-19zM1254 88h19v19h-19zM1276 88h19v19h-19zM1298 88h19v19h-19zM1320 88h19v19h-19zM1386 88h19v19h-19zM1408 88h19v19h-19zM1430 88h19v19h-19zM1496 88h19v19h-19zM1518 88h19v19h-19zM1540 88h19v19h-19zM1584 88h19v19h-19zM44 110h19v19h-19zM88 110h19v19h-19zM198 110h19v19h-19zM418 110h19v19h-19zM462 110h19v19h-19zM594 110h19v19h-19zM704 110h19v19h-19zM748 110h19v19h-19zM1012 110h19v19h-19zM1320 110h19v19h-19zM1408 110h19v19h-19zM1606 110h19v19h-19zM1650 110h19v19h-19zM220 132h19v19h-19zM528 132h19v19h-19zM902 132h19v19h-19zM1012 132h19v19h-19z"/><path class="hot" d="M308 44h19v19h-19zM550 44h19v19h-19zM594 44h19v19h-19zM880 44h19v19h-19zM946 44h19v19h-19zM1276 44h19v19h-19zM220 66h19v19h-19zM660 66h19v19h-19zM1276 66h19v19h-19zM1298 66h19v19h-19zM1672 66h19v19h-19zM264 88h19v19h-19zM594 88h19v19h-19zM1562 88h19v19h-19zM1122 110h19v19h-19zM44 132h19v19h-19z"/></svg></div>
 <section class="band" id="experience"><div class="in"><h2>Experience</h2>
-<div class="job"><p>February 2026 to present</p><div><h3>Senior Staff Software Engineer</h3><p class="org">IBM, DataStax Vector Engineering, Hyderabad</p><ul>
-<li>Lead performance engineering for vector databases.</li>
-<li>Delivered 25–35% faster SIMD kernels in JVector by moving them to Google Highway.</li>
-<li>Built SIMD acceleration for AVX-512, AVX2, SSE4.2, NEON and SVE, with index construction up to 25.5% faster on 10-million-vector datasets.</li></ul></div></div>
+<div class="job"><p>February 2026 to present</p><div><h3>Senior Staff Software Engineer</h3><p class="org">IBM, DataStax Vector Engineering, Hyderabad</p><p class="role">SIMD lead for JVector, the open source vector search engine. I set the direction for its vector kernels and took the native backend from prototype to the default on Linux.</p>
+<div class="kpi">
+<div><b>57%</b><span>less index build time on 1 million OpenAI vectors, from <a href="https://github.com/datastax/jvector/pull/681">removing lock contention</a></span></div>
+<div><b><small>up to </small>40%</b><span>lower <a href="https://github.com/datastax/jvector/pull/723">search latency</a> at the same recall on AWS Graviton</span></div>
+<div><b><small>up to </small>29%</b><span>less index build time on AWS Graviton</span></div>
+<div><b>3.6x</b><span>the queries per second with <a href="https://github.com/datastax/jvector/pull/709">int8 vectors</a>, compared with float32</span></div>
+</div><ul>
+<li>Led the <a href="https://github.com/datastax/jvector/pull/668">move from Java's Panama API to C++ with Google Highway</a>, cutting the time of similarity kernels by 17–32% and index builds by 24–26%, and replacing separate code for each instruction set with one portable source.</li>
+<li>Brought the backend to Arm (NEON, SVE and SVE2) with run-time dispatch, so a kernel written once runs on both x86 and Arm.</li>
+<li>Added native int8 vectors from kernels to disk format, halving build time and shrinking the index 3.6x at matching recall.</li>
+<li><a href="https://github.com/datastax/jvector/pull/681">Removed a lock bottleneck</a> in vector serialization that stopped index builds from scaling on high-core-count servers. This is a separate gain from the move to C++, and cut build time by 57%.</li>
+<li>Raised native search throughput by up to 11% on AVX-512 by <a href="https://github.com/datastax/jvector/pull/866">scoring two vectors per native call</a>, and helped fix a <a href="https://github.com/datastax/jvector/pull/836">slowdown on small vectors</a>.</li>
+<li>Fixed <a href="https://github.com/datastax/jvector/pull/655">AVX-512 detection</a> that could crash JVector on virtual machines.</li>
+<li>Built the <a href="https://github.com/datastax/jvector/pull/708">C++ tests, benchmarks and CI</a> that let teammates add kernels safely, and reviewed about 25 pull requests from the team and community.</li>
+<li>In progress: <a href="https://github.com/datastax/jvector/pull/802">Windows support</a> and <a href="https://github.com/datastax/jvector/pull/894">scoring vectors in place</a> from memory-mapped indexes.</li></ul>
+<p class="note">Graviton figures compare the native backend with the Panama backend when Arm support was released, on 1-million-vector datasets. The int8 figures are from 176,582 embeddings with 1,024 dimensions.</p></div></div>
 <div class="job"><p>June 2017 to September 2025</p><div><h3>Senior Staff Cloud Software Engineer</h3><p class="org">Intel, Software and Advanced Technology Group, Hillsboro, Oregon</p><ul>
 <li>Led four engineers improving PostgreSQL and Valkey on Intel platforms, working closely with the AWS RDS and ElastiCache teams.</li>
 <li>Led Intel's open source collaboration with NumPy, representing the community's needs inside the company.</li>
 <li>Doubled logistic regression training speed and made scikit-learn K-means 1.3x faster through NumPy kernel work.</li>
-<li>Founding member and largest contributor to <a href="https://www.intel.com/content/www/us/en/download/15951/intel-processor-diagnostic-tool.html">Intel DCDiag</a>, which finds CPUs that silently produce wrong results. Wrote several hundred tests with hardware architects; it is used in Intel manufacturing and by major cloud providers.</li>
+<li>Founding member and largest contributor to <a href="https://www.intel.com/content/www/us/en/download/15951/intel-processor-diagnostic-tool.html">Intel DCDiag</a>, which finds CPUs that silently produce wrong results. Wrote several hundred tests with hardware architects; it is used in Intel manufacturing and by major cloud providers. <a href="#dcdiag">Try the demo</a></li>
 <li>Received the 2021 Intel Achievement Award, the company's top individual honor, for DCDiag.</li></ul></div></div>
 <div class="job"><p>July 2014 to June 2017</p><div><h3>Software Engineer</h3><p class="org">Intel, Computational Imaging Technology, Hillsboro, Oregon</p><ul>
 <li>Built C++ and Python software that analyzed about a million images a week, including feature extraction, pattern matching, distortion correction and stitching.</li></ul></div></div>
 </div></section>
 
+<section class="band hero" id="demos"><div class="in"><h2>See how it works</h2>
+<div class="pick"><label for="demo">Curious what I do? <span>Learn a piece of it in a minute with a simple demo:</span></label><select id="demo"><option value="merge">x86-simd-sort: three sorts, one network</option><option value="jvector">JVector: SIMD inside vector search</option><option value="numpy">NumPy: a fractal, many pixels at once</option><option value="dcdiag">Intel DCDiag: find the faulty CPU</option><option value="research">Ph.D.: dividing territory fairly</option><option value="flight">Master's: takeoff to landing</option></select></div>
+</div></section>
+<section class="band hero" id="merge" aria-label="x86-simd-sort: quicksort, key-value sort and argsort"><div class="in"><div class="nt sorts" role="group" aria-label="Kind of sort"><button type="button" id="st0" aria-pressed="true">Quicksort</button><button type="button" id="st1" aria-pressed="false">Key-value sort</button><button type="button" id="st2" aria-pressed="false">Argsort</button></div>
+<p class="how" id="sintro"></p><div class="strips" id="sarr"></div><svg id="net" role="img" aria-label="Four sorted vectors of four numbers are merged in seven steps, first into two sorted runs of eight, then into one sorted run of sixteen"></svg>
+<p id="say"></p>
+<div class="cap"><button id="play" type="button">Play</button><input id="step" type="range" min="0" max="7" step="1" value="7" aria-label="Merge step"><button id="mix" type="button">New vectors</button></div>
+<div class="strips" id="strips"></div>
+<p class="how" id="snote"></p>
+<div class="uses"><div><h3>One building block, three sorts</h3><p>The library splits a big array into smaller and smaller pieces. When a piece is small enough to load into registers, networks like this one finish the job.</p>
+<dl><dt>Quicksort</dt><dd>puts the values themselves in order</dd><dt>Argsort</dt><dd>returns the positions that would sort them</dd><dt>Key-value sort</dt><dd>sorts keys and carries their data along</dd></dl></div>
+<div><h3>It powers sorting in NumPy and Java</h3><table><tbody><tr><th><code>np.sort</code>, 16-bit</th><td><a href="https://github.com/numpy/numpy/pull/22315">about 16x</a></td></tr><tr><th><code>np.sort</code>, 32-bit</th><td><a href="https://github.com/numpy/numpy/pull/20133">11–14x</a></td></tr><tr><th><code>np.sort</code>, 64-bit</th><td><a href="https://github.com/numpy/numpy/pull/22315">about 10x</a></td></tr><tr><th><code>np.argsort</code>, 32 and 64-bit</th><td><a href="https://github.com/numpy/numpy/pull/23707">up to 6x</a></td></tr><tr><th>Java <code>Arrays.sort</code>, int and float</th><td><a href="https://github.com/openjdk/jdk/pull/14227">up to 7.4x</a></td></tr><tr><th>Java <code>Arrays.sort</code>, long and double</th><td><a href="https://github.com/openjdk/jdk/pull/14227">up to 4.5x</a></td></tr></tbody></table></div></div>
+<p class="how">Speedups with AVX-512, as reported when each change was made. They apply to arrays of numbers on x86 processors.</p>
+</div></section>
+
+<style>
+.jv{background:var(--tint)}.jv h2{margin-bottom:0}.jv .top{max-width:70ch;margin-bottom:22px}.jv .top p{margin-top:10px}
+.jbar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-bottom:14px}.jbar b{font-weight:600}.sz{display:grid;grid-template-columns:repeat(4,54px);border:2px solid var(--ink);border-radius:6px;overflow:hidden}.sz button{border-radius:0;padding:0;background:transparent;color:var(--ink)}.sz button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.sz button:focus-visible{outline-offset:-5px}.jbar .r{display:flex;gap:10px;margin-left:auto}
+.chip{background:#0c424e;color:#fff;border-radius:6px;padding:20px clamp(12px,2vw,24px)}
+.lane{display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 18px;align-items:center;margin-bottom:9px;transition:opacity .2s}.lane.off{opacity:.16}.lane p{font-size:15px;line-height:1.3}.lane p b{display:block;font-size:16px}
+.reg{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px;border:2px solid #fff;border-radius:5px;padding:2px;background:#04282f}.reg i{font:600 15px/34px Figtree,system-ui,sans-serif;text-align:center;border-radius:2px;color:#102324;font-variant-numeric:tabular-nums}
+#jsay{font-weight:600;min-height:3.1em;margin:14px 0 4px;max-width:none}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px;margin-top:8px}.tabs p{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px;margin-bottom:6px;max-width:none}.tabs canvas{display:block;width:100%;aspect-ratio:4;border-radius:4px}
+.jres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 44px;margin-top:26px;align-items:start}.jres h3{margin-bottom:4px}.jres table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:16px}.jres th,.jres td{padding:6px 0 6px 8px;text-align:right;border-bottom:1px solid color-mix(in srgb,var(--ink) 30%,transparent);font-weight:400}.jres th:first-child{text-align:left;padding-left:0}.jres thead th{font-weight:600;font-size:14px;line-height:1.25;border-bottom:2px solid var(--ink);vertical-align:bottom}.jres td:nth-child(4){font-weight:800;color:light-dark(#b23020,#ff9a88)}.pk{margin-top:28px}.pk p{margin-top:4px}.pkt{width:100%;border-collapse:collapse;margin:10px 0 8px;font-variant-numeric:tabular-nums}.pkt th,.pkt td{text-align:right;padding:8px 0 8px 10px;border-bottom:1px solid color-mix(in srgb,var(--ink) 30%,transparent);font-weight:400}.pkt td{font-weight:700}.pkt th:first-child{text-align:left;padding-left:0}.pkt thead th{font-weight:800;border-bottom:2px solid var(--ink);vertical-align:bottom;line-height:1.3}.pkt thead span{font-weight:400;font-size:14px}.pkh{margin-top:30px}
+.bld{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 52px;margin-top:30px}.bld p{margin-top:4px}.br{display:grid;grid-template-columns:104px minmax(0,1fr) 52px;gap:4px 10px;align-items:center;margin-top:12px;font-variant-numeric:tabular-nums}.br b{grid-row:span 2;line-height:1.25}.br u{display:block;height:15px;text-decoration:none;background:color-mix(in srgb,var(--ink) 45%,transparent)}.br u.h{background:var(--hot)}.br span{text-align:right;font-size:15px}
+@media(max-width:760px){.bld{grid-template-columns:minmax(0,1fr)}.pkt{font-size:14px}.pkt th,.pkt td{padding-left:6px}.pkt thead span{font-size:13px}}
+.jv .note{margin-top:18px;max-width:80ch;color:inherit}
+@media(max-width:760px){.lane{grid-template-columns:minmax(0,1fr)}.lane p b{display:inline}.reg{gap:1px;padding:1px}.reg i{font-size:13px;line-height:28px}.jres,.tabs{grid-template-columns:minmax(0,1fr)}.jbar .r{margin-left:0;width:100%}.jbar .r button{flex:1}}
+</style>
+<section class="band jv" id="jvector" hidden><div class="in"><div class="nt" id="jt" role="group" aria-label="JVector demo"><button type="button" aria-pressed="true">Packing centroids</button><button type="button" aria-pressed="false">Why C++, not Java</button></div>
+<div id="jp"><div class="top"><h2>JVector: more centroids per register</h2>
+<p>JVector shrinks each vector by cutting it into short pieces and replacing every piece with the closest of 256 stored patterns, called centroids. To search, it first has to compare the query with all of those centroids. I packed as many centroids as fit into one 512-bit register, so one pass compares them all.</p></div>
+<div class="jbar"><b id="jl">Numbers per piece</b><div class="sz" role="group" aria-labelledby="jl"><button type="button" data-s="2" aria-pressed="false">2</button><button type="button" data-s="4" aria-pressed="true">4</button><button type="button" data-s="8" aria-pressed="false">8</button><button type="button" data-s="16" aria-pressed="false">16</button></div><div class="r"><button id="jplay" type="button">Play</button><button id="jstep" type="button">Next pass</button></div></div>
+<div class="chip"><div class="lane"><p><b>Query</b> <span id="jq"></span></p><div class="reg" id="g0"></div></div><div class="lane"><p><b>Centroids</b> <span id="jc"></span></p><div class="reg" id="g1"></div></div><div class="lane"><p><b>Subtract, square</b> all 16 at once</p><div class="reg" id="g2"></div></div><div class="lane"><p><b>Add up</b> <span id="ja"></span></p><div class="reg" id="g3"></div></div>
+<p id="jsay"></p>
+<div class="tabs"><div><p><span>One centroid per pass</span><span id="jn0"></span></p><canvas id="jt0" role="img" aria-label="Distance table filled one centroid at a time"></canvas></div><div><p><span id="jk"></span><span id="jn1"></span></p><canvas id="jt1" role="img" aria-label="Distance table filled by packed registers"></canvas></div></div></div>
+<div class="pk"><h3>What it did for search</h3><p>Change in search latency, C++ against Java, from the fastest search setting to the most accurate one:</p><table class="pkt"><thead><tr><th>1 million vectors</th><th>4 per piece<br><span>4 centroids packed</span></th><th>8 per piece<br><span>2 centroids packed</span></th><th>16 per piece<br><span>none packed</span></th></tr></thead><tbody><tr><th>ada-002</th><td>−27% to even</td><td>−18% to even</td><td>−44% to −36%</td></tr><tr><th>OpenAI, 1,536 numbers</th><td>−21% to even</td><td>−12% to even</td><td>−43% to −35%</td></tr><tr><th>Gemma</th><td>−19% to −16%</td><td>−6% to −9%</td><td>−45% to −36%</td></tr></tbody></table><p class="small">Java 25 on an AWS x8i.8xlarge (Intel Granite Rapids). With pieces of 16 nothing is packed: that gain comes from loading the query only once and adding up each register faster.</p></div>
+<h3 class="pkh">Earlier test, with pieces of 16</h3>
+<div class="jres" style="margin-top:14px"><div><h3>Top 10 results</h3><table><thead><tr><th>Over&shy;query</th><th>Queries/s, Java</th><th>Queries/s, native</th><th>Speedup</th><th>Latency</th></tr></thead><tbody><tr><th>1x</th><td>8,987</td><td>26,101</td><td>2.9x</td><td>−63%</td></tr><tr><th>2x</th><td>8,361</td><td>21,706</td><td>2.6x</td><td>−60%</td></tr><tr><th>5x</th><td>7,199</td><td>14,364</td><td>2.0x</td><td>−51%</td></tr><tr><th>10x</th><td>5,796</td><td>9,640</td><td>1.7x</td><td>−41%</td></tr></tbody></table></div>
+<div><h3>Top 100 results</h3><table><thead><tr><th>Over&shy;query</th><th>Queries/s, Java</th><th>Queries/s, native</th><th>Speedup</th><th>Latency</th></tr></thead><tbody><tr><th>1x</th><td>5,743</td><td>9,568</td><td>1.7x</td><td>−40%</td></tr><tr><th>2x</th><td>4,174</td><td>5,574</td><td>1.3x</td><td>−28%</td></tr></tbody></table><p class="small" style="margin-top:10px">Overquery is how many extra candidates are fetched and rechecked.</p></div></div>
+<p class="note">The earlier test used 100,000 ada-002 embeddings with 96 pieces of 16 numbers each, on JDK 23. At that size a centroid fills the whole register, so these gains come from moving to a native kernel that loads the query only once, not from packing. Choose 16 above to see it. The animation counts passes, not time. Proposed in <a href="https://github.com/datastax/jvector/pull/651">#651</a> and shipped in <a href="https://github.com/datastax/jvector/pull/668">#668</a>.</p>
+</div>
+<style>
+#jcase{grid-template-columns:repeat(3,auto);margin-bottom:0}.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 30px;align-items:start}.vs h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:8px}.vs h3 span{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vr{display:grid;gap:2px;border:2px solid #fff;border-radius:5px;padding:2px;background:#04282f}.vr i{font:600 14px/30px Figtree,system-ui,sans-serif;text-align:center;border-radius:2px;background:#fff;color:#102324;font-variant-numeric:tabular-nums}.vr i.u{background:#2b6b7b;color:#cfe5e6}.vr i.t{background:#ffd23f}.vt{font-size:15px;min-height:1.5em;margin:7px 0 10px;font-weight:600}
+.ls{list-style:none;margin:0;padding:0;display:grid;gap:2px;font:13.5px/1.35 ui-monospace,Menlo,Consolas,monospace}.ls.dbl{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(var(--r),auto);column-gap:8px}.ls li{max-width:none;padding:3px 8px;border-radius:3px;color:#102324;opacity:.2;transition:opacity .12s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ls li.d{opacity:1}
+.a{background:#ffd23f}.m{background:#7fd3d0}.w{background:#ff9a7a}.k{background:#f3a7c0}
+.lg{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.3);font-size:15px}.lg span{display:flex;align-items:center;gap:7px}.lg i{width:16px;height:16px;border-radius:3px}
+#vsum{font-weight:800;font-size:clamp(17px,1.9vw,21px);line-height:1.35;margin:16px 0 0;max-width:none;min-height:2.7em}
+.cmp{width:100%;border-collapse:collapse;margin-top:28px}.cmp th,.cmp td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 30%,transparent);vertical-align:top;font-weight:400;width:36%}.cmp thead th{font-weight:800;border-bottom:2px solid var(--ink)}.cmp th:first-child{font-weight:600;width:28%}
+@media(max-width:760px){#jcase{display:grid;grid-template-columns:1fr;width:100%}.vs h3{flex-wrap:wrap}#jcase button{min-height:42px}.vs{grid-template-columns:minmax(0,1fr)}.ls{font-size:13px}.vr i{font-size:13px}.cmp thead{display:none}.cmp tr{display:grid;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}.cmp th,.cmp td,.cmp th:first-child{border:0;padding:2px 0;width:auto}.cmp td::before{content:attr(data-l) ": ";font-weight:600}}
+</style>
+<div id="jn" hidden><div class="top"><h2>JVector: why the hot loops moved to C++</h2>
+<p>Java has its own way to use SIMD, the Panama Vector API. You write the steps, and Java's compiler picks the machine instructions. For JVector's busiest loops it often picked slow ones, and different ones in each Java version. Here is one small job, adding up the numbers in a register, compiled both ways.</p></div>
+<div class="jbar"><div class="nt" id="jcase" role="group" aria-label="Java version"><button type="button" data-c="0" aria-pressed="true">Java 22–23, built-in sum</button><button type="button" data-c="1" aria-pressed="false">Java 23, sum by hand</button><button type="button" data-c="2" aria-pressed="false">Java 25, sum by hand</button></div><div class="r"><button id="vplay" type="button">Play</button><button id="vstep" type="button">Next instruction</button></div></div>
+<p id="vwhy" style="margin-bottom:14px;max-width:78ch"></p>
+<div class="chip"><div class="vs"><div><h3>Java Panama <span id="vn0"></span></h3><div class="vr" id="vr0"></div><p class="vt" id="vt0"></p><ul class="ls" id="vl0"></ul></div><div><h3>C++ with Highway <span id="vn1"></span></h3><div class="vr" id="vr1"></div><p class="vt" id="vt1"></p><ul class="ls" id="vl1"></ul></div></div>
+<p id="vsum" aria-live="polite"></p><div class="lg"><span><i class="a"></i>Adds numbers</span><span><i class="m"></i>Moves numbers into place</span><span><i class="w"></i>Moves them with a slower instruction than needed</span><span><i class="k"></i>Checks or prepares, no real work</span></div></div>
+<div class="bld"><div><h3>Index builds take 24–26% less time</h3><p class="small">1 million vectors. Gray is Java, red is C++. This gain comes only from <a href="https://github.com/datastax/jvector/pull/668">moving the kernels to C++</a>. <a href="https://github.com/datastax/jvector/pull/681">Removing lock contention</a> is a separate change: with the C++ backend on a larger server, it cut the OpenAI build by 57%.</p><div class="br"><b>ada-002</b><u style="width:94.3%"></u><span>132 s</span><u class="h" style="width:71.4%"></u><span><strong>100 s</strong></span></div><div class="br"><b>OpenAI</b><u style="width:100.0%"></u><span>140 s</span><u class="h" style="width:74.3%"></u><span><strong>104 s</strong></span></div><div class="br"><b>Gemma</b><u style="width:52.9%"></u><span>74 s</span><u class="h" style="width:39.3%"></u><span><strong>55 s</strong></span></div></div><div><h3>Distance math takes 17–32% less time</h3><p class="small">Dot product, by numbers per vector. Gray is Java, red is C++.</p><div class="br"><b>768</b><u style="width:58.0%"></u><span>51 ns</span><u class="h" style="width:40.9%"></u><span><strong>36 ns</strong></span></div><div class="br"><b>1,024</b><u style="width:70.5%"></u><span>62 ns</span><u class="h" style="width:52.3%"></u><span><strong>46 ns</strong></span></div><div class="br"><b>1,536</b><u style="width:100.0%"></u><span>88 ns</span><u class="h" style="width:68.2%"></u><span><strong>60 ns</strong></span></div></div></div>
+<table class="cmp"><thead><tr><th></th><th>Java Panama</th><th>C++ with Google Highway</th></tr></thead><tbody>
+<tr><th>Who picks the instruction?</th><td data-l="Panama">Java's compiler, while the program runs</td><td data-l="Highway">You do, and it's fixed when the library is built</td></tr>
+<tr><th>Extra work around each shuffle</th><td data-l="Panama">Bounds checks on Java 20–23, index masking from 24</td><td data-l="Highway">None</td></tr>
+<tr><th>After a Java upgrade</th><td data-l="Panama">Same source, different machine code</td><td data-l="Highway">Same machine code</td></tr>
+<tr><th>One source for x86 and Arm</th><td data-l="Panama">Yes</td><td data-l="Highway">Yes, from SSE4.2 to AVX-512 and from NEON to SVE2</td></tr>
+<tr><th>The price</th><td data-l="Panama">Nothing extra to build or ship</td><td data-l="Highway">A C++ library to build, and a small cost for each call from Java</td></tr></tbody></table>
+<p class="note">The animation counts instructions, not time. The bars were measured with Java 25 on an AWS x8i.8xlarge (Intel Granite Rapids); 17–32% covers dot product and L2 distance. The Java listings are compiler output captured while working on JVector, starting at the first shuffle or add. The Highway listings are the same reductions compiled with GCC for AVX2 and AVX-512. Newer Java versions no longer add the numbers one by one. The Highway backend shipped in <a href="https://github.com/datastax/jvector/pull/668">#668</a>.</p></div>
+</div></section>
+
+<style>
+.npx{background:light-dark(#ffd9ae,#33210c)}.npx h2{margin-bottom:0}.npx .top{max-width:70ch;margin-bottom:22px}.npx .top p{margin-top:10px}
+.npx .sz{grid-template-columns:repeat(2,64px)}.npx .val{flex:1 1 230px;display:flex;align-items:center;gap:12px;font-weight:600}.npx .val input{flex:1;height:44px;margin:0;accent-color:var(--hot)}.npx .val output{min-width:3.4em;font-variant-numeric:tabular-nums}
+#nfig{display:block;width:100%;height:clamp(300px,31vw,360px)}#nsay{font-weight:600;min-height:3.1em;margin:12px 0 10px;max-width:none}
+#ntab{display:grid;gap:3px;font-variant-numeric:tabular-nums;font-size:13px}#ntab div{display:grid;gap:3px;align-items:center;transition:opacity .2s}#ntab div.off{opacity:.16}#ntab b{font-size:15px;white-space:nowrap}#ntab i{font-style:normal;text-align:center;line-height:25px;border-radius:2px;color:#102324;font-weight:600}
+.bits{display:grid;grid-template-columns:170px minmax(0,1fr);gap:7px 18px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.3)}.bits p{font-size:15px;line-height:1.3}.bits>div{display:grid;grid-template-columns:repeat(9,minmax(0,1fr)) minmax(0,12fr);gap:2px}.bits i{font:600 14px/28px Figtree,system-ui,sans-serif;text-align:center;background:#17596a;border-radius:2px;color:#fff;white-space:nowrap;overflow:hidden}.bits i.e{background:#ffd23f;color:#102324}.bits i.c{background:#ff8a75;color:#102324}
+.npx .jres td{white-space:nowrap}.npx .top sup{line-height:0}.npx .jres td:nth-child(4){font-weight:400;color:inherit}.npx .jres td.gain{font-weight:800;color:light-dark(#a32818,#ffab9b)}#nerr{display:block;width:100%;height:170px;border-radius:5px;margin-top:8px}.npx .note{color:inherit;margin-top:18px;max-width:80ch}
+@media(max-width:760px){#nfig{height:500px}.bits{grid-template-columns:minmax(0,1fr)}.npx .val{flex-basis:100%}}
+</style>
+<section class="band npx" id="numpy" hidden><div class="in"><style>
+.nt{display:inline-grid;grid-template-columns:auto auto;border:2px solid var(--ink);border-radius:6px;overflow:hidden;margin-bottom:26px;max-width:100%}.nt button{border-radius:0;background:transparent;color:var(--ink);padding:6px 18px;line-height:1.2}.nt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.nt button:focus-visible{outline-offset:-5px}
+.frac{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}.frac p{display:flex;justify-content:space-between;gap:10px;font-weight:600;max-width:none;margin-bottom:7px;font-variant-numeric:tabular-nums}.frac canvas{display:block;width:100%;aspect-ratio:1.6;border-radius:4px;cursor:zoom-in;background:#04282f}.frac canvas:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+#msay{font-weight:800;font-size:clamp(18px,2vw,22px);line-height:1.35;margin:16px 0 4px;max-width:none;min-height:1.35em}#msub{font-size:15px;max-width:none;min-height:1.5em}
+.quad{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.3)}.quad>p{max-width:none;margin-bottom:10px}#mlane{display:grid;gap:5px;font-variant-numeric:tabular-nums}#mlane div{display:grid;grid-template-columns:62px minmax(0,1fr) 124px;gap:12px;align-items:center;font-size:15px}#mlane u{display:block;height:16px;background:#17596a;text-decoration:none;border-radius:2px;overflow:hidden}#mlane i{display:block;height:100%}#mlane b{text-align:right;font-weight:600}
+@media(max-width:600px){.frac{grid-template-columns:minmax(0,1fr)}.nt{display:grid}.nt button{padding:8px}#mlane div{grid-template-columns:50px minmax(0,1fr) 112px;gap:8px}}
+</style>
+<div class="nt" role="group" aria-label="NumPy demo"><button type="button" id="nt0" aria-pressed="true">Mandelbrot race</button><button type="button" id="nt1" aria-pressed="false">How exp and log work</button></div>
+<div id="mb"><div class="top"><h2>NumPy: a fractal, many pixels at once</h2>
+<p>Every pixel here is a complex number, squared and added to again and again until it flies off or time runs out. In 2020 I added AVX-512 complex arithmetic to NumPy, so one instruction works on eight complex numbers. It made NumPy's Mandelbrot benchmark about 3.5x faster. Click the picture to zoom in.</p></div>
+<div class="jbar"><button id="mrace" type="button">Race again</button><button id="min" type="button">Zoom in</button><button id="mout" type="button">Zoom out</button><button id="mreset" type="button">Reset</button></div>
+<div class="chip"><div class="frac"><div><p><span>One pixel at a time</span><span id="mt0"></span></p><canvas id="mc0" width="640" height="400" tabindex="0" role="img" aria-label="Mandelbrot set drawn one pixel at a time"></canvas></div><div><p><span>Four at a time</span><span id="mt1"></span></p><canvas id="mc1" width="640" height="400" tabindex="0" role="img" aria-label="Mandelbrot set drawn four pixels at a time"></canvas></div></div>
+<p id="msay" aria-live="polite"></p><p id="msub"></p>
+<div class="quad"><p><b>Inside one register.</b> <span id="mq"></span></p><div id="mlane"></div></div></div>
+<div class="jres"><div><h3>What it did for NumPy</h3><table><thead><tr><th>complex64 arrays</th><th>Before</th><th>AVX-512</th><th>Speedup</th></tr></thead><tbody><tr><th>Absolute value</th><td>39.2 ms</td><td>8.2 ms</td><td class="gain">4.8x</td></tr><tr><th>Multiply</th><td>15.7 ms</td><td>3.8 ms</td><td class="gain">4.1x</td></tr><tr><th>Square</th><td>10.0 ms</td><td>3.3 ms</td><td class="gain">3.0x</td></tr><tr><th>Mandelbrot benchmark</th><td></td><td></td><td class="gain">about 3.5x</td></tr></tbody></table></div>
+<div><h3>What you are timing</h3><p style="margin-top:6px">The race runs two small programs on your own computer and replays them in slow motion at the speeds it measured. Browsers can only use 128-bit SIMD, which fits four of these pixels. AVX-512 registers are four times wider.</p></div></div>
+<p class="note">The race doesn't run NumPy. NumPy's figures are from <a href="https://github.com/numpy/numpy/pull/15408">pull request #15408</a>, measured on an Intel Core i9-7900X.</p></div>
+<div id="xl" hidden>
+<div class="top"><h2>NumPy: exp and log, 16 at a time</h2>
+<p>At heart, processors add, multiply and divide, so functions like e<sup>x</sup> have to be built from those. In 2019 I added AVX2 and AVX-512 versions for float32 to NumPy. The trick is to fold every input into one tiny range, solve it there with a short formula, then put the scale back. Every number takes the same steps, so 16 go through together.</p></div>
+<div class="jbar"><div class="sz fn" role="group" aria-label="Function"><button type="button" data-f="exp" aria-pressed="true">exp</button><button type="button" data-f="log" aria-pressed="false">log</button></div><label class="val" for="nx">Your number <input id="nx" type="range" min="-2.4" max="2.4" step="0.01" value="1.73"><output id="nxo"></output></label><div class="r"><button id="nplay" type="button">Play</button><button id="nstep" type="button">Next step</button></div></div>
+<div class="chip"><canvas id="nfig" role="img" aria-label="The full curve, and the short range where every input is solved"></canvas><p id="nsay"></p><div id="ntab"></div>
+<div class="bits"><p id="bl0"></p><div id="b0"></div><p id="bl1"></p><div id="b1"></div></div></div>
+<div class="jres"><div><h3>Speed</h3><table><thead><tr><th></th><th>NumPy 1.16</th><th>AVX2</th><th>AVX-512</th><th>Speedup</th></tr></thead><tbody><tr><th>exp</th><td>0.395 s</td><td>0.112 s</td><td>0.055 s</td><td class="gain">7.25x</td></tr><tr><th>log</th><td>0.456 s</td><td>0.147 s</td><td>0.059 s</td><td class="gain">7.64x</td></tr><tr><th>Training a model</th><td>121.0 s</td><td>75.0 s</td><td>60.6 s</td><td class="gain">2.02x</td></tr></tbody></table><p class="small" style="margin-top:10px">Speedups are for AVX-512. The model is a logistic regression with 15 features and 1,000 data points, which leans heavily on exp and log.</p></div>
+<div><h3>Accuracy, measured in your browser</h3><p class="small" id="nacc"></p><canvas id="nerr" role="img" aria-label="Rounding error of the formula across its whole input range"></canvas></div></div>
+<p class="note">The demo uses the constants and steps from <a href="https://github.com/numpy/numpy/pull/13134">pull request #13134</a>, which shipped in NumPy 1.17. The speed figures are from that pull request and were not measured here. A ULP is the gap between one float32 number and the next.</p>
+</div></div></section>
+
+<style>
+.dcx{background:light-dark(#ffd3da,#331a20)}.dcx h2{margin-bottom:0}.dcx .top{max-width:70ch;margin-bottom:22px}.dcx .top p{margin-top:10px}.dcx .jbar{gap:12px 26px}.dcx .jbar>div{display:flex;align-items:center;gap:12px}
+.dcx .sz{width:auto;grid-template-columns:repeat(3,auto)}.dcx #dload{grid-template-columns:repeat(2,auto)}.pipe{grid-column:1/-1}.pipe p{font-size:15px;max-width:none;margin-bottom:8px}#dpipe{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:2px}#dpipe i{height:13px;border-radius:2px;background:#17596a}#dpipe i.b0{background:#ffd23f}#dpipe i.b1{background:#ff8a75}#dpipe i.b2{background:#7fd3d0}#dpipe i.b3{background:#f3a7c0}.dskill{margin-top:28px;max-width:78ch}.dskill p{margin-top:6px}.dcx .sz button{padding:0 14px;min-height:44px}.dcx .chip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:20px 30px;align-items:start}
+#dgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:9px}#dgrid div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:4px;background:#04282f;border-radius:4px;border:2px solid transparent}#dgrid i{aspect-ratio:1;border-radius:2px;background:#2b6b7b}#dgrid i.p{background:#7fd3d0}#dgrid i.n{background:#fff}#dgrid i.x{background:#ff5a45}#dgrid div.bad{border-color:#ff5a45;background:#5a1d18}
+#dsay{font-weight:600;font-size:18px;line-height:1.35;min-height:5.4em}#dlog{list-style:none;padding:0;margin:14px 0 0;font-size:15px;border-top:1px solid rgba(255,255,255,.3)}#dlog li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.18);max-width:none}#dlog li.x b{color:#ff9a88}
+#dbits{grid-column:1/-1;margin-top:0}#dbits p b{font-size:17px}
+.odds{display:grid;gap:7px;margin-top:10px}.odds span{white-space:nowrap}.odds div{display:grid;grid-template-columns:86px minmax(0,1fr) 48px;gap:10px;align-items:center;font-variant-numeric:tabular-nums}.odds u{display:block;height:16px;background:light-dark(#fff,#52303a);text-decoration:none}.odds u i{display:block;height:100%;background:var(--hot)}.odds b{text-align:right}.odds .on{font-weight:800}.dcx .note{color:inherit;margin-top:20px;max-width:84ch}.dcx .jres p{margin-top:6px}
+@media(max-width:860px){.dcx .chip{grid-template-columns:minmax(0,1fr)}#dsay{min-height:4.1em}}@media(max-width:600px){#dgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.dcx .jbar>div{width:100%;flex-wrap:wrap;gap:6px 12px}.dcx .sz{width:100%;grid-template-columns:repeat(3,1fr)}.dcx #dload{grid-template-columns:repeat(2,1fr)}.dcx .sz button{padding:0 6px}.dcx .jbar b{width:100%}}
+</style>
+<section class="band dcx" id="dcdiag" hidden><div class="in"><div class="top"><h2>Intel DCDiag: find the faulty CPU</h2>
+<p>A damaged processor doesn't always crash. Sometimes it quietly returns a wrong answer, and nothing in the logs shows it. I was a founding member of Intel DCDiag, the tool that hunts for these chips. One of the 24 processors below is faulty. Can you find it?</p></div>
+<div class="jbar"><div><b id="dl1">Test</b><div class="sz" id="dkind" role="group" aria-labelledby="dl1"><button type="button" data-k="0" aria-pressed="true">Integer</button><button type="button" data-k="1" aria-pressed="false">Vector</button><button type="button" data-k="2" aria-pressed="false">Encryption</button></div></div><div><b id="dl2">Runs per core</b><div class="sz" id="druns" role="group" aria-labelledby="dl2"><button type="button" data-r="1" aria-pressed="false">1</button><button type="button" data-r="10" aria-pressed="true">10</button><button type="button" data-r="100" aria-pressed="false">100</button></div></div><div><b id="dl3">Pipeline</b><div class="sz" id="dload" role="group" aria-labelledby="dl3"><button type="button" data-l="1" aria-pressed="true">Packed full</button><button type="button" data-l="0" aria-pressed="false">With gaps</button></div></div><div class="r"><button id="dgo" type="button">Run the test</button><button id="dnew" type="button">New fault</button></div></div>
+<div class="chip"><div class="pipe"><p><b>Inside each core</b> <span id="dpt"></span></p><div id="dpipe" role="img" aria-label="Execution units over 32 clock cycles, showing which are busy"></div></div><div id="dgrid" role="img" aria-label="24 processors with 16 cores each"></div><div><p id="dsay" aria-live="polite"></p><ul id="dlog"></ul></div><div class="bits" id="dbits" hidden><p id="dt0"></p><div id="db0"></div><p id="dt1"></p><div id="db1"></div></div></div>
+<div class="dskill"><h3>Why this needed someone who writes fast code</h3><p>A weak spot shows itself when the chip is working hardest. So we filled the pipeline: back-to-back instructions, arranged so every unit starts new work every cycle and none sits idle. That is the same craft as optimizing code. You have to know what each unit can start per cycle, how long each instruction takes, and how to order them so nothing waits. We did this across essentially every instruction, to reach the entire die.</p></div>
+<div class="jres"><div><h3>Why one clean run proves little</h3><p class="small" id="doddt"></p><div class="odds" id="dodds"></div></div>
+<div><h3>Rare, until you own a million</h3><p>Google reported <a href="https://www.gwern.net/doc/cs/hardware/2021-hochschild.pdf">a few faulty cores per several thousand machines</a>, and Meta has seen <a href="https://venturebeat.com/technology/how-meta-detects-and-mitigates-silent-errors">about 1 in 1,000 chips</a>. I worked with hardware architects to write several hundred tests, each aimed at a specific part of the processor. Cloud providers use DCDiag to remove bad chips from their data centers.</p></div></div>
+<p class="note">This is an illustration, not DCDiag. The faults, the three tests, the pipeline picture and the failure rates are invented. The real tool is described in <a href="https://www.intel.com/content/www/us/en/content-details/788204/data-center-silent-data-errors-technical-paper.html">Intel's paper on silent data errors</a>, and Intel has <a href="https://www.intel.com/content/www/us/en/developer/articles/news/open-data-center-diagnostic-project.html">opened its test framework</a> to other developers.</p>
+</div></section>
+
+<style>
+.lab{background:light-dark(#dcefed,#0f2b2d)}.lab .top{max-width:68ch;margin-bottom:26px}.lab .top p{margin-top:10px}.lab h2{margin-bottom:0}
+.play{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,2fr);gap:28px 36px;align-items:start}
+#map{display:block;width:100%;aspect-ratio:1.6;border-radius:6px;cursor:crosshair}#map:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+.ctl{display:grid;gap:14px}.seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.seg button{border-radius:0;background:transparent;color:var(--ink);padding:0 8px;line-height:1.2}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline-offset:-5px}.two{display:flex;flex-wrap:wrap;gap:10px}.two button{flex:1 1 130px;padding:8px 12px;line-height:1.2}
+#shares{position:relative;display:grid;gap:7px}#shares div{display:grid;grid-template-columns:22px minmax(0,1fr) 48px;gap:8px;align-items:center;font-weight:600;font-size:15px}
+#shares u{display:block;height:18px;position:relative;text-decoration:none;background:light-dark(#fff,#1b3d3f)}#shares i{display:block;height:100%}#shares u::after{content:"";position:absolute;left:41.67%;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+#shares em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}.small{font-size:15px}.lab .note{margin-top:16px}
+@media(max-width:860px){.play{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band lab" id="research" hidden><div class="in"><div class="top"><h2>Ph.D. research: dividing territory fairly</h2>
+<p>How do you split a territory among several facilities so that each gets the same workload, trips stay short, and travel goes around obstacles? <a href="https://viterbi-web.usc.edu/~jcarlsso/obstacles.pdf">Our paper</a> finds the best split by giving each facility a price and adjusting the prices until the shares are equal.</p></div>
+<div class="play"><div><canvas id="map" tabindex="0" role="img" aria-label="Map of six facilities and seven obstacles, coloured by the facility that serves each point. Press 1 to 6 to choose a facility and the arrow keys to move it."></canvas>
+<p class="small" style="margin-top:10px">Drag a numbered facility. Point anywhere else to see the shortest route around the obstacles. Rings mark equal travel distance.</p></div>
+<div class="ctl"><div class="seg" role="group" aria-label="How to divide the territory"><button id="near" type="button" aria-pressed="false">Nearest facility</button><button id="equal" type="button" aria-pressed="true">Equal workload</button></div>
+<div><p class="small" style="margin-bottom:10px"><b>Share of the workload.</b> The line marks an equal share.</p><div id="shares"></div></div>
+<p>Average trip: <b id="trip"></b> of the map's width</p>
+<div class="two"><button id="best" type="button">Improve locations</button><button id="town" type="button" aria-pressed="false">Add a busy town</button><button id="again" type="button">Reset</button></div></div></div>
+<p class="note">A simplified version of the method, solved live in your browser on an invented map. The paper, by John Gunnar Carlsson, Erik Carlsson and Raghuveer Devulapalli (2012), applies it to emergency phones on the University of Minnesota's St. Paul campus and drone launch sites in the mountains of Drass. My talk on this work won third prize in the 2012 INFORMS Interactive Session Competition.</p>
+</div></section>
+<style>
+.fly{background:light-dark(#ffe5dd,#2d1a16)}.fly h2{margin-bottom:0}.fly .top{max-width:68ch;margin-bottom:22px}.fly .top p{margin-top:10px}
+#alt,#spd{display:block;width:100%}#alt{height:clamp(270px,34vw,400px);border-radius:6px 6px 0 0}#spd{height:clamp(130px,15vw,170px);border-radius:0 0 6px 6px;margin-top:2px}
+.rules{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}.rules b{margin-right:4px}.rules button{background:transparent;color:var(--ink);border:2px solid var(--ink);padding:6px 14px;line-height:1.2}.rules button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.rules button::before{content:"Off";font-weight:800;margin-right:8px;opacity:.75}.rules button[aria-pressed=true]::before{content:"On"}
+.out{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:20px 44px;margin-top:20px;align-items:start}
+.tab{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.tab th,.tab td{text-align:right;padding:7px 0 7px 10px;border-bottom:1px solid color-mix(in srgb,var(--ink) 30%,transparent);font-weight:600}.tab th:first-child{text-align:left;padding-left:0}.tab thead th{border-bottom:2px solid var(--ink)}.tab td:last-child{font-weight:800;color:light-dark(#b23020,#ff9a88)}
+.key{display:inline-block;width:20px;height:0;border-top:4px solid #d99a00;vertical-align:middle;margin-right:7px}.key.f{border-top:3px dashed var(--ink)}
+.dial{display:grid;gap:4px;margin-bottom:12px;font-weight:600}.dial input{width:100%;height:36px;margin:0;accent-color:var(--hot)}.dial i{font-style:normal}.dial span{display:flex;justify-content:space-between;gap:10px;font-weight:400;font-size:15px}
+#vsay{font-size:15px;margin-top:12px;min-height:3.1em}.fly .note{margin-top:18px}.go2{display:flex;gap:10px}.go2 button{flex:1}
+@media(max-width:760px){.out{grid-template-columns:minmax(0,1fr)}.rules b{width:100%}}
+</style>
+<section class="band fly" id="flight" hidden><div class="in"><div class="top"><h2>Master's research: takeoff to landing, optimized</h2>
+<p>What is the best altitude and speed at every point of a flight? <a href="https://conservancy.umn.edu/server/api/core/bitstreams/aed55276-ce5a-4bc9-a33b-33ebed95eed5/content">My thesis</a> used A* search to answer that, with and without air traffic control (ATC) rules. Switch the rules on and off to see what they cost.</p></div>
+<div class="rules" role="group" aria-label="Air traffic control rules"><b>ATC rules</b><button id="r0" type="button" aria-pressed="true">250 knots below 10,000 ft</button><button id="r1" type="button" aria-pressed="true">Constant-speed climb and descent</button><button id="r2" type="button" aria-pressed="true">Step-down approach</button></div>
+<canvas id="alt" role="img" aria-label="Altitude against distance for the unrestricted flight and the flight that follows the ATC rules, over the area A* searched"></canvas><canvas id="spd" role="img" aria-label="Airspeed against distance for both flights"></canvas>
+<div class="out"><div><table class="tab"><thead><tr><th></th><th><span class="key f"></span>No rules</th><th><span class="key"></span>ATC rules</th><th>Cost of rules</th></tr></thead><tbody><tr><th>Fuel</th><td id="f0"></td><td id="f1"></td><td id="f2"></td></tr><tr><th>Time</th><td id="t0"></td><td id="t1"></td><td id="t2"></td></tr></tbody></table><p id="vsay"></p></div>
+<div><label class="dial" for="ci">What matters more?<input id="ci" type="range" min="0" max="100" step="10" value="30"><span><i>Saving fuel</i><i>Saving time</i></span></label>
+<label class="dial" for="rng"><span style="font:inherit">Flight distance <output id="rngo"></output></span><input id="rng" type="range" min="250" max="500" step="25" value="400"></label>
+<div class="go2"><button id="vfly" type="button">Fly it</button><button id="vreset" type="button">Reset</button></div></div></div>
+<p class="note">A simplified model of a generic 150,000 lb jet, using the thesis's thrust, wing loading, fuel flow and climb and descent limits. It starts and ends at 150 knots, keeps weight constant, ignores wind, and uses textbook values for drag. A* here estimates the remaining cost as steady cruise plus the cheapest descent, a stronger estimate than the thesis used. The figures come from this demo, not from the thesis.</p>
+</div></section>
+
+<style>.pubs{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:40px clamp(40px,7vw,96px)}.pubs ul{list-style:none;padding:0;margin-top:14px}.pubs li{padding:14px 0;border-top:1px solid var(--line)}.pubs li span{display:block;font-size:15px;color:var(--soft);margin-top:4px}@media(max-width:760px){.pubs{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band" id="publications"><div class="in"><h2>Publications and awards</h2><div class="pubs">
+<div><h3>Selected publications</h3><ul>
+<li>Spatial partitioning algorithms for data visualization<span>R. Devulapalli, M. Quist, J. G. Carlsson. Visualization and Data Analysis, 2014</span></li>
+<li>Balancing workloads of service vehicles over a geographic territory<span>J. G. Carlsson, E. Carlsson, R. Devulapalli. IEEE/RSJ IROS, 2013</span></li>
+<li>Dividing a territory among several facilities<span>J. G. Carlsson, R. Devulapalli. INFORMS Journal on Computing, 2013</span></li></ul></div>
+<div><h3>Awards</h3><ul>
+<li>Intel Achievement Award, 2021<span>Intel's top individual honor, for DCDiag</span></li>
+<li>Best performer, Q3 2015<span>Intel Computational Lithography Technology</span></li>
+<li>Third prize, 2012<span>INFORMS Interactive Session Competition, for Ph.D. research</span></li></ul></div>
+</div></div></section>
+
 <style>.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px}.edu p{margin-top:6px}.skills{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 28px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}dt{font-weight:600}@media(max-width:700px){.edu{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:12px}}</style>
-<section class="band" id="education" style="padding-top:0"><div class="in"><h2>Education and skills</h2><div class="edu">
-<div><h3>Ph.D., Industrial and Systems Engineering</h3><p>University of Minnesota, 2014. Research in geometric algorithms for resource allocation and facility location.</p></div>
-<div><h3>M.S., Aerospace Engineering</h3><p>University of Minnesota, 2011</p></div>
+<div class="tr trD" aria-hidden="true"><svg viewBox="0 0 1600 180" preserveAspectRatio="none"><path class="gr" d="M0 168H1600"/><path class="fl" d="M90 168C190 168 210 92 300 92H400C470 92 480 24 580 24H1060C1150 24 1160 84 1230 84H1310C1390 84 1420 168 1510 168"/><path class="pt" d="M90 168h.01M1510 168h.01"/><path class="pt now" d="M820 24h.01"/></svg></div>
+<section class="band" id="education"><div class="in"><h2>Education and skills</h2><div class="edu">
+<div><h3>Ph.D., Industrial and Systems Engineering</h3><p>University of Minnesota, 2014. Research in geometric algorithms for resource allocation and facility location. <a href="#research">Try the demo</a></p></div>
+<div><h3>M.S., Aerospace Engineering</h3><p>University of Minnesota, 2011. Thesis on aircraft trajectory optimization. <a href="#flight">Try the demo</a></p></div>
 <div><h3>B.Tech., Aerospace Engineering</h3><p>Indian Institute of Technology, Kharagpur, 2009</p></div></div>
 <dl class="skills"><dt>Languages</dt><dd>C, C++, x86 assembly, Python, Java</dd><dt>SIMD</dt><dd>AVX-512, AVX2, SSE4.2, NEON, SVE, Google Highway</dd><dt>Tools</dt><dd>VTune, perf, gdb, GitHub Copilot</dd></dl>
 </div></section>
 
+<style>
+/* whitespace and transitions */
+.tr svg{display:block;width:100%;height:clamp(96px,12vw,180px)}.tr path{vector-effect:non-scaling-stroke}
+.trA{padding-top:clamp(56px,7vw,104px)}.trA path{fill:none;stroke-width:clamp(3px,.45vw,6px)}
+.trB path{fill:var(--tint)}
+.trC path{fill:var(--tint)}.trC .hot{fill:#ff8a75}
+.trD{padding:0 max(5vw,16px)}.trD svg{max-width:1180px;margin:auto}.trD path{fill:none;stroke-linecap:round}.trD .gr{stroke:var(--line);stroke-width:2;stroke-dasharray:2 9}.trD .fl{stroke:var(--link);stroke-width:4}.trD .pt{stroke:var(--link);stroke-width:14}.trD .now{stroke:var(--hot);stroke-width:18}
+section.band{padding-top:clamp(64px,9vw,128px);padding-bottom:clamp(64px,9vw,128px)}
+h2{margin-bottom:clamp(32px,4vw,52px)}
+header.hero{padding-bottom:clamp(44px,6vw,80px)}header .lead{margin-top:22px}header .go{margin-top:26px}
+.hl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 36px;margin-top:clamp(36px,4.5vw,60px);padding-top:clamp(28px,3.5vw,44px);border-top:1px solid rgba(255,255,255,.3)}.hl b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1.05;color:#ffd23f}.hl small{font-size:16px}.hl span{display:block;font-size:15px;line-height:1.4;margin-top:8px}@media(max-width:900px){.hl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#demos{padding-bottom:clamp(28px,3.5vw,44px)}#demos .pick{margin-top:0;padding-top:0;border:0;gap:18px}
+section#merge{padding-top:0;padding-bottom:clamp(56px,7vw,96px)}
+#merge #net{margin:28px 0}#merge .sorts{margin-bottom:28px}.cap{margin-top:20px}.cap+.strips{margin-top:28px}
+.uses{gap:52px clamp(40px,7vw,96px);margin-top:clamp(44px,5vw,68px);padding-top:clamp(40px,4.5vw,60px)}.uses th,.uses td{padding:12px 0}.uses p{margin-top:14px}.uses dl{gap:14px 24px;margin-top:26px}.uses table{margin-top:14px}#merge .uses+.how{margin-top:32px}
+section .in>.top,.jv .top,.npx .top,.dcx .top,.lab .top,.fly .top{margin-bottom:clamp(30px,3.6vw,46px)}.band .top p{margin-top:18px}.band .nt{margin-bottom:clamp(30px,3.4vw,44px)}#merge .nt{margin-bottom:28px}
+.band .chip{padding:clamp(18px,2.6vw,34px)}.jres{gap:44px clamp(40px,6vw,80px);margin-top:clamp(40px,4.6vw,60px)}.jres h3{margin-bottom:12px}
+.band .pk,.band .pkh,.band .dskill,.band .out{margin-top:clamp(38px,4.4vw,56px)}.band .pkh+.jres{margin-top:20px}.band .pk>p,.band .dskill p{margin-top:12px}.band .jbar,.band .rules{margin-bottom:22px}.band .in .note{margin-top:32px}.band details.more .note{margin-top:6px}
+section#results{padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(40px,5vw,72px)}#results h2{margin-bottom:clamp(32px,4vw,52px)}
+#bars{gap:clamp(44px,5vw,64px) clamp(40px,7vw,96px)}#bars h3{padding-bottom:12px}.row{padding:11px 0}
+.basis{margin-top:clamp(36px,4vw,52px);color:var(--soft);font-size:16px}
+details.more{margin-top:12px;font-size:15px}details.more summary{cursor:pointer;font-weight:600;padding:10px 0;width:max-content;max-width:100%;text-decoration:underline;text-underline-offset:3px}details.more .note,details.more .est{margin:6px 0 0;padding:0;border:0;max-width:80ch}
+section#projects{padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(40px,5vw,64px)}
+.pj{padding:clamp(36px,4.2vw,56px) 0;row-gap:20px}.pj .use{margin-top:20px}.trio{margin-top:30px}.pj+.more,#projects details.more{margin-top:20px}
+section#experience{padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(48px,6vw,80px)}
+.job{padding:clamp(36px,4.2vw,56px) 0;row-gap:18px}.job:last-child{padding-bottom:0}.job li{margin-bottom:15px}.job ul{margin-top:22px}.role{margin-top:20px}.kpi{margin:36px 0 40px;gap:32px 36px}.kpi span{margin-top:10px}
+section#education{padding-top:clamp(48px,6vw,88px)}.edu{gap:40px clamp(36px,5vw,72px)}.edu p{margin-top:12px}.skills{margin-top:clamp(44px,5vw,68px);padding-top:clamp(36px,4vw,52px);row-gap:18px}
+@media(max-width:700px){.skills{row-gap:4px}.skills dd{margin-bottom:18px}}
+</style>
 <footer class="band hero" id="contact" style="padding-top:clamp(40px,6vw,72px)"><div class="in"><h2 style="margin:0">Get in touch</h2><p class="lead">Based in Hyderabad, India. Email is the best way to reach me.</p>
 <div class="go"><a href="mailto:devulapalli.raghuveer@gmail.com">devulapalli.raghuveer@gmail.com</a><a href="https://www.linkedin.com/in/raghuveer-devulapalli-27685917/">LinkedIn</a><a href="https://github.com/r-devulap">GitHub</a></div></div></footer>
 
 <script>{
 const pg='https://www.postgresql.org/message-id/';
 const data=[
-['Single-precision math functions','NumPy, with Intel SVML',32,'32x','https://github.com/numpy/numpy/pull/19478'],
-['16-bit integer sort','NumPy',16,'about 16x','https://github.com/numpy/numpy/pull/22315'],
-['Double-precision math functions','NumPy, with Intel SVML',14,'14x','https://github.com/numpy/numpy/pull/19478'],
-['64-bit sort','NumPy',10,'about 10x','https://github.com/numpy/numpy/pull/22315'],
-['CRC32C','PostgreSQL',3,'3x',pg+'PH8PR11MB828644925A421E20A2845B23FBD32@PH8PR11MB8286.namprd11.prod.outlook.com'],
-['Page checksums','PostgreSQL',2,'2x',pg+'flat/CA%2BYyo5RihTRUdUdanuNYhjQeXQY6412FWjzaxJAQR5MGX83=EQ@mail.gmail.com'],
-['String search (strstr)','glibc',2,'up to 2x','https://inbox.sourceware.org/libc-alpha/20220526202209.1382238-1-raghuveer.devulapalli@intel.com/'],
-['Bit counting','PostgreSQL',1.46,'1.46x',pg+'flat/BL1PR11MB5304097DF7EA81D04C33F3D1DCA6A@BL1PR11MB5304.namprd11.prod.outlook.com'],
-['Bit counting','Valkey',1.27,'1.27x','https://github.com/valkey-io/valkey/pull/2213']];
-document.getElementById('bars').innerHTML=data.map(([n,p,v,t,u])=>`<div class="row"><div><a href="${u}">${n}</a><span>${p}</span></div><div class="bar"><i style="width:${v/32*72}%"></i><b>${t}</b></div></div>`).join('');
+['JVector',[
+['Search throughput, int8 vs float32',3.6,'3.6x','https://github.com/datastax/jvector/pull/709'],
+['Index build, lock contention removed',2.33,'2.3x','https://github.com/datastax/jvector/pull/681'],
+['Index build, Java to C++ kernels',1.35,'1.35x','https://github.com/datastax/jvector/pull/668'],
+['Search latency on AWS Graviton',1.67,'up to 1.7x','https://github.com/datastax/jvector/pull/723'],
+['Index build on AWS Graviton',1.41,'up to 1.4x','https://github.com/datastax/jvector/pull/723']]],
+['PostgreSQL',[
+['CRC32C',3,'3x',pg+'PH8PR11MB828644925A421E20A2845B23FBD32@PH8PR11MB8286.namprd11.prod.outlook.com'],
+['Page checksums',2,'2x',pg+'flat/CA%2BYyo5RihTRUdUdanuNYhjQeXQY6412FWjzaxJAQR5MGX83=EQ@mail.gmail.com'],
+['Bit counting',1.46,'1.46x',pg+'flat/BL1PR11MB5304097DF7EA81D04C33F3D1DCA6A@BL1PR11MB5304.namprd11.prod.outlook.com']]],
+['NumPy: x86-simd-sort and math kernels',[
+['16-bit sort',16,'about 16x','https://github.com/numpy/numpy/pull/22315'],
+['32-bit sort',12.5,'11–14x','https://github.com/numpy/numpy/pull/20133'],
+['64-bit sort',10,'about 10x','https://github.com/numpy/numpy/pull/22315'],
+['float32 log',7.64,'7.6x','https://github.com/numpy/numpy/pull/13134'],
+['float32 exp',7.25,'7.3x','https://github.com/numpy/numpy/pull/13134']]],
+['More projects',[
+['glibc string search (strstr)',2,'up to 2x','https://inbox.sourceware.org/libc-alpha/20220526202209.1382238-1-raghuveer.devulapalli@intel.com/'],
+['oneDAL random forest and extra trees, 16 threads, using x86-simd-sort',1.39,'up to 1.39x','https://github.com/uxlfoundation/oneDAL/pull/4074'],
+['Valkey bit counting',1.27,'1.27x','https://github.com/valkey-io/valkey/pull/2213']]]];
+document.getElementById('bars').innerHTML=data.map(([g,rows])=>`<div><h3>${g}</h3>${rows.map(([n,v,t,u])=>`<div class="row"><a href="${u}">${n}</a><i style="width:${v/16*100}%"></i><b>${t}</b></div>`).join('')}</div>`).join('');
 
-const layers=[[[0,1],[2,3],[4,5],[6,7]],[[0,2],[1,3],[4,6],[5,7]],[[1,2],[5,6]],[[0,4],[1,5],[2,6],[3,7]],[[2,4],[3,5]],[[1,2],[3,4],[5,6]]];
-const svg=document.getElementById('net');let vals=[62,17,91,38,8,75,29,54];
-const mixc=t=>`rgb(255,${Math.round(226-t*124)},${Math.round(110-t*22)})`;
+// Bitonic merge of four sorted 4-lane vectors: pairs first, then the two runs of eight.
+const steps=[],flip=(n)=>{const L=[];for(let b=0;b<16;b+=n)for(let i=0;i<n/2;i++)L.push([b+i,b+n-1-i]);steps.push(L);},half=d=>{const L=[];for(let i=0;i<16;i++)if(!(i&d))L.push([i,i+d]);steps.push(L);};
+flip(8);half(2);half(1);flip(16);half(4);half(2);half(1);
+const say=['Four vectors, each already sorted. Nothing is in order across them yet.','Step 1 of 7: line up each pair of vectors end to end. Smaller values move up, larger ones down.','Step 2 of 7: compare values two lanes apart.','Step 3 of 7: compare neighbors. Now there are two sorted runs of eight.','Step 4 of 7: line up the two runs of eight end to end.','Step 5 of 7: compare values four lanes apart.','Step 6 of 7: compare values two lanes apart.','Step 7 of 7: compare neighbors. All 16 values are in order.'];
+const el=i=>document.getElementById(i),svg=el('net'),bar=el('step'),play=el('play'),NS=7,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let vals=[12,37,58,91,5,29,63,84,21,44,70,96,8,33,49,77],mode=0,order=[2,0,3,1,5,7,4,6,9,8,11,10,14,12,15,13],pos=NS,timer=0,last=0,G=null;
+const stops=[[255,243,176],[255,210,63],[255,154,92],[255,116,106]];
+const shade=t=>{const q=Math.min(2.999,t*3),i=q|0,f=q-i;return`rgb(${stops[i].map((c,k)=>Math.round(c+(stops[i+1][k]-c)*f))})`;};
+const ease=(a,b,f)=>{let l=0,r=1;for(let i=0;i<14;i++){const t=(l+r)/2,x=1.5*(1-t)*t+t*t*t;x<f?l=t:r=t;}const t=(l+r)/2;return a+(b-a)*(3*t*t-2*t*t*t);};
+function build(){
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const bw=[W<600?28:46,W<600?46:78,W<600?36:52][mode],top=26,gap=W<600?7:11,lh=(H-top-4-3*gap)/16,y=i=>top+lh*(i+.5)+gap*(i>>2),s=(W-3*bw-8)/7,x0=4+bw,mid=x0+3*s,x3=mid+bw,end=x3+4*s;
+ const xs=k=>k<3?x0+k*s:x3+(k-3)*s,rank=new Map([...vals].sort((a,b)=>a-b).map((v,i)=>[v,i/15]));
+ const pay=payload(),lane=vals.map((v,i)=>[i]),at=vals.map((_,i)=>i);let ties='';
+ steps.forEach((L,k)=>{L.forEach(([p,q],j)=>{const n=L.filter(([a,b])=>a<q&&b>p),o=n.findIndex(c=>c[0]===p),gx=xs(k)+s*(.5+(o-(n.length-1)/2)*.055);
+   ties+=`<g data-k="${k}"><path d="M${gx} ${y(p)}V${y(q)}" stroke="#fff" stroke-width="1.5"/><circle cx="${gx}" cy="${y(p)}" r="2.5" fill="#fff"/><circle cx="${gx}" cy="${y(q)}" r="2.5" fill="#fff"/></g>`;
+   if(vals[at[p]]>vals[at[q]])[at[p],at[q]]=[at[q],at[p]];});
+  at.forEach((v,i)=>lane[v].push(i));});
+ let lines='';lane.forEach((L,v)=>{let d=`M${x0-bw/2} ${y(L[0])}`;for(let k=0;k<7;k++){const a=xs(k)+s*.12,b=xs(k)+s*.88,m=(a+b)/2;d+=`L${a} ${y(L[k])}`+(L[k]===L[k+1]?`L${b} ${y(L[k])}`:`C${m} ${y(L[k])} ${m} ${y(L[k+1])} ${b} ${y(L[k+1])}`);}
+  lines+=`<path d="${d}L${end+bw/2} ${y(L[7])}" stroke="${shade(rank.get(vals[v]))}"/>`;});
+ const box=(x,a,b)=>`<rect x="${x-3}" y="${y(a)-lh/2-2}" width="${bw+6}" height="${y(b)-y(a)+lh+4}" rx="5" fill="#04383c" stroke="#fff" stroke-width="1.5"/>`;
+ const fs=Math.max(13,Math.min(16,lh*.72)),kw=mode===1?bw*.56:bw;
+ // what travels: the number, the key with its letter, or for argsort only a position, colored by the number it points to
+ const face=(v,cx,cy,st='')=>`<rect x="${cx-bw/2}" y="${cy-lh/2+1}" width="${kw}" height="${lh-2}" rx="3" fill="${shade(rank.get(vals[v]))}"${st}/><text x="${cx-bw/2+kw/2}" y="${cy+fs*.36}">${mode===2?`[${pay[v]}]`:vals[v]}</text>`+(mode===1?`<rect x="${cx-bw/2+kw}" y="${cy-lh/2+1}" width="${bw-kw}" height="${lh-2}" rx="3" fill="#fff"${st}/><text x="${cx+bw/2-(bw-kw)/2}" y="${cy+fs*.36}" font-weight="800">${pay[v]}</text>`:''),cells=(x,k)=>lane.map((L,v)=>face(v,x+bw/2,y(L[k]))).join('');
+ const head=(x,a,t)=>`<text x="${x}" y="14" text-anchor="${a}" fill="#fff" font-size="${W<600?13:15}">${t}</text>`;
+ const chips=lane.map((L,v)=>`<g>${face(v,0,0,' stroke="#04383c"')}</g>`).join('');
+ svg.innerHTML=`<defs><clipPath id="seen"><rect x="0" y="0" height="${H}" width="0"/></clipPath></defs><g fill="none" stroke-width="${Math.max(3,lh*.24)}" stroke-linejoin="round"><g opacity=".2">${lines}</g><g clip-path="url(#seen)">${lines}</g></g><g id="ties">${ties}</g><g font-weight="600" font-size="${fs}" text-anchor="middle" fill="#102324"><g>${[0,4,8,12].map(a=>box(4,a,a+3)).join('')}${cells(4,0)}</g><g id="b3">${box(mid,0,7)+box(mid,8,15)}${cells(mid,3)}</g><g id="b7">${box(end,0,15)}${cells(end,7)}</g><g id="chips">${chips}</g></g><g font-weight="600">${head(1,'start','4 sorted vectors')+head(mid+bw/2,'middle','2 runs of 8')+head(W-1,'end','1 run of 16')}</g>`;
+ const hx=k=>k===0?4+bw/2:k===3?mid+bw/2:k===7?end+bw/2:k<3?xs(k):xs(k);
+ G={lane,y,xs,s,hx};strips(rank);show();}
+const MSG='SIMDSORTSTHEMALL';
+function payload(){if(!mode)return[];const up=[...vals].sort((a,b)=>a-b);return vals.map((v,i)=>mode===1?MSG[up.indexOf(v)]:order[i]);}
+function strips(rank){const top=el('sarr'),box=el('strips');if(mode!==2){top.innerHTML=box.innerHTML='';return;}const arr=[];order.forEach((o,i)=>arr[o]=vals[i]);const out=arr.map((v,i)=>i).sort((a,b)=>arr[a]-arr[b]),c=v=>`background:${shade(rank.get(v))}`;
+ top.innerHTML=`<div><p>Your array stays exactly where it is</p><div>${arr.map((v,i)=>`<span><small>[${i}]</small><i style="display:block;${c(v)}">${v}</i></span>`).join('')}</div></div>`;
+ box.innerHTML=`<div class="sout"><p>What argsort returns: the positions</p><div>${out.map(i=>`<i style="${c(arr[i])}">[${i}]</i>`).join('')}</div></div><div class="sout"><p>Read your array in that order and it comes out sorted</p><div>${out.map(i=>`<i style="background:#fff">${arr[i]}</i>`).join('')}</div></div>`;}
+const intro=['Sorts the numbers themselves: <code>qsort(arr, n)</code>. The library cuts a big array into small pieces, and networks like this one finish each piece.','Sorts keys and brings their data along: <code>keyvalue_qsort(key, val, n)</code>. Here each number is a key and each letter is its value.','Leaves the array alone and returns the positions that would sort it: <code>argsort(arr, n)</code>. Only positions travel through the network. Each one has the color of the number it points to.'],
+note=['A bitonic merge, the network at the heart of <a href="https://github.com/numpy/x86-simd-sort">x86-simd-sort</a>. Every step makes the same eight comparisons at once, whatever the data, so it maps straight onto SIMD min and max.','The same network, but only the keys are compared. Min and max sort the keys, and the mask of which keys moved then moves the letters, held in registers of their own.','The same network again. The library looks up the number behind each position, compares those, and moves only the positions. Your array is read but never written.'],
+last8=['','All 16 keys are in order, and the letters that came with them now read SIMD SORTS THEM ALL.','The positions now lead from the smallest number to the largest.'],first=['','Four vectors of keys, each already sorted, with their letters attached.','Four vectors of positions, each already sorted by the numbers they point to.'];
+const say2=['','Step 1 of 7: line up each pair of vectors end to end. Positions of smaller numbers move up.','Step 2 of 7: compare the numbers behind positions two lanes apart.','Step 3 of 7: compare neighbors. Now there are two sorted runs of eight positions.','Step 4 of 7: line up the two runs of eight end to end.','Step 5 of 7: compare the numbers behind positions four lanes apart.','Step 6 of 7: compare the numbers behind positions two lanes apart.'];
+const words=n=>mode===2&&n>0&&n<7?say2[n]:mode&&n===0?first[mode]:mode&&n===7?'Step 7 of 7: compare neighbors. '+last8[mode]:say[n];
+function pickSort(m){mode=m;[0,1,2].forEach(i=>el('st'+i).setAttribute('aria-pressed',i===m));el('sintro').innerHTML=intro[m];el('snote').innerHTML=note[m];}
+function show(){if(!G)return;const{lane,y,xs,s,hx}=G,k=Math.min(6,Math.floor(pos)),f=pos-k,x=hx(k)+(hx(k+1)-hx(k))*f,r=Math.max(0,Math.min(1,((x-xs(k))/s-.12)/.76));
+ svg.querySelector('#seen rect').setAttribute('width',x);
+ const rest=pos===0||pos===3||pos===7;
+ [...el('chips').children].forEach((c,v)=>c.setAttribute('transform',`translate(${x} ${ease(y(lane[v][k]),y(lane[v][k+1]),r)})`));el('chips').style.display=rest?'none':'';
+ el('b3').setAttribute('opacity',pos>=3?1:.18);el('b7').setAttribute('opacity',pos===7?1:.18);
+ const cur=Math.ceil(pos)-1;for(const t of el('ties').children)t.setAttribute('opacity',+t.dataset.k===cur&&pos<7?.85:.16);
+ const n=Math.ceil(pos);bar.value=pos;const w=words(n);bar.setAttribute('aria-valuetext',w);if(el('say').textContent!==w)el('say').textContent=w;for(const o of document.querySelectorAll('.sout div'))o.style.opacity=pos===7?1:.15;}
+function halt(){cancelAnimationFrame(timer);timer=0;play.textContent='Play';}
+function run(now){const dt=Math.min(50,now-last);last=now;
+ if(hold>0)hold-=dt;else{const b=Math.floor(pos)+1;pos=Math.min(b,pos+dt/950);if(pos===b)hold=b===3?900:350;}
+ show();if(pos>=NS)return halt();timer=requestAnimationFrame(run);}
+let hold=0;
+function begin(){if(pos>=NS)pos=0;hold=pos===0?700:0;last=performance.now();play.textContent='Pause';cancelAnimationFrame(timer);timer=requestAnimationFrame(run);}
+play.onclick=()=>timer?halt():begin();
+bar.oninput=()=>{halt();pos=+bar.value;show();};
+el('mix').onclick=()=>{const s=new Set();while(s.size<16)s.add(1+Math.floor(Math.random()*99));const a=[...s];vals=[0,4,8,12].flatMap(i=>a.slice(i,i+4).sort((p,q)=>p-q));order=[0,4,8,12].flatMap(i=>[0,1,2,3].map(j=>[Math.random(),i+j]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]));halt();pos=0;build();if(calm){pos=NS;show();}else begin();};
+[0,1,2].forEach(m=>el('st'+m).onclick=()=>{halt();pickSort(m);pos=calm?NS:0;build();if(!calm)begin();});pickSort(0);
+const ro=new ResizeObserver(build);ro.observe(svg);build();
+if(!calm){pos=0;show();const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();if(!timer&&pos===0)begin();}},{threshold:.4});io.observe(svg);}
+}</script>
+<script>{
+// Equal-workload partition with obstacles: fast marching for distances, price updates for balance.
+const W=200,H=125,h=1/H,N=W*H,Z=3,IW=W*Z,IH=H*Z,K=6,TIE=.02;
+const obs=[[[.22,.18],[.42,.12],[.47,.30],[.30,.38]],[[.62,.42],[.72,.36],[.80,.70],[.66,.74]],[[.95,.12],[1.25,.16],[1.22,.26],[.98,.24]],[[1,.46],[1.2,.40],[1.16,.62]],[[.20,.60],[.42,.56],[.46,.66],[.24,.76]],[[1,.78],[1.32,.72],[1.36,.82],[1.04,.88]],[[1.38,.34],[1.46,.34],[1.46,.6],[1.28,.6],[1.28,.53],[1.38,.53]]];
+const start=[[.12,.3],[.55,.2],[.53,.5],[.88,.35],[.9,.66],[1.52,.2]];
+const col=[[255,210,63],[43,150,152],[255,138,117],[160,214,208],[214,78,56],[246,176,104]];
+const $=i=>document.getElementById(i),cv=$('map'),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const inside=(x,y)=>obs.some(p=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[a,b]=p[i],[d,e]=p[j];if((b>y)!==(e>y)&&x<(d-a)*(y-b)/(e-b)+a)c=!c;}return c;});
+const wall=new Uint8Array(N);for(let i=0;i<N;i++)wall[i]=inside((i%W+.5)*h,((i/W|0)+.5)*h)?1:0;
+let P,D=[],F=[],U=[],lam=new Float64Array(K),stp=new Float64Array(K),old=new Float64Array(K),g=new Float64Array(K),trip=0,equal=true,town=false,run=0,tour=0,moved=0,pick=0,hold=-1,ptr=null,raf=0;
+const w=new Float32Array(N),own=new Uint8Array(N);
+function demand(){let s=0;for(let i=0;i<N;i++){const x=(i%W+.5)*h-1.2,y=((i/W|0)+.5)*h-.68;w[i]=wall[i]?0:1+(town?14*Math.exp(-(x*x+y*y)/.018):0);s+=w[i];}for(let i=0;i<N;i++)w[i]/=s;}
+function march([px,py]){
+ const d=new Float32Array(N).fill(1e9),done=new Uint8Array(N),hk=[],hv=[];
+ const push=(k,v)=>{let i=hk.length;hk.push(k);hv.push(v);while(i){const p=(i-1)>>1;if(hk[p]<=k)break;hk[i]=hk[p];hv[i]=hv[p];i=p;}hk[i]=k;hv[i]=v;};
+ const pop=()=>{const v=hv[0],k=hk.pop(),u=hv.pop(),n=hk.length;if(n){let i=0;for(;;){let c=2*i+1;if(c>=n)break;if(c+1<n&&hk[c+1]<hk[c])c++;if(hk[c]>=k)break;hk[i]=hk[c];hv[i]=hv[c];i=c;}hk[i]=k;hv[i]=u;}return v;};
+ const a=Math.floor(px/h),b=Math.floor(py/h);
+ for(let y=Math.max(0,b-3);y<=Math.min(H-1,b+3);y++)for(let x=Math.max(0,a-3);x<=Math.min(W-1,a+3);x++){const i=y*W+x;if(!wall[i]){d[i]=Math.hypot((x+.5)*h-px,(y+.5)*h-py);push(d[i],i);}}
+ while(hk.length){const i=pop();if(done[i])continue;done[i]=1;const x=i%W,y=i/W|0;
+  for(let q=0;q<4;q++){const X=x+(q===0)-(q===1),Y=y+(q===2)-(q===3);if(X<0||Y<0||X>=W||Y>=H)continue;const j=Y*W+X;if(done[j]||wall[j])continue;
+   const l=Math.min(X?d[j-1]:1e9,X<W-1?d[j+1]:1e9),t=Math.min(Y?d[j-W]:1e9,Y<H-1?d[j+W]:1e9),m=Math.min(l,t),e=Math.abs(l-t),v=e>=h?m+h:(l+t+Math.sqrt(2*h*h-e*e))/2;
+   if(v<d[j]){d[j]=v;push(v,j);}}}
+ return d;}
+function field(k){
+ const d=D[k]=march(P[k]),f=F[k]=new Float32Array(N);
+ for(let i=0;i<N;i++)f[i]=d[i]>1e8?1e9:d[i]+TIE*Math.hypot((i%W+.5)*h-P[k][0],((i/W|0)+.5)*h-P[k][1]);
+ const e=f.slice();for(let r=0;r<3;r++){const s=e.slice();for(let i=0;i<N;i++)if(s[i]>1e8){let a=0,n=0;const x=i%W;for(const j of[x?i-1:-1,x<W-1?i+1:-1,i-W,i+W])if(j>=0&&j<N&&s[j]<1e8){a+=s[j];n++;}if(n)e[i]=a/n;}}
+ const u=U[k]||(U[k]=new Float32Array(IW*IH));
+ for(let y=0;y<IH;y++){const v=Math.min(H-1.001,Math.max(0,(y+.5)/Z-.5)),b=v|0,t=v-b;for(let x=0;x<IW;x++){const q=Math.min(W-1.001,Math.max(0,(x+.5)/Z-.5)),a=q|0,s=q-a,i=b*W+a;u[y*IW+x]=(e[i]*(1-s)+e[i+1]*s)*(1-t)+(e[i+W]*(1-s)+e[i+W+1]*s)*t;}}}
+function assign(){g.fill(0);trip=0;for(let i=0;i<N;i++){if(!w[i])continue;let b=0,m=1e9;for(let k=0;k<K;k++){const v=F[k][i]-lam[k];if(v<m){m=v;b=k;}}own[i]=b;g[b]+=w[i];trip+=w[i]*D[b][i];}}
+const gap=()=>equal?Math.max(...g.map(v=>Math.abs(v-1/K))):Math.max(...lam.map(Math.abs));
+function step(){ // raise the price credit of under-loaded facilities, lower the others
+ if(equal)for(let k=0;k<K;k++){const r=1/K-g[k];stp[k]=Math.min(.05,Math.max(1e-5,stp[k]*(r*old[k]>0?1.25:.45)));old[k]=r;if(Math.abs(r)>.0008)lam[k]+=Math.sign(r)*stp[k];}
+ else for(let k=0;k<K;k++)lam[k]=Math.abs(lam[k])<.001?0:lam[k]*.86;
+ assign();}
+const fresh=()=>{stp.fill(.012);old.fill(0);};
+const free=(x,y)=>{if(x<.04||y<.04||x>1.56||y>.96)return false;for(let a=0;a<12;a++)if(inside(x+.034*Math.cos(a*.5236),y+.034*Math.sin(a*.5236)))return false;return !inside(x,y);};
+function sees(x,y,X,Y){const n=Math.ceil(Math.hypot(X-x,Y-y)/(h*.7));for(let s=1;s<n;s++){const a=(x+(X-x)*s/n)/h|0,b=(y+(Y-y)*s/n)/h|0;if(wall[b*W+a])return false;}return true;}
+function route(k,x,y){ // cells downhill to the facility, then pulled taut
+ const d=D[k];let i=Math.min(H-1,Math.max(0,y/h|0))*W+Math.min(W-1,Math.max(0,x/h|0));if(d[i]>1e8)return null;const c=[[x,y]];
+ for(let n=0;n<600;n++){let b=i;const X=i%W,Y=i/W|0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){const p=X+u,q=Y+v;if(p<0||q<0||p>=W||q>=H)continue;const j=q*W+p;if(d[j]<d[b])b=j;}if(b===i)break;i=b;c.push([(i%W+.5)*h,((i/W|0)+.5)*h]);}
+ c.push(P[k]);const o=[c[0]];let a=0;while(a<c.length-1){let b=c.length-1;while(b>a+1&&!sees(...c[a],...c[b]))b--;o.push(c[b]);a=b;}return o;}
+function improve(k){ // one step toward the point with the shortest total travel
+ const list=[];for(let i=0;i<N;i++)if(w[i]&&own[i]===k)list.push(i);let sx=0,sy=0,sw=0;const s=Math.max(1,list.length/70);
+ for(let q=0;q<list.length;q+=s){const i=list[q|0],r=route(k,(i%W+.5)*h,((i/W|0)+.5)*h);if(!r)continue;const v=r[r.length-2],dx=v[0]-P[k][0],dy=v[1]-P[k][1],l=Math.hypot(dx,dy)+1e-6,t=Math.max(D[k][i],.02);sx+=w[i]*dx/l;sy+=w[i]*dy/l;sw+=w[i]/t;}
+ if(!sw)return 0;let mx=sx/sw,my=sy/sw;const l=Math.hypot(mx,my),c=Math.min(1,.03/(l+1e-9));mx*=c;my*=c;
+ for(const f of[1,.5,.2])if(free(P[k][0]+mx*f,P[k][1]+my*f)){P[k]=[P[k][0]+mx*f,P[k][1]+my*f];field(k);return l*f;}return 0;}
+const img=new ImageData(IW,IH),off=document.createElement('canvas');off.width=IW;off.height=IH;const ox=off.getContext('2d'),lab=new Uint8Array(IW*IH);
+$('shares').innerHTML=col.map((c,k)=>`<div><span>${k+1}</span><u><i style="background:rgb(${c})"></i></u><em></em></div>`).join('');
+const bars=[...$('shares').querySelectorAll('i')],nums=[...$('shares').querySelectorAll('em')];
 function draw(){
- const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
- svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
- const pad=38,y=i=>18+i*(H-36)/7,step=(W-2*pad)/6,sorted=[...vals].sort((a,b)=>a-b);
- const a=[...vals],path=new Map(vals.map((v,i)=>[v,`M${pad} ${y(i)}`]));let guides='';
- layers.forEach((L,k)=>{
-  const x0=pad+k*step+step*.16,x1=pad+(k+1)*step-step*.16,m=(x0+x1)/2;
-  L.forEach(([p,q],j)=>{
-   const gx=m+(j%4-(L.length-1)/2)*step*.07;
-   guides+=`<path d="M${gx} ${y(p)}V${y(q)}" stroke="#fff" stroke-opacity=".32" stroke-width="2"/><circle cx="${gx}" cy="${y(p)}" r="3" fill="#fff" fill-opacity=".5"/><circle cx="${gx}" cy="${y(q)}" r="3" fill="#fff" fill-opacity=".5"/>`;
-   if(a[p]>a[q]){const go=(v,s,e)=>path.set(v,path.get(v)+`L${x0} ${y(s)}C${m} ${y(s)} ${m} ${y(e)} ${x1} ${y(e)}`);
-    go(a[p],p,q);go(a[q],q,p);[a[p],a[q]]=[a[q],a[p]];}
-  });
- });
- const w=Math.max(5,Math.min(11,H/36));let lines='',text='';
- a.forEach((v,i)=>{const c=mixc(sorted.indexOf(v)/7);
-  lines+=`<path d="${path.get(v)}L${W-pad} ${y(i)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
-  const t=(x,yy,an)=>`<text x="${x}" y="${yy+6}" text-anchor="${an}" fill="#fff" font-size="17" font-weight="600">${v}</text>`;
-  text+=t(pad-10,y(vals.indexOf(v)),'end')+t(W-pad+10,y(i),'start');});
- svg.innerHTML=lines+guides+text;
-}
-const ro=new ResizeObserver(draw);ro.observe(svg);draw();
-document.getElementById('mix').addEventListener('click',()=>{const s=new Set();while(s.size<8)s.add(1+Math.floor(Math.random()*99));vals=[...s];draw();});
+ const R=Math.min(2,devicePixelRatio||1),cw=cv.clientWidth,ch=cv.clientHeight;if(!cw)return;
+ if(cv.width!==Math.round(cw*R)||cv.height!==Math.round(ch*R)){cv.width=Math.round(cw*R);cv.height=Math.round(ch*R);}
+ const px=img.data;
+ for(let i=0,n=IW*IH;i<n;i++){let b=0,m=1e9;for(let k=0;k<K;k++){const v=U[k][i]-lam[k];if(v<m){m=v;b=k;}}lab[i]=b;
+  const c=col[b],r=(U[b][i]/.07)%1,s=r<.09?.82:1,e=(i%IW&&lab[i-1]!==b)||(i>=IW&&lab[i-IW]!==b),o=i*4;
+  px[o]=e?255:c[0]*s;px[o+1]=e?255:c[1]*s;px[o+2]=e?255:c[2]*s;px[o+3]=255;}
+ ox.putImageData(img,0,0);const S=cv.height;cx.imageSmoothingQuality='high';cx.drawImage(off,0,0,cv.width,cv.height);
+ if(town){cx.beginPath();cx.arc(1.2*S,.68*S,.13*S,0,7);cx.setLineDash([.014*S,.012*S]);cx.lineWidth=.006*S;cx.strokeStyle='#102324';cx.stroke();cx.setLineDash([]);}
+ for(const p of obs){cx.beginPath();p.forEach(([x,y],i)=>i?cx.lineTo(x*S,y*S):cx.moveTo(x*S,y*S));cx.closePath();cx.fillStyle='#102324';cx.fill();cx.lineWidth=.008*S;cx.lineJoin='round';cx.strokeStyle='#102324';cx.stroke();}
+ if(ptr&&hold<0){const i=Math.min(H-1,ptr[1]/h|0)*W+Math.min(W-1,ptr[0]/h|0),r=!wall[i]&&route(own[i],...ptr);if(r){cx.beginPath();r.forEach(([x,y],q)=>q?cx.lineTo(x*S,y*S):cx.moveTo(x*S,y*S));cx.lineWidth=.022*S;cx.strokeStyle='#fff';cx.stroke();cx.lineWidth=.011*S;cx.strokeStyle='#102324';cx.stroke();cx.beginPath();cx.arc(ptr[0]*S,ptr[1]*S,.014*S,0,7);cx.fillStyle='#102324';cx.fill();}}
+ const r=Math.max(.034*S,12*R);cx.textAlign='center';cx.textBaseline='middle';cx.font=`800 ${r*1.15}px Figtree,system-ui,sans-serif`;
+ P.forEach(([x,y],k)=>{cx.beginPath();cx.arc(x*S,y*S,r,0,7);cx.fillStyle='#fff';cx.fill();cx.lineWidth=r*(k===hold?.32:.18);cx.strokeStyle='#102324';cx.stroke();cx.fillStyle='#102324';cx.fillText(k+1,x*S,y*S+r*.06);});
+ bars.forEach((b,k)=>{b.style.width=Math.min(100,g[k]*250)+'%';nums[k].textContent=(g[k]*100).toFixed(1)+'%';});$('trip').textContent=(trip/1.6*100).toFixed(1)+'%';}
+let left=0;
+function tick(){raf=0;
+ if(run){const k=tour%K;if(!k){if(tour&&moved<.004||tour>=K*30)run=0;moved=0;}if(run){moved=Math.max(moved,improve(k));tour++;assign();stp.fill(.006);left=200;}if(!run)$('best').textContent='Improve locations';}
+ for(let i=0;i<(still?300:run?10:3)&&left>0;i++){if(gap()<.0015){left=0;break;}step();left--;}
+ draw();if(run||left>0)raf=requestAnimationFrame(tick);}
+const go=()=>{left=equal?400:60;if(!raf)raf=requestAnimationFrame(tick);};
+const stop=()=>{run=0;$('best').textContent='Improve locations';};
+function mode(e){equal=e;$('near').setAttribute('aria-pressed',!e);$('equal').setAttribute('aria-pressed',e);fresh();go();}
+function reset(){stop();P=start.map(p=>[...p]);town=false;$('town').setAttribute('aria-pressed',false);$('town').textContent='Add a busy town';demand();for(let k=0;k<K;k++)field(k);lam.fill(0);assign();mode(true);}
+function place(k,x,y){x=Math.min(1.56,Math.max(.04,x));y=Math.min(.96,Math.max(.04,y));if(!free(x,y))return;P[k]=[x,y];field(k);assign();fresh();go();}
+const at=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)/b.height,(e.clientY-b.top)/b.height];};
+const hit=([x,y])=>{let b=-1,m=Math.max(.06,24/cv.clientHeight);P.forEach((p,k)=>{const d=Math.hypot(p[0]-x,p[1]-y);if(d<m){m=d;b=k;}});return b;};
+const seen=q=>q[0]>=0&&q[1]>=0&&q[0]<1.6&&q[1]<1?q:null;
+cv.addEventListener('touchstart',e=>{if(hit(at(e.touches[0]))>=0)e.preventDefault();},{passive:false});
+cv.addEventListener('pointerdown',e=>{const q=at(e);hold=hit(q);if(hold>=0){stop();pick=hold;cv.setPointerCapture(e.pointerId);}ptr=seen(q);if(!raf)raf=requestAnimationFrame(tick);});
+cv.addEventListener('pointermove',e=>{const q=at(e);if(hold>=0)place(hold,...q);else{ptr=seen(q);cv.style.cursor=hit(q)>=0?'grab':'crosshair';if(!raf)raf=requestAnimationFrame(tick);}});
+for(const t of['pointerup','pointercancel'])cv.addEventListener(t,()=>{hold=-1;if(!raf)raf=requestAnimationFrame(tick);});
+cv.addEventListener('pointerleave',()=>{if(hold<0){ptr=null;if(!raf)raf=requestAnimationFrame(tick);}});
+cv.addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='6'){pick=e.key-1;return;}const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(m){e.preventDefault();stop();place(pick,P[pick][0]+m[0]*.02,P[pick][1]+m[1]*.02);}});
+$('near').onclick=()=>{stop();mode(false);};$('equal').onclick=()=>mode(true);$('again').onclick=reset;
+$('best').onclick=()=>{if(run)return stop();if(!equal)mode(true);run=1;tour=0;moved=0;$('best').textContent='Stop';go();};
+$('town').onclick=()=>{town=!town;$('town').setAttribute('aria-pressed',town);$('town').textContent=town?'Remove the town':'Add a busy town';demand();assign();fresh();go();};
+reset();for(let i=0;i<400&&gap()>.0015;i++)step();draw();
+const mapSize=new ResizeObserver(()=>draw());mapSize.observe(cv);
+}</script>
+<script>{
+// Vertical flight profile by A* over (distance, altitude, calibrated airspeed) states.
+const DX=5,DH=500,NH=83,NV=21,V0=150,WT=150000,G=32.174,FT=6076.1,el=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const atm=h=>{const T=h<36089?1-6.8756e-6*h:.75187,p=h<36089?Math.pow(T,5.2559):.22336*Math.exp((36089-h)/20806);return{T,p,s:p/T,a:1116.45*Math.sqrt(T)};};
+const mach=(kt,p)=>{const c=kt/661.47,q=Math.pow(1+.2*c*c,3.5)-1;return Math.sqrt(5*(Math.pow(q/p+1,1/3.5)-1));};
+const AT=[],M=new Float64Array(NH*NV),TAS=new Float64Array(NH*NV),EN=new Float64Array(NH*NV),ok=new Uint8Array(NH*NV);
+for(let h=0;h<NH;h++){AT[h]=atm(h*DH);for(let v=0;v<NV;v++){const i=h*NV+v,k=V0+v*10,m=mach(k,AT[h].p);M[i]=m;TAS[i]=m*AT[h].a;EN[i]=h*DH+TAS[i]**2/(2*G);ok[i]=m<=.82&&k<=340&&(h*DH<=10000||k>=200)?1:0;}}
+const drag=(m,p)=>{const q=.7*2116.2*p*m*m,cl=120/q,cd=.018+.045*cl*cl+(m>.76?18*(m-.76)**3*10:0);return cd/cl;};
+// fS is a tiny charge on speed changes, so equally good profiles come out smooth
+// every feasible step from an (altitude, speed) pair: thrust must lie between idle and maximum
+const eF=[],eT=[],eTo=[],eS=[],eSeg=[],at=new Int32Array(NH*NV+1);
+for(let i=0;i<NH*NV;i++){at[i]=eF.length;if(!ok[i])continue;const h=i/NV|0,v=i%NV;
+ for(let a=-3;a<=8;a++)for(let b=-4;b<=4;b++){const H=h+a,U=v+b,j=H*NV+U;if(H<0||H>=NH||U<0||U>=NV||!ok[j])continue;
+  const ds=DX*FT,vm=(TAS[i]+TAS[j])/2,dt=ds/vm,hm=(h+H)/2,A=atm(hm*DH),D=(drag(M[i],AT[h].p)+drag(M[j],AT[H].p))/2,T=D+a*DH/ds+(TAS[j]**2-TAS[i]**2)/(2*G*ds);
+  if(T>.25*Math.pow(A.s,.75)||T<-.035)continue;
+  eF.push(.725*Math.max(T,.01)*WT*dt/3600);eT.push(dt/60);eTo.push(j);eS.push(1.5*Math.abs(b));eSeg.push(a===0||b===0||hm*DH>24000&&Math.abs(M[i]-M[j])<.013?1:0);}}
+at[NH*NV]=eF.length;
+const E=eF.length,fF=Float64Array.from(eF),fT=Float64Array.from(eT),fS=Float64Array.from(eS),to=Int32Array.from(eTo),seg=Uint8Array.from(eSeg);
+let NX=80,rule=[1,1,1],lam=18,free,atc,ply=0,raf=0,wait=0,fly=-1,dj=0;
+const S0=0,MAXS=101*NH*NV,g=new Float64Array(MAXS),from=new Int32Array(MAXS),shut=new Uint8Array(MAXS);let hk=new Float64Array(1<<16),hv=new Int32Array(1<<16),hn=0;
+function push(k,v){if(hn===hk.length){const a=new Float64Array(hn*2),b=new Int32Array(hn*2);a.set(hk);b.set(hv);hk=a;hv=b;}let i=hn++;while(i){const p=(i-1)>>1;if(hk[p]<=k)break;hk[i]=hk[p];hv[i]=hv[p];i=p;}hk[i]=k;hv[i]=v;}
+function pop(){const v=hv[0],k=hk[--hn],u=hv[hn];let i=0;for(;;){let c=2*i+1;if(c>=hn)break;if(c+1<hn&&hk[c+1]<hk[c])c++;if(hk[c]>=k)break;hk[i]=hk[c];hv[i]=hv[c];i=c;}hk[i]=k;hv[i]=u;return v;}
+const lid=x=>{const d=(NX-x)*DX;return d<=25?6:d<=60?20:99;}; // step-down ceilings: 10,000 ft from 60 nm out, 3,000 ft from 25 nm out
+function solve(R,star){
+ const cell=NH*NV,fast=i=>R[0]&&(i/NV|0)*DH<10000&&V0+i%NV*10>250,use=new Uint8Array(E),hit=new Int32Array((NX+1)*NH).fill(-1);
+ for(let i=0;i<cell;i++){if(fast(i))continue;for(let e=at[i];e<at[i+1];e++){if(R[1]&&!seg[e]||fast(to[e]))continue;use[e]=1;}}
+ // lower bound on the cost to go: best steady cruise for the distance left, plus the cheapest way down from this state
+ let mu=0,phi=null;if(star){let m=1e9;for(let i=0;i<cell;i++)for(let e=at[i];e<at[i+1];e++)if(use[e]&&to[e]===i)m=Math.min(m,fF[e]+lam*fT[e]+fS[e]);
+  for(let f=1;f>.5;f-=.01){mu=m*f;phi=new Float64Array(cell).fill(1e15);phi[S0]=0;let on=true,k=0;for(;on&&k<160;k++){on=false;for(let i=0;i<cell;i++){let b=phi[i];for(let e=at[i];e<at[i+1];e++)if(use[e]){const v=fF[e]+lam*fT[e]+fS[e]-mu+phi[to[e]];if(v<b-1e-6)b=v;}if(b<phi[i]){phi[i]=b;on=true;}}if(phi[S0]<-1e-3)break;}if(!on)break;}}
+ const est=star?(x,i)=>Math.max(0,(NX-x)*mu+phi[i]-1e-3):()=>0;
+ g.fill(1e18,0,(NX+1)*cell);shut.fill(0,0,(NX+1)*cell);hn=0;g[S0]=0;from[S0]=-1;push(0,S0);const goal=NX*cell+S0;let n=0,done=false;
+ while(hn){const u=pop();if(shut[u])continue;shut[u]=1;const x=u/cell|0,i=u-x*cell,q=x*NH+(i/NV|0);if(hit[q]<0)hit[q]=n;n++;if(u===goal){done=true;break;}if(x===NX)continue;
+  const cap=R[2]?lid(x+1):99,b=g[u];
+  for(let e=at[i];e<at[i+1];e++){if(!use[e])continue;const j=to[e];if((j/NV|0)>cap||x+1<NX&&(j/NV|0)<3)continue;const w=(x+1)*cell+j,c=b+fF[e]+lam*fT[e]+fS[e];if(c<g[w]-1e-7){g[w]=c;from[w]=u;push(c+est(x+1,j),w);}}}
+ if(!done)return{n,hit,p:[],F:0,T:0,cost:0};
+ const p=[];for(let u=goal;u>=0;u=from[u])p.push(u%cell);p.reverse();let F=0,T=0;const tt=[0];for(let x=0;x<NX;x++)for(let e=at[p[x]];e<at[p[x]+1];e++)if(to[e]===p[x+1]){F+=fF[e];T+=fT[e];tt.push(T);break;}
+ return{n,hit,p,F,T,tt,cost:g[goal]};}
+const fmt=n=>Math.round(n).toLocaleString('en-US'),alt=i=>(i/NV|0)*DH,kt=i=>V0+i%NV*10;
+const ca=el('alt'),cs=el('spd');
+function fit(cv){const R=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*R)||cv.height!==Math.round(h*R)){cv.width=Math.round(w*R);cv.height=Math.round(h*R);}const c=cv.getContext('2d');c.setTransform(R,0,0,R,0,0);c.lineJoin=c.lineCap='round';return[c,w,h];}
+const trace=(c,p,X,Y)=>{c.beginPath();p.forEach((v,i)=>i?c.lineTo(X(i),Y(v)):c.moveTo(X(i),Y(v)));};
+function plane(c,x,y,a,s){c.save();c.translate(x,y);c.rotate(a);c.scale(s,s);c.beginPath();for(const[X,Y]of[[15,1],[11,-2.4],[-9,-2.6],[-13,-9],[-16,-9],[-14,-1.5],[-13,1.6],[-4,2.6],[-8,7],[-5,7],[3,2.8],[11,2.6]])c.lineTo(X,Y);c.closePath();c.lineWidth=3;c.strokeStyle='#102324';c.stroke();c.fillStyle='#fff';c.fill();c.restore();}
+function draw(){
+ const[c,w,h]=fit(ca),L=w<600?40:62,Rr=14,B=h-30,TP=20,X=i=>L+(w-L-Rr)*i/NX,Y=f=>B-(B-TP)*f/42000,F='Figtree,system-ui,sans-serif';if(!w)return;
+ const sky=c.createLinearGradient(0,0,0,B);sky.addColorStop(0,'#07333c');sky.addColorStop(1,'#17687a');c.fillStyle=sky;c.fillRect(0,0,w,h);
+ const dx=X(1)-X(0),dy=Y(0)-Y(DH);for(let x=0;x<=NX;x++)for(let k=0;k<NH;k++){const n=atc.hit[x*NH+k];if(n<0)continue;const t=n/atc.n;c.fillStyle=`rgba(255,${Math.round(205-t*85)},${Math.round(110-t*10)},.42)`;c.fillRect(Math.max(L,X(x)-dx/2),Math.min(B-dy,Y(k*DH)-dy/2),dx+.4,dy+.4);}
+ c.font=`600 13px ${F}`;c.textBaseline='middle';
+ for(const f of[0,10000,20000,30000,40000]){c.strokeStyle='rgba(255,255,255,.2)';c.lineWidth=1;c.beginPath();c.moveTo(L,Y(f));c.lineTo(w-Rr,Y(f));c.stroke();c.fillStyle='#fff';c.textAlign='right';c.fillText(f?w<600?f/1000+'k':fmt(f):'0',L-7,Y(f)-(f?0:8));}
+ c.textAlign='left';c.fillText('Altitude, ft',8,10);
+ if(rule[2]){const a=X(NX-60/DX),b=X(NX-25/DX),e=X(NX);c.save();c.beginPath();c.moveTo(a,TP);c.lineTo(a,Y(10000));c.lineTo(b,Y(10000));c.lineTo(b,Y(3000));c.lineTo(e,Y(3000));c.lineTo(e,TP);c.closePath();c.fillStyle='rgba(16,35,36,.55)';c.fill();c.clip();c.strokeStyle='rgba(255,138,117,.55)';c.lineWidth=1.5;for(let q=a-h;q<e+h;q+=11){c.beginPath();c.moveTo(q,h);c.lineTo(q+h,0);c.stroke();}c.restore();}
+ c.fillStyle='#102324';c.fillRect(0,B,w,h-B);
+ if(free.p.length){c.setLineDash([7,7]);c.strokeStyle='#fff';c.lineWidth=2.5;trace(c,free.p,X,v=>Y(alt(v)));c.stroke();c.setLineDash([]);}
+ if(atc.p.length){trace(c,atc.p,X,v=>Y(alt(v)));c.strokeStyle='#102324';c.lineWidth=8;c.stroke();c.strokeStyle='#ffd23f';c.lineWidth=4.5;c.stroke();
+  const top=Math.max(...atc.p.map(alt)),i0=atc.p.findIndex(v=>alt(v)>=top-1000);let i1=NX;while(alt(atc.p[i1])<top-1000)i1--;c.fillStyle='#fff';c.textAlign='center';
+  const names=w<600?[['Climb',i0/2],['Cruise',(i0+i1)/2],['Descent',(i1+NX)/2]]:[['Climb',i0/2],['Cruise',(i0+i1)/2],['Descent',(i1+NX)/2]];for(const[t,i]of names)c.fillText(t,X(i),B+15);c.textAlign='left';if(w>=600){c.fillText('Takeoff',L-30,B+15);c.textAlign='right';c.fillText('Landing',w-10,B+15);}}
+ const[d,W2,H2]=fit(cs),TB=32,BB=H2-24,Z=k=>BB-(BB-TB)*(k-130)/220;d.fillStyle='#0c424e';d.fillRect(0,0,W2,H2);d.font=`600 13px ${F}`;d.textBaseline='middle';
+ for(const k of[150,250,350]){d.strokeStyle='rgba(255,255,255,.2)';d.lineWidth=1;d.beginPath();d.moveTo(L,Z(k));d.lineTo(W2-Rr,Z(k));d.stroke();d.fillStyle='#fff';d.textAlign='right';d.fillText(k,L-7,Z(k));}
+ d.textAlign='left';d.fillText('Calibrated airspeed, knots',8,10);
+ if(rule[0]&&atc.p.length){let a=atc.p.findIndex(v=>alt(v)>=10000),b=NX;while(b>0&&alt(atc.p[b])<10000)b--;if(a<0){a=NX;b=NX;}d.fillStyle='rgba(255,138,117,.3)';d.fillRect(L,TB,X(a)-L,Z(250)-TB);d.fillRect(X(b),TB,X(NX)-X(b),Z(250)-TB);}
+ d.setLineDash([7,7]);d.strokeStyle='#fff';d.lineWidth=2.5;trace(d,free.p,X,v=>Z(kt(v)));d.stroke();d.setLineDash([]);trace(d,atc.p,X,v=>Z(kt(v)));d.strokeStyle='#102324';d.lineWidth=7;d.stroke();d.strokeStyle='#ffd23f';d.lineWidth=4;d.stroke();
+ d.fillStyle='#fff';d.textAlign='center';for(let q=0;q<=NX*DX;q+=100)d.fillText(q+(q?'':' nm'),q?Math.min(W2-22,X(q/DX)):L+14,H2-11);
+ if(atc.p.length){const f=fly<0?NX*.5:fly,i=Math.min(NX-1,f|0),t=f-i,a=atc.p[i],b=atc.p[i+1],y0=Y(alt(a)),y1=Y(alt(b)),x=X(f),y=y0+(y1-y0)*t;plane(c,x,y-5,Math.max(-.5,Math.min(.3,Math.atan2(y1-y0,dx)*.7)),w<600?1:1.4);
+  if(fly>=0){const s=kt(a)+(kt(b)-kt(a))*t,ha=alt(a)+(alt(b)-alt(a))*t;d.beginPath();d.arc(x,Z(s),6,0,7);d.fillStyle='#fff';d.fill();d.lineWidth=2.5;d.strokeStyle='#102324';d.stroke();el('vsay').textContent=`${fmt(atc.tt[i])} min: ${fmt(Math.round(ha/100)*100)} ft at ${Math.round(s)} knots, ${Math.round(f*DX)} nautical miles from takeoff.`;}}}
+function report(){const set=(i,t)=>el(i).textContent=t,sg=(v,u,k=0)=>(v>0?'+':v<0?'−':'')+Math.abs(v).toLocaleString('en-US',{maximumFractionDigits:k,minimumFractionDigits:k})+u;
+ set('f0',fmt(free.F)+' lb');set('f1',fmt(atc.F)+' lb');set('t0',free.T.toFixed(1)+' min');set('t1',atc.T.toFixed(1)+' min');
+ set('f2',sg(Math.round(atc.F)-Math.round(free.F),' lb'));set('t2',sg(+(atc.T.toFixed(1)-free.T.toFixed(1)).toFixed(1),' min',1));el('rngo').textContent=NX*DX+' nautical miles';if(fly<0)note();}
+function note(){el('vsay').textContent=`The shaded area is what A* searched: ${fmt(atc.n)} combinations of distance, altitude and speed`+(dj?`. Dijkstra checks ${fmt(dj)} to find the same flight.`:'.');}
+function update(){fly=-1;el('vfly').textContent='Fly it';dj=0;NX=+el('rng').value/DX;lam=+el('ci').value*.6;free=solve([0,0,0],true);atc=rule.some(Boolean)?solve(rule,true):free;report();draw();clearTimeout(wait);wait=setTimeout(()=>{dj=solve(rule,false).n;if(fly<0)note();},350);}
+let last=0;function tick(t){const dt=Math.min(50,t-last);last=t;fly+=NX*dt/9000;if(fly>=NX){fly=-1;raf=0;el('vfly').textContent='Fly it';note();draw();return;}draw();raf=requestAnimationFrame(tick);}
+[0,1,2].forEach(i=>el('r'+i).onclick=()=>{rule[i]^=1;el('r'+i).setAttribute('aria-pressed',!!rule[i]);cancelAnimationFrame(raf);update();});
+let due=0;for(const i of['ci','rng'])el(i).oninput=()=>{cancelAnimationFrame(raf);el('rngo').textContent=el('rng').value+' nautical miles';if(!due)due=requestAnimationFrame(()=>{due=0;update();});};
+el('vfly').onclick=()=>{cancelAnimationFrame(raf);if(fly>=0||calm){fly=-1;el('vfly').textContent='Fly it';note();draw();return;}fly=0;last=performance.now();el('vfly').textContent='Stop';raf=requestAnimationFrame(tick);};
+el('vreset').onclick=()=>{cancelAnimationFrame(raf);rule=[1,1,1];[0,1,2].forEach(i=>el('r'+i).setAttribute('aria-pressed',true));el('ci').value=30;el('rng').value=400;update();};
+update();const airSize=new ResizeObserver(()=>draw());airSize.observe(ca);if(document.fonts)document.fonts.ready.then(()=>draw());
+}</script>
+<script>{
+// Euclidean partial sums as in calculate_partial_sums_euclidean_f32: 16 lanes, 16/size centroids per pass.
+const el=i=>document.getElementById(i),C=256,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,hue=['#ffd23f','#ff8a75','#7fd3d0','#f3a7c0','#9cc4ff','#ffb36b','#fff0bd','#d3c2ff'];
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,q=Array.from({length:16},()=>1+Math.floor(rnd()*8)),book=Array.from({length:C*16},()=>Math.floor(rnd()*10));
+let s=4,k=4,pass=0,phase=4,run=0,last=0,wait=0,seen=false,dist=[],lo=0,hi=1;
+const lanes=[...document.querySelectorAll('#jvector .lane')],word=n=>['','one','two','three','four','five','six','seven','eight'][n]||n;
+function setup(n){s=n;k=16/n;dist=[];for(let c=0;c<C;c++){let d=0;for(let j=0;j<s;j++)d+=(book[c*s+j]-q[j])**2;dist.push(d);}lo=Math.min(...dist);hi=Math.max(...dist);
+ for(const b of document.querySelectorAll('#jvector .sz button'))b.setAttribute('aria-pressed',+b.dataset.s===s);
+ el('jq').textContent=k>1?`one piece, copied ${k} times`:'one piece fills the register';el('jc').textContent=k>1?`${k} loaded together`:'one fills the register';el('ja').textContent=`${Math.log2(s)} shuffle-and-add step${s>2?'s':''}`;el('jk').textContent=k>1?`Packed: ${k} per pass`:'Full register: 1 per pass';}
+function table(id,n){const cv=el(id),R=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;cv.width=Math.round(w*R);cv.height=Math.round(h*R);const c=cv.getContext('2d'),a=cv.width/32,b=cv.height/8;for(let i=0;i<C;i++){const t=(dist[i]-lo)/(hi-lo||1);c.fillStyle=i<n?`rgb(255,${Math.round(236-t*130)},${Math.round(150-t*50)})`:'#17596a';c.fillRect((i%32)*a+.6*R,(i>>5)*b+.6*R,a-1.2*R,b-1.2*R);}}
+function draw(){const P=C/k,at=pass*k,fin=pass*k+(phase>=4?k:0),done=phase>=4&&pass===P-1,cell=(t,bg,span=1)=>`<i style="background:${bg};grid-column:span ${span}">${t}</i>`;let a='',b='',c='',d='';
+ for(let i=0;i<16;i++){const m=i/s|0,j=i%s,v=book[at*s+i],z=hue[m%8];a+=cell(q[j],'#fff');b+=cell(v,z);c+=cell((v-q[j])**2,z);}
+ for(let m=0;m<k;m++)d+=cell(dist[at+m],hue[m%8],s);
+ el('g0').innerHTML=a;el('g1').innerHTML=b;el('g2').innerHTML=c;el('g3').innerHTML=d;lanes.forEach((l,i)=>l.classList.toggle('off',i>0&&phase<i));
+ const slow=Math.min(C,pass+(phase>=4?1:0));table('jt0',slow);table('jt1',fin);el('jn0').textContent=slow+' of 256';el('jn1').textContent=fin+' of 256';
+ const names=['The query stays loaded for the whole job.',k>1?`Load ${word(k)} centroids side by side.`:'Load one centroid.','Subtract and square all 16 numbers with one set of instructions.',k>1?`Add up within each color to get ${word(k)} distances at once.`:'Add up all 16 to get one distance.',k>1?`Store ${word(k)} distances in the table.`:'Store one distance in the table.'];
+ el('jsay').textContent=done?(k>1?`Done in ${P} passes instead of 256. One at a time, ${C-slow} centroids would still be waiting.`:'Done in 256 passes. With 16 numbers per piece there is no room to pack a second centroid, but every pass still uses the full register.'):`Pass ${pass+1} of ${P}. ${names[phase]}`;}
+const halt=()=>{cancelAnimationFrame(run);run=0;el('jplay').textContent='Play';};
+function tick(t){const dt=Math.min(60,t-last);last=t;if(el('jvector').hidden||el('jp').hidden)return halt();wait-=dt;const P=C/k;
+ if(wait<=0){if(pass<2&&phase<4){phase++;wait=phase===4?700:850;}else if(pass<P-1){if(pass<1){pass++;phase=1;wait=700;}else{pass=Math.min(P-1,pass+Math.max(1,Math.round(P/64)));phase=4;wait=Math.max(16,4200/Math.min(P,64));}}else{draw();return halt();}draw();}
+ run=requestAnimationFrame(tick);}
+function start(){if(phase>=4&&pass>=C/k-1){pass=0;phase=0;}wait=700;last=performance.now();el('jplay').textContent='Pause';draw();run=requestAnimationFrame(tick);}
+el('jplay').onclick=()=>run?halt():start();
+el('jstep').onclick=()=>{halt();if(phase<4)phase=4;else if(pass<C/k-1)pass++;else pass=0;draw();};
+for(const b of document.querySelectorAll('#jvector .sz button'))b.onclick=()=>{halt();setup(+b.dataset.s);pass=0;phase=0;if(calm){pass=C/k-1;phase=4;draw();}else start();};
+setup(4);pass=C/k-1;draw();
+const jvSize=new ResizeObserver(()=>{if(!el('jt0').clientWidth)return;if(!seen){seen=true;if(!calm)return start();}draw();});jvSize.observe(el('jt0'));
+}</script>
+<script>{
+// Each instruction is "kind|text"; a = add, m = move, w = slower move than needed, k = check or setup.
+const el=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const chain=['k|vxorps xmm0,xmm0,xmm0','a|vaddss xmm0,xmm0,xmm1','m|vpshufd xmm3,xmm1,0x1','a|vaddss xmm0,xmm0,xmm3','m|vpshufd xmm3,xmm1,0x2','a|vaddss xmm0,xmm0,xmm3','m|vpshufd xmm3,xmm1,0x3','a|vaddss xmm0,xmm0,xmm3'];
+for(const[x,s,t]of[['vextractf128 xmm3,ymm1,0x1','xmm3','xmm2'],['vextracti64x4 ymm2,zmm1,0x1','xmm2','xmm3'],['vextractf128 xmm3,ymm2,0x1','xmm3','xmm2']]){chain.push('m|'+x,`a|vaddss xmm0,xmm0,${s}`);for(const j of[1,2,3])chain.push(`m|vpshufd ${t},${s},0x${j}`,`a|vaddss xmm0,xmm0,${t}`);}
+const check=a=>['k|movabsq $0x'+a+',%r10','k|vmovq 0x10(%r10),%xmm0','k|vpmovsxbd %xmm0,%ymm1','k|vcvtdq2ps %ymm1,%ymm1','k|vcmplt_oqps %ymm3,%ymm1,%ymm2','k|vmovdqu %ymm2,%ymm1','k|vtestps %ymm1,%ymm1','k|jne <out of range>','k|vpmovzxbd %xmm0,%ymm0'];
+const jdk23=['m|vpermps %ymm1,%ymm0,%ymm0','a|vaddps %ymm0,%ymm1,%ymm4',...check('716a09458'),'w|vpermps %ymm4,%ymm0,%ymm0','a|vaddps %ymm0,%ymm4,%ymm4',...check('716a09440'),'w|vpermps %ymm4,%ymm0,%ymm0','a|vaddps %ymm0,%ymm4,%ymm0'];
+const jdk25=['k|movabsq $0x70968abb8,%r10','k|vpbroadcastd -0x65(%rip),%ymm1','k|vpand 0x10(%r10),%ymm1,%ymm2','k|movabsq $0x70968abe8,%r10','k|vpand 0x10(%r10),%ymm1,%ymm3','k|movabsq $0x70968ac18,%r10','k|vpand 0x10(%r10),%ymm1,%ymm1','m|vpermps %ymm0,%ymm1,%ymm1','a|vaddps %ymm0,%ymm1,%ymm0','w|vpermps %ymm0,%ymm3,%ymm1','a|vaddps %ymm1,%ymm0,%ymm0','w|vpermps %ymm0,%ymm2,%ymm1','a|vaddps %ymm1,%ymm0,%ymm0'];
+const hwy8=['m|vmovaps %ymm0,%ymm1','m|vpermpd $78,%ymm0,%ymm0','a|vaddps %ymm1,%ymm0,%ymm0','m|vpermilps $78,%ymm0,%ymm1','a|vaddps %ymm0,%ymm1,%ymm1','m|vpermilps $177,%ymm1,%ymm0','a|vaddps %ymm1,%ymm0,%ymm0'];
+const hwy16=['m|vshuff32x4 $177,%zmm0,%zmm0,%zmm1','a|vaddps %zmm0,%zmm1,%zmm0','m|vshuff32x4 $27,%zmm0,%zmm0,%zmm1','a|vaddps %zmm0,%zmm1,%zmm0','m|vpermilps $27,%zmm0,%zmm1','a|vaddps %zmm0,%zmm1,%zmm1','m|vpermilps $177,%zmm1,%zmm0','a|vaddps %zmm1,%zmm0,%zmm0'];
+const x4=i=>i^4,x2=i=>i^2,x1=i=>i^1,folds={8:[x4,x2,x1],16:[x4,i=>(3-(i>>2))*4+i%4,i=>(i&12)+3-i%4,x1]};
+const cases=[{n:16,java:chain,one:true,hwy:hwy16,why:"Java's built-in <b>reduceLanes</b> should fold the register in half again and again. On Java 22 and 23 it takes the numbers out and adds them one by one, each add waiting for the one before."},
+ {n:8,java:jdk23,hwy:hwy8,why:'So we wrote the folding by hand in Java: three shuffles and three adds. Java 23 added safety checks between them, and used a shuffle that takes about 3 cycles where a 1-cycle one would do.'},
+ {n:8,java:jdk25,hwy:hwy8,why:'The very same Java code on Java 25. The checks became lighter masking, which is better, but it is still extra work, and the slower shuffles are still there.'}];
+const vals=[3,1,4,2,5,9,2,6,5,3,5,8,1,7,4,3];let c=0,at=0,timer=0,seen=false;
+const D=()=>cases[c],len=()=>Math.max(D().java.length,D().hwy.length);
+function setup(k){c=k;for(const b of document.querySelectorAll('#jcase button'))b.setAttribute('aria-pressed',+b.dataset.c===k);el('vwhy').innerHTML=D().why;[D().java,D().hwy].forEach((L,i)=>{const u=el('vl'+i);u.className='ls'+(L.length>14?' dbl':'');u.style.setProperty('--r',Math.ceil(L.length/2));u.innerHTML=L.map(s=>`<li class="${s[0]}">${s.slice(2).replace('<','&lt;')}</li>`).join('');});}
+function reg(side){const L=side?D().hwy:D().java,n=D().n,done=Math.min(at,L.length),adds=L.slice(0,done).filter(s=>s[0]==='a').length,box=el('vr'+side);box.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;let v=vals.slice(0,n),txt;
+ if(!side&&D().one){const sum=v.slice(0,adds).reduce((a,b)=>a+b,0);box.innerHTML=v.map((x,i)=>`<i class="${i<adds?'u':''}">${x}</i>`).join('');txt=adds?`Running total: ${sum}, ${n-adds?`${n-adds} still to add`:'done'}`:`${n} numbers to add`;}
+ else{for(let k=0;k<adds;k++){const w=v;v=w.map((x,i)=>x+w[folds[n][k](i)]);}const all=folds[n].length;box.innerHTML=v.map((x,i)=>`<i class="${adds===all?(i?'u':'t'):adds?'t':''}">${x}</i>`).join('');txt=adds===all?`Total: ${v[0]}`:adds?`Folded ${adds} of ${all} times`:`${n} numbers to add`;}
+ el('vt'+side).textContent=txt;[...el('vl'+side).children].forEach((li,i)=>li.classList.toggle('d',i<done));el('vn'+side).textContent=`${done} of ${L.length} instructions`;return done===L.length;}
+function draw(){const a=reg(0),b=reg(1),J=D().java,extra=J.filter(s=>s[0]==='k').length;el('vsum').textContent=a&&b?`Same answer: ${J.length} instructions in Java, ${D().hwy.length} in C++.`+(c?` ${extra} of Java's ${J.length} do no real work.`:' Java needed 16 adds in a row, C++ needed 4.'):b?'C++ has its answer. Java is still working.':'';}
+const halt=()=>{clearTimeout(timer);timer=0;el('vplay').textContent='Play';};
+function tick(){if(el('jvector').hidden||el('jn').hidden)return halt();at++;draw();if(at>=len())return halt();timer=setTimeout(tick,at<=D().hwy.length?430:230);}
+function start(){if(at>=len())at=0;draw();el('vplay').textContent='Pause';timer=setTimeout(tick,900);}
+el('vplay').onclick=()=>timer?halt():start();el('vstep').onclick=()=>{halt();at=at>=len()?0:at+1;draw();};
+const open=k=>{halt();setup(k);at=calm?len():0;draw();if(!calm)start();};
+for(const b of document.querySelectorAll('#jcase button'))b.onclick=()=>open(+b.dataset.c);
+const tab=k=>{el('jp').hidden=k===1;el('jn').hidden=k===0;el('jt').children[0].setAttribute('aria-pressed',k===0);el('jt').children[1].setAttribute('aria-pressed',k===1);if(k===1&&!seen){seen=true;open(0);}};
+[...el('jt').children].forEach((b,k)=>b.onclick=()=>tab(k));setup(0);at=len();draw();
+}</script>
+<script>{
+// Mandelbrot in WebAssembly: the same float32 loop, scalar and with 128-bit SIMD, compiled with clang -O3 -msimd128 -fno-vectorize.
+const el=i=>document.getElementById(i),W=640,H=400,MAX=400,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cs=[el('mc0'),el('mc1')],cx=cs.map(c=>c.getContext('2d')),home=[-.65,0,3.5];
+const code='AGFzbQEAAAABDwJgAAF/YAd/f399fX1/AAMEAwABAQQFAXABAQEFAwEAIAYIAX8BQYDIAAsHHQQGbWVtb3J5AgADYnVmAAADb25lAAEEZm91cgACCrAIAw4AQYDIgIAAQT9qQUBxC50DBwJ/AX0BfwJ9AX8DfQJ/AkAgASACTg0AIABBAUgNAEGAyICAAEE/akFAcSEHAkAgBkEBSA0AA0AgByABIABsQQF0aiEIIAUgAbKUIASSIQlBACEKA0AgBSAKspQgA5IhC0MAAAAAIQxBACENQwAAAAAhDgJAA0AgDiAOlCIPIAwgDJQiEJJDAACAQF4NASAOIA6SIAyUIAmSIQwgCyAPIBCTkiEOIAYgDUEBaiINRw0ACyAGIQ0LIAggCkEBdGogDTsBACAKQQFqIgogAEcNAAsgAUEBaiIBIAJHDQAMAgsLIABBAXQhESAAQQdxIRJBACAAQXhxayEKIAcgASAAbEEBdGohCCAAQQhJIQADQEEAIQ0CQCAADQBBACEGIAghDQNAIA39DAAAAAAAAAAAAAAAAAAAAAD9CwEAIA1BEGohDSAKIAZBeGoiBkcNAAtBACAGayENCwJAIBJFDQAgCCANQQF0aiENIBIhBgNAIA1BADsBACANQQJqIQ0gBkF/aiIGDQALCyAIIBFqIQggAUEBaiIBIAJHDQALCwv/BAoBfwN7AX8BewF/AnsBfwV7AX4CfwJAIAEgAk4NACAAQQFIDQBBgMiAgABBP2pBQHEhB/0MAAAAAAAAAAAAAAAAAAAAACEIAkAgBkEBSA0AIAP9EyEJIAX9EyEKA0AgByABIABsQQF0aiELIAUgAbKUIASS/RMhDEEAIQ0DQCAJIAogDbL9E/0MAAAAAAAAgD8AAABAAABAQP3kAf3mAf3kASEO/Qz/////////////////////IQ8gBiEQIAghEf0MAAAAAAAAAAAAAAAAAAAAACISIRMCQANAIA8gCCATIBP95gEiFCASIBL95gEiFf3kAf0MAACAQAAAgEAAAIBAAACAQP1F/VIiD/1TRQ0BIBEgD/2xASERIAwgEyAT/eQBIBL95gH95AEhEiAOIBQgFf3lAf3kASETIBBBf2oiEA0ACwsgCyANQQF0aiARIBH9hgH9WwEAACANQQRqIg0gAEgNAAsgAUEBaiIBIAJHDQAMAgsLIAggCP2GAf0dACEWIABBAXQhFyAHIAEgAGxBAXRqIQsgAEF/akECdkEBaiIQQQdxIQYgEEH4////B3EiB0ECdCEYIABBHUkhAANAQQAhEAJAIAANACALIRAgByENA0AgECAWNwEAIBBBOGogFjcBACAQQTBqIBY3AQAgEEEoaiAWNwEAIBBBIGogFjcBACAQQRhqIBY3AQAgEEEQaiAWNwEAIBBBCGogFjcBACAQQcAAaiEQIA1BeGoiDQ0ACyAYIRALAkAgBkUNACALIBBBAXRqIRAgBiENA0AgECAWNwEAIBBBCGohECANQX9qIg0NAAsLIAsgF2ohCyABQQFqIgEgAkcNAAsLCwA1BG5hbWUABwZtLndhc20BEQMAA2J1ZgEDb25lAgRmb3VyBxIBAA9fX3N0YWNrX3BvaW50ZXIAOAlwcm9kdWNlcnMBDHByb2Nlc3NlZC1ieQEMVWJ1bnR1IGNsYW5nETE4LjEuMyAoMXVidW50dTEpADUPdGFyZ2V0X2ZlYXR1cmVzAysPbXV0YWJsZS1nbG9iYWxzKwhzaWduLWV4dCsHc2ltZDEyOA==',col=['#ffd23f','#ff8a75','#7fd3d0','#f3a7c0'];
+let view=[...home],wasm=null,img=[],ms=[0,0],same=true,run=0,t0=0,len=[0,0],seen=false,spot=[W/2,H/2],busy=spot;
+const pal=new Uint32Array(1025);for(let i=0;i<=1024;i++){const s=[[7,51,60],[43,150,152],[255,233,168],[255,210,63],[255,122,96],[120,30,60],[7,51,60]],t=i/1024*6,k=Math.min(5,t|0),f=t-k,c=[0,1,2].map(j=>Math.round(s[k][j]+(s[k+1][j]-s[k][j])*f));pal[i]=255<<24|c[2]<<16|c[1]<<8|c[0];}
+const paint=n=>{const d=new ImageData(W,H),p=new Uint32Array(d.data.buffer);for(let i=0;i<p.length;i++)p[i]=n[i]>=MAX?0xff241f0c:pal[Math.round((Math.sqrt(n[i])*92)%1024)];return d;};
+const slow=()=>{const o=new Uint16Array(W*H),d=view[2]/W,x0=view[0]-view[2]/2,y0=view[1]-d*H/2;for(let y=0;y<H;y++)for(let x=0;x<W;x++)o[y*W+x]=count(x0+d*x,y0+d*y);return o;};
+function count(cr,ci){let a=0,b=0,k=0;for(;k<MAX;k++){const r=a*a,i=b*b;if(r+i>4)break;b=2*a*b+ci;a=r-i+cr;}return k;}
+function compute(){if(!wasm){const o=slow();img=[paint(o),null];img[1]=img[0];ms=[0,0];busy=spot=edge(o);return;}
+ const e=wasm,d=view[2]/W,go=f=>e[f](W,0,H,view[0]-view[2]/2,view[1]-d*H/2,d,MAX),copy=()=>new Uint16Array(e.memory.buffer,e.buf(),W*H).slice();
+ const time=f=>{let best=1e9;for(let i=0;i<4;i++){const t=performance.now();go(f);best=Math.min(best,performance.now()-t);}return best;};
+ go('one');go('four');ms[0]=time('one');const A=copy();ms[1]=time('four');const B=copy();same=A.every((v,i)=>v===B[i]);busy=spot=edge(A);img=[paint(A),paint(B)];}
+// a group of four pixels near the middle that escape at clearly different times, or the liveliest one there is
+function edge(n){let best=0,at=[W/2,H/2];for(let y=20;y<H-20;y+=4)for(let x=40;x<W-40;x+=4){const i=y*W+x,q=[n[i],n[i+1],n[i+2],n[i+3]],m=Math.max(...q);if(m<8)continue;const u=(q[0]+q[1]+q[2]+q[3])/(4*m),v=(1-Math.abs(u-.5))*Math.min(1,m/60)*(m>=MAX?.8:1)-Math.hypot(x-W/2,y-H/2)/900;if(v>best){best=v;at=[x,y];}}return at;}
+const fmt=v=>v.toFixed(v<10?1:0)+' ms';
+function result(){if(!wasm||!ms[1]){el('msay').textContent="This browser can't run the race, so this is just the picture.";return;}el('msay').textContent=`Four at a time finished ${(ms[0]/ms[1]).toFixed(1)}x sooner on this computer.`;el('msub').textContent=same?'Both drew the same picture, pixel for pixel.':'';}
+function frame(t){const p=[0,1].map(i=>Math.min(1,(t-t0)/len[i]));p.forEach((f,i)=>{const y=Math.floor(f*H);cx[i].clearRect(0,0,W,H);cx[i].putImageData(img[i],0,0,0,0,W,y);if(f<1){cx[i].fillStyle='#fff';cx[i].fillRect(0,y,W,3);}el('mt'+i).textContent=wasm?fmt(ms[i]*f):'';});
+ if(el('numpy').hidden||el('mb').hidden){run=0;return still();}if(p[0]<1||p[1]<1){el('msay').textContent=p[1]<1?'Racing…':'Four at a time is done.';run=requestAnimationFrame(frame);}else{run=0;result();}}
+function still(){cancelAnimationFrame(run);run=0;img.forEach((d,i)=>{cx[i].putImageData(d,0,0);el('mt'+i).textContent=wasm?fmt(ms[i]):'';});result();}
+function race(){cancelAnimationFrame(run);compute();lanes();if(calm||!wasm||!ms[1])return still();len=[3600,Math.max(150,3600*ms[1]/ms[0])];el('msub').textContent='';t0=performance.now();run=requestAnimationFrame(frame);}
+function lanes(){const d=view[2]/W,x=Math.min(W-4,spot[0]-spot[0]%4),y=spot[1],n=[0,1,2,3].map(i=>count(view[0]-view[2]/2+d*(x+i),view[1]-d*H/2+d*y)),m=Math.max(...n,1),used=n.reduce((a,b)=>a+b)/(4*m);
+ el('mlane').innerHTML=n.map((v,i)=>`<div><span>Pixel ${i+1}</span><u><i style="width:${v/m*100}%;background:${col[i]}"></i></u><b>${v>=MAX?'never escapes':v+' steps'}</b></div>`).join('');
+ el('mq').textContent=`Four neighboring pixels run together, and each one drops out when it escapes. The register stays busy until the last one stops, so ${Math.round(used*100)}% of this one was useful work. ${matchMedia('(hover:hover)').matches?'Point at the picture to try other pixels.':''}`;
+ }
+function zoom(px,py,f){const d=view[2]/W,s=Math.min(5,Math.max(6e-4,view[2]*f));if(s===view[2])return;const X=view[0]-view[2]/2+d*px,Y=view[1]-d*H/2+d*py;view=[X,Y,s];if(f>1&&s>3)view=[...home];race();}
+const at=(e,c)=>{const b=c.getBoundingClientRect();return[Math.min(W-1,Math.max(0,Math.floor((e.clientX-b.left)/b.width*W))),Math.min(H-1,Math.max(0,Math.floor((e.clientY-b.top)/b.height*H)))];};
+for(const c of cs){c.onclick=e=>zoom(...at(e,c),.3);c.onpointermove=e=>{if(e.pointerType==='touch')return;spot=at(e,c);lanes();};c.onkeydown=e=>{const m={ArrowLeft:[-60,0],ArrowRight:[60,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[e.key];if(m){e.preventDefault();const d=view[2]/W;view=[view[0]+m[0]*d,view[1]+m[1]*d,view[2]];race();}else if(e.key==='Enter'||e.key==='+')zoom(W/2,H/2,.3);else if(e.key==='-')zoom(W/2,H/2,1/.3);};}
+el('mrace').onclick=race;el('min').onclick=()=>zoom(...busy,.3);el('mout').onclick=()=>zoom(W/2,H/2,1/.3);el('mreset').onclick=()=>{view=[...home];race();};
+const tab=k=>{el('mb').hidden=k===1;el('xl').hidden=k===0;el('nt0').setAttribute('aria-pressed',k===0);el('nt1').setAttribute('aria-pressed',k===1);if(k===0&&img.length)still();};el('nt0').onclick=()=>tab(0);el('nt1').onclick=()=>tab(1);
+const boot=async()=>{try{const b=Uint8Array.from(atob(code),c=>c.charCodeAt(0));wasm=(await WebAssembly.instantiate(b)).instance.exports;}catch(e){wasm=null;}race();};
+const mbSize=new ResizeObserver(()=>{if(!seen&&cs[0].clientWidth){seen=true;boot();}});mbSize.observe(cs[0]);
+/*
+// z = z*z + c in float32 complex, one pixel at a time and four at a time. Output: iterations per pixel.
+#include <wasm_simd128.h>
+extern unsigned char __heap_base;
+__attribute__((export_name("buf"))) unsigned short *buf(void){return (unsigned short*)(((unsigned long)&__heap_base+63)&~63ul);}
+__attribute__((export_name("one"))) void one(int w,int y0,int y1,float x0,float yy,float d,int n){unsigned short*o=buf();
+ for(int y=y0;y<y1;y++){float ci=yy+d*(float)y;for(int x=0;x<w;x++){float cr=x0+d*(float)x,a=0,b=0;int k=0;
+  for(;k<n;k++){float r2=a*a,i2=b*b;if(r2+i2>4.0f)break;b=(a+a)*b+ci;a=r2-i2+cr;}o[y*w+x]=(unsigned short)k;}}}
+__attribute__((export_name("four"))) void four(int w,int y0,int y1,float x0,float yy,float d,int n){unsigned short*o=buf();
+ const v128_t lane=wasm_f32x4_make(0,1,2,3),lim=wasm_f32x4_splat(4.0f),D=wasm_f32x4_splat(d),X=wasm_f32x4_splat(x0);
+ for(int y=y0;y<y1;y++){v128_t ci=wasm_f32x4_splat(yy+d*(float)y);for(int x=0;x<w;x+=4){
+  v128_t cr=wasm_f32x4_add(X,wasm_f32x4_mul(D,wasm_f32x4_add(wasm_f32x4_splat((float)x),lane))),a=wasm_f32x4_const_splat(0),b=a,cnt=a,on=wasm_i32x4_const_splat(-1);
+  for(int k=0;k<n;k++){v128_t r2=wasm_f32x4_mul(a,a),i2=wasm_f32x4_mul(b,b);on=wasm_v128_and(on,wasm_f32x4_le(wasm_f32x4_add(r2,i2),lim));if(!wasm_v128_any_true(on))break;
+   cnt=wasm_i32x4_sub(cnt,on);b=wasm_f32x4_add(wasm_f32x4_mul(wasm_f32x4_add(a,a),b),ci);a=wasm_f32x4_add(wasm_f32x4_sub(r2,i2),cr);}
+  wasm_v128_store64_lane(o+y*w+x,wasm_u16x8_narrow_i32x4(cnt,cnt),0);}}}
+*/
+}</script>
+<script>{
+// float32 exp and log as in AVX512F_exp_FLOAT and AVX512F_log_FLOAT (NumPy #13134), one lane at a time.
+const el=i=>document.getElementById(i),f32=Math.fround,fma=(a,b,c)=>f32(a*b+c),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,buf=new DataView(new ArrayBuffer(4)),bits=v=>(buf.setFloat32(0,v),buf.getInt32(0)),real=b=>(buf.setInt32(0,b),buf.getFloat32(0));
+const L2=f32(1.442695040888963),MAGIC=12582912,C1=f32(-6.93145752e-1),C2=f32(-1.42860677e-6),LN2=f32(.6931471805599453),
+EP=[9.99999999998087e-1,7.257664613233124e-1,2.473615434895521e-1,5.114512081637298e-2,6.757896990527505e-3,5.082762527590694e-4].map(f32),EQ=[1,-2.742335390411667e-1,2.15950937568583e-2].map(f32),
+LP=[0,1,2.112677543073053,1.4800006335765066,3.808837741388408e-1,2.5899791179079227e-2].map(f32),LQ=[1,2.612677543073109,2.4530060717847364,9.864942958519419e-1,1.5464763749839067e-1,5.875095403124574e-3].map(f32);
+const poly=(c,x)=>{let v=c[c.length-1];for(let i=c.length-2;i>=0;i--)v=fma(v,x,c[i]);return v;};
+function exp(x){x=f32(x);const k=f32(f32(f32(x*L2)+MAGIC)-MAGIC);let y=fma(k,C1,x);y=fma(k,C2,y);const p=f32(poly(EP,y)/poly(EQ,y));return{x,k,y,p,r:real(bits(p)+(k<<23))};}
+function log(x){x=f32(x);const b=bits(x);let k=(b>>23)-126,m=real(b&0x7fffff|126<<23);if(m<=f32(Math.SQRT1_2)){m=f32(m+m);k--;}const z=f32(m-1),p=f32(poly(LP,z)/poly(LQ,z));return{x,k,y:m,p,r:fma(k,LN2,p)};}
+const hue=['#7fd3d0','#ffd23f','#ff8a75','#f3a7c0','#9cc4ff','#ffb36b','#fff0bd'],band=k=>hue[((k%7)+7)%7];
+let fn='exp',step=3,run=0,last=0,hold=0,seen=false,lanes=[],n=16,shown=-1;
+const F=()=>fn==='exp'?exp:log;
+function fill(){n=el('nfig').clientWidth<640?8:16;const v=+el('nx').value,a=[v];for(let i=1;i<n;i++){const t=(i-.5)/(n-1);a.push(fn==='exp'?(n===8?-1.75+3.5*t:-2.35+4.7*t):.2*Math.pow(39,t));}lanes=a.map(F());el('nxo').textContent=v.toFixed(2);}
+function fig(){const cv=el('nfig'),R=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(!W)return;cv.width=Math.round(W*R);cv.height=Math.round(H*R);const c=cv.getContext('2d');c.setTransform(R,0,0,R,0,0);c.lineCap=c.lineJoin='round';c.font='600 13px Figtree,system-ui,sans-serif';c.textBaseline='middle';
+ const nar=W<640,e=fn==='exp',A=nar?{l:34,t:28,w:W-44,h:H*.5-62}:{l:38,t:28,w:W*.56-50,h:H-62},B=nar?{l:34,t:H*.5+28,w:W-44,h:H*.5-62}:{l:W*.62,t:28,w:W*.38-12,h:H-62};
+ const a=e?{x0:-2.45,x1:2.45,y0:0,y1:11.6,f:Math.exp}:{x0:0,x1:8.2,y0:-1.8,y1:2.2,f:Math.log},b=e?{x0:-.42,x1:.42,y0:.6,y1:1.5,f:Math.exp}:{x0:.62,x1:1.5,y0:-.45,y1:.45,f:Math.log};
+ const X=(g,d,x)=>g.l+g.w*(x-d.x0)/(d.x1-d.x0),Y=(g,d,y)=>g.t+g.h*(1-(y-d.y0)/(d.y1-d.y0)),edge=k=>e?(k-.5)*Math.LN2:Math.SQRT1_2*2**k;
+ const frame=(g,d,title,marks)=>{c.fillStyle='#fff';c.textAlign='left';c.fillText(title,g.l-(nar?0:4),12);c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=1;c.strokeRect(g.l,g.t,g.w,g.h);c.textAlign='center';for(const m of marks)c.fillText(String(+m.toFixed(2)).replace('-','−'),X(g,d,m),g.t+g.h+15);};
+ c.save();c.beginPath();c.rect(A.l,A.t,A.w,A.h);c.clip();for(let k=-7;k<=6;k++){c.fillStyle=band(k);c.globalAlpha=.24;c.fillRect(X(A,a,edge(k)),A.t,X(A,a,edge(k+1))-X(A,a,edge(k)),A.h);}c.globalAlpha=1;c.restore();
+ c.fillStyle='rgba(255,255,255,.1)';c.fillRect(X(B,b,edge(0)),B.t,X(B,b,edge(1))-X(B,b,edge(0)),B.h);
+ for(const[g,d]of[[A,a],[B,b]]){c.save();c.beginPath();c.rect(g.l,g.t,g.w,g.h);c.clip();c.beginPath();for(let i=0;i<=160;i++){const x=d.x0+(d.x1-d.x0)*i/160;if(!e&&x<=0)continue;const px=X(g,d,x),py=Y(g,d,d.f(x));i<2?c.moveTo(px,py):c.lineTo(px,py);}c.strokeStyle='#fff';c.lineWidth=2.5;c.stroke();c.restore();}
+ const mv=(t,g,d,m)=>{c.save();c.translate(0,g.t-28);frame({...g,t:28},{...d},t,m);c.restore();};mv(e?'The full curve, eˣ':'The full curve, ln x',A,a,e?[-2,-1,0,1,2]:[0,2,4,6,8]);mv(nar?'Where it is solved':'The short range where it is solved',B,b,e?[-.35,0,.35]:[.71,1,1.41]);
+ const s=Math.min(2,step|0),u=step-s,z=u*u*(3-2*u);
+ lanes.slice().reverse().forEach((o,j)=>{const i=n-1-j,fl=B.t+B.h,p=[[X(A,a,o.x),A.t+A.h],[X(B,b,o.y),fl],[X(B,b,o.y),Y(B,b,o.p)],[X(A,a,o.x),Y(A,a,o.r)]],q=step>=3?p[3]:[p[s][0]+(p[s+1][0]-p[s][0])*z,p[s][1]+(p[s+1][1]-p[s][1])*z-(s!==1?Math.sin(Math.PI*u)*26:0)];c.beginPath();c.arc(q[0],q[1],i?6:10,0,7);c.fillStyle=band(o.k);c.fill();c.lineWidth=i?2:3.5;c.strokeStyle=i?'#102324':'#fff';c.stroke();});}
+const num=(v,d=2)=>(Object.is(v,-0)?0:v).toFixed(d).replace('-','−');
+function rows(){const e=fn==='exp',nar=n===8,R=[['Input x',o=>num(o.x),0],[e?'Fold count k':'Power of two k',o=>num(o.k,0),1],[e?'Leftover y':'Mantissa m',o=>num(o.y),1],['Formula P/Q',o=>num(o.p),2],[e?'Result eˣ':'Result ln x',o=>num(o.r),3]];
+ el('ntab').innerHTML=R.map(([t,g,at])=>`<div class="${shown<at?'off':''}" style="grid-template-columns:${nar?'':'112px '}repeat(${n},minmax(0,1fr))"><b${nar?' style="grid-column:1/-1"':''}>${t}</b>${lanes.map((o,i)=>`<i style="background:${band(o.k)};${i?'':'outline:2px solid #fff;outline-offset:-1px'}">${g(o)}</i>`).join('')}</div>`).join('');
+ const o=lanes[0],show=(id,v,mk)=>{const b=(bits(v)>>>0).toString(2).padStart(32,'0');el(id).innerHTML=`<i>${b[0]}</i>`+[...b.slice(1,9)].map(q=>`<i class="${mk}">${q}</i>`).join('')+`<i>${n===8?'fraction':b.slice(9)}</i>`;};
+ if(e){el('bl0').textContent=`P/Q = ${num(o.p,4)} as bits`;el('bl1').textContent=`Add k = ${num(o.k,0)} to the yellow exponent: ${num(o.r,4)}`;show('b0',o.p,'e');show('b1',o.r,o.k?'c':'e');}
+ else{el('bl0').textContent=`x = ${num(o.x,4)} as bits: the yellow exponent gives k`;el('bl1').textContent=`Reset the exponent to get m = ${num(o.y,4)}`;show('b0',o.x,'e');show('b1',o.y,'c');}}
+const talk={exp:[()=>`${n} numbers enter one ${n===16?'AVX-512':'AVX2'} register. The large dot is yours.`,o=>`Fold: subtract ln 2 as many times as needed. Yours took ${num(o.k,0)}, leaving y = ${num(o.y,4)}. Every input now sits within ±0.35.`,o=>`Solve: one short formula, a ratio of two polynomials, gives e^y for all ${n}. Yours is ${num(o.p,4)}.`,o=>`Rebuild: multiply by 2^${num(o.k,0)} by adding ${num(o.k,0)} to the exponent bits. e^${num(o.x)} = ${num(o.r,4)}.`],log:[()=>`${n} numbers enter one ${n===16?'AVX-512':'AVX2'} register. The large dot is yours.`,o=>`Fold: read the power of two straight from the bits. Yours is ${num(o.y,4)} × 2^${num(o.k,0)}. Every input now sits between 0.71 and 1.41.`,o=>`Solve: one short formula, a ratio of two polynomials, gives ln m for all ${n}. Yours is ${num(o.p,4)}.`,o=>`Rebuild: add ${num(o.k,0)} × ln 2 back. ln ${num(o.x)} = ${num(o.r,4)}.`]};
+function draw(all){fig();const s=Math.ceil(step-1e-9);if(all||s!==shown){shown=s;rows();el('nsay').textContent=talk[fn][s](lanes[0]);}}
+function errs(){const cv=el('nerr'),R=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(!W)return;cv.width=Math.round(W*R);cv.height=Math.round(H*R);const c=cv.getContext('2d');c.setTransform(R,0,0,R,0,0);c.fillStyle='#0c424e';c.fillRect(0,0,W,H);const e=fn==='exp',top=4.4,y=v=>H-22-(H-34)*v/top,lim=e?2.52:3.83;let mx=0;c.fillStyle='rgba(255,210,63,.55)';
+ for(let i=0;i<60000;i++){const t=(i+.5)/60000,x=f32(e?-87.3+176*t:2**(-126+253.9*t)),r=F()(x).r,w=e?Math.exp(x):Math.log(x),u=2**(Math.floor(Math.log2(Math.abs(w)))-23),d=w?Math.abs(r-w)/u:0;if(d>mx)mx=d;if(i%12===0)c.fillRect(t*W,y(d),1.6,1.6);}
+ c.strokeStyle='#ff8a75';c.lineWidth=2;c.setLineDash([6,5]);c.beginPath();c.moveTo(0,y(lim));c.lineTo(W,y(lim));c.stroke();c.setLineDash([]);c.fillStyle='#fff';c.font='600 13px Figtree,system-ui,sans-serif';c.textAlign='left';c.fillText(`${lim} ULP`,8,y(lim)-7);c.textAlign='center';c.fillText(e?'Inputs from −87 to 88':'Inputs from 2^−126 to 2^128',W/2,H-7);
+ el('nacc').textContent=`Largest error across 60,000 inputs here: ${mx.toFixed(2)} ULP. The pull request measured at most ${lim} across every float32 number.`;}
+const halt=()=>{cancelAnimationFrame(run);run=0;el('nplay').textContent='Play';};
+function tick(t){const dt=Math.min(50,t-last);last=t;if(el('numpy').hidden||el('xl').hidden)return halt();if(hold>0)hold-=dt;else{const b=Math.floor(step)+1;step=Math.min(b,step+dt/1100);if(step===b)hold=1500;}draw();if(step>=3)return halt();run=requestAnimationFrame(tick);}
+function start(){if(step>=3)step=0;hold=1300;last=performance.now();el('nplay').textContent='Pause';draw(1);run=requestAnimationFrame(tick);}
+el('nplay').onclick=()=>run?halt():start();el('nstep').onclick=()=>{halt();step=step>=3?0:Math.floor(step)+1;draw(1);};
+el('nx').oninput=()=>{halt();step=3;fill();draw(1);};
+for(const b of document.querySelectorAll('.fn button'))b.onclick=()=>{halt();fn=b.dataset.f;for(const o of document.querySelectorAll('.fn button'))o.setAttribute('aria-pressed',o===b);const x=el('nx');if(fn==='exp'){x.min=-2.4;x.max=2.4;x.value=1.73;}else{x.min=.15;x.max=8;x.value=6.2;}fill();errs();if(calm){step=3;draw(1);}else{step=0;start();}};
+fill();draw(1);const npSize=new ResizeObserver(()=>{if(!el('nfig').clientWidth)return;fill();errs();if(!seen){seen=true;if(!calm)return start();}draw(1);});npSize.observe(el('nfig'));
+}</script>
+<script>{
+// 24 CPUs x 16 cores. One core has a fault that shows only under one kind of test, in about 1 run in 10 with a full pipeline, 1 in 200 with gaps.
+const el=i=>document.getElementById(i),CPU=24,CORE=16,N=CPU*CORE,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,name=['Integer','Vector','Encryption'];
+const view=new DataView(new ArrayBuffer(4)),raw=v=>(view.setFloat32(0,v),view.getUint32(0)),val=b=>(view.setUint32(0,b),view.getFloat32(0));
+let full=true;const rate=()=>full?1/10:1/200;
+let bad=0,fault=0,kind=0,runs=10,timer=0,done=false,clear=new Set();
+el('dgrid').innerHTML=Array.from({length:CPU},()=>`<div>${'<i></i>'.repeat(CORE)}</div>`).join('');
+const boxes=[...el('dgrid').children],cells=[...el('dgrid').querySelectorAll('i')],say=t=>el('dsay').textContent=t;
+function odds(){el('doddt').textContent=`Chance that the right test catches this fault, with the pipeline ${full?'packed full':'mostly empty'}:`;el('dodds').innerHTML=[1,10,100].map(r=>{const p=1-(1-rate())**r;return`<div class="${r===runs?'on':''}"><span>${r} run${r>1?'s':''}</span><u><i style="width:${p*100}%"></i></u><b>${p>.995?'>99':p<.01?'<1':Math.round(p*100)}%</b></div>`;}).join('');}
+function row(id,v,flip){const b=v.toString(2).padStart(32,'0');el(id).innerHTML=`<i>${b[0]}</i>`+[...b.slice(1,9)].map((q,i)=>`<i class="${i+1===flip?'c':'e'}">${q}</i>`).join('')+`<i>${innerWidth<760?'fraction':b.slice(9)}</i>`;}
+function reveal(){done=true;const cpu=bad/CORE|0,g=[1234*5678,raw(Math.fround(Math.exp(1.73))),0x3f8a61c4][fault],spot=[7,6,5][Math.random()*3|0],w=(g^(1<<(31-spot)))>>>0;cells[bad].className='x';boxes[cpu].className='bad';
+ el('dbits').hidden=false;const num=x=>x>=1e6||x<1e-3?x.toExponential(2):String(+x.toPrecision(5)),f=b=>fault===0?b.toLocaleString('en-US'):fault===1?num(val(b)):b.toString(16).toUpperCase().padStart(8,'0'),what=['1,234 × 5,678','e to the 1.73','Encrypted block'][fault];el('dt0').innerHTML=`${what}: <b>${f(g)}</b>`;el('dt1').innerHTML=`This core said: <b>${f(w)}</b>`;row('db0',g,-1);row('db1',w,spot);
+ say(`Found it: processor ${cpu+1}, core ${bad%CORE+1}. One flipped bit turned ${f(g)} into ${f(w)}, with no crash and no error message.`);}
+function log(hit){const li=document.createElement('li');if(hit)li.className='x';li.innerHTML=`<span>${name[kind]}, ${runs} run${runs>1?'s':''}${full?'':', with gaps'}</span><b>${hit?'1 failed':'all passed'}</b>`;el('dlog').prepend(li);while(el('dlog').children.length>5)el('dlog').lastChild.remove();}
+function finish(hit){timer=0;el('dgo').disabled=false;el('dnew').disabled=false;log(hit);if(hit)return reveal();
+ const left=name.filter((_,i)=>i!==kind&&!clear.has(i)).map(t=>t.toLowerCase());if(full&&runs===100)clear.add(kind);
+ say(!full?`All passed, but the pipeline was mostly idle, so nothing was stressed. A weak spot can hide like this for a long time. Pack the pipeline full and run it again.`:runs===1?`All passed, but one run proves little: this fault shows up only about 1 time in 10. Try 10 or 100 runs.`:runs===10?`All passed. Either the fault is somewhere else, or it stayed hidden. Try ${left.length?`the ${left.join(' or ')} test`:'this test again'}, or raise the runs to 100.`:`All passed 100 runs, so ${name[kind].toLowerCase()} math is ruled out. Try the ${left.join(' or ')} test.`.replace('encryption math is','encryption is'));}
+function go(){if(timer)return;if(done)return fresh();const hit=kind===fault&&(full&&runs===100||Math.random()<1-(1-rate())**runs);cells.forEach(c=>c.className='');el('dgo').disabled=el('dnew').disabled=true;say(`Running the ${name[kind].toLowerCase()} test, ${runs} time${runs>1?'s':''} on each of ${N} cores…`);
+ if(calm){cells.forEach(c=>c.className='p');return finish(hit);}const T=runs===1?900:runs===10?1500:2400,t0=performance.now();let k=0;
+ const f=t=>{const m=Math.min(N,Math.max(0,Math.floor((t-t0)/T*N)));for(;k<m;k++)cells[k].className='p';for(let j=k;j<Math.min(N,k+6);j++)cells[j].className='n';if(k<N)timer=requestAnimationFrame(f);else finish(hit);};timer=requestAnimationFrame(f);}
+function fresh(){cancelAnimationFrame(timer);timer=0;done=false;clear.clear();bad=Math.random()*N|0;fault=Math.random()*3|0;cells.forEach(c=>c.className='');boxes.forEach(b=>b.className='');el('dlog').innerHTML='';el('dbits').hidden=true;el('dgo').textContent='Run the test';say(`${CPU} processors, ${N} cores, all looking normal. One is faulty, and it fails only one kind of test. Pick a test and run it.`);}
+el('dgo').onclick=()=>{if(done){fresh();return;}go();const w=()=>{if(timer)return requestAnimationFrame(w);el('dgo').textContent=done?'Play again':'Run the test';};w();};
+el('dnew').onclick=fresh;
+for(const b of document.querySelectorAll('#dkind button'))b.onclick=()=>{kind=+b.dataset.k;for(const o of document.querySelectorAll('#dkind button'))o.setAttribute('aria-pressed',o===b);};
+for(const b of document.querySelectorAll('#druns button'))b.onclick=()=>{runs=+b.dataset.r;for(const o of document.querySelectorAll('#druns button'))o.setAttribute('aria-pressed',o===b);odds();};
+function pipe(){let h='';for(let u=0;u<4;u++)for(let t=0;t<32;t++){const on=full||(t*7+u*11+(t*t*3+u*5)%13)%10<3;h+=`<i class="${on?'b'+(t+u)%4:''}"></i>`;}el('dpipe').innerHTML=h;el('dpt').textContent=full?'Four execution units over 32 cycles. Every slot is busy, with no empty cycle.':'Four execution units over 32 cycles. Most slots are empty, so most circuits rest.';}
+for(const b of document.querySelectorAll('#dload button'))b.onclick=()=>{full=b.dataset.l==='1';for(const o of document.querySelectorAll('#dload button'))o.setAttribute('aria-pressed',o===b);pipe();odds();};
+pipe();odds();fresh();
+}</script>
+<script>{
+const pick=document.getElementById('demo'),ids=['merge','jvector','numpy','dcdiag','research','flight'];
+const show=id=>{pick.value=id;for(const i of ids)document.getElementById(i).hidden=i!==id;};
+const byHash=()=>{const id=location.hash.slice(1);if(!ids.includes(id))return;show(id);pick.closest('.pick').scrollIntoView();};
+pick.onchange=()=>{show(pick.value);try{history.replaceState(null,'','#'+pick.value);}catch(e){}};
+for(const a of document.querySelectorAll('a[href="#merge"],a[href="#jvector"],a[href="#numpy"],a[href="#dcdiag"],a[href="#research"],a[href="#flight"]'))a.onclick=e=>{e.preventDefault();show(a.hash.slice(1));try{history.replaceState(null,'',a.hash);}catch(e){}pick.closest('.pick').scrollIntoView();pick.focus({preventScroll:true});};
+addEventListener('hashchange',byHash);byHash();
 }</script>
 </body></html>
