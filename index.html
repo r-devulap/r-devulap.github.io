@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raghuveer Devulapalli</title>
+<meta name="description" content="Senior Staff Software Engineer at IBM, creator of x86-simd-sort and NumPy maintainer. SIMD and CPU performance work, with links to the code.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1819);--ink:light-dark(#102324,#e6f0ef);--soft:light-dark(#4a5f60,#a5b9b8);--line:light-dark(#c9d6d5,#2b4243);--hero:light-dark(#075a60,#063f44);--tint:light-dark(#ffe9a8,#3a3212);--hot:light-dark(#c73a28,#ff8a75);--link:light-dark(#075a60,#7fd3d0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3,p,ul,dl,dd{margin:0}h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,42px);margin-bottom:28px}h3{font-size:21px;line-height:1.25}
+p,li{max-width:68ch}a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--hero);color:#fff;padding-top:14px;padding-bottom:32px}.hero a{color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:0 22px;margin-bottom:clamp(20px,4vw,48px)}nav a{padding:10px 0;text-decoration:none;font-weight:600;font-size:16px}nav a:hover{text-decoration:underline}
+.hero h1{font-size:clamp(34px,5.4vw,52px)}.lead{font-size:clamp(18px,2vw,21px);margin-top:14px;max-width:60ch}
+.go{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:14px}.go a{padding:8px 0;font-weight:600;overflow-wrap:anywhere}
+#net{display:block;width:100%;height:clamp(250px,36vw,370px);margin-top:18px}
+.cap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:10px}.cap p{font-size:15px}
+button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:6px;background:#ffd23f;color:#102324;cursor:pointer}button:hover{background:#ffe27a}
+</style>
+<header class="band hero"><div class="in">
+<nav aria-label="Sections"><a href="#results">Results</a><a href="#projects">Open source</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+<h1>Raghuveer Devulapalli</h1>
+<p class="lead">I make databases, AI and scientific software run faster on modern CPUs. Senior Staff Software Engineer at IBM, creator of x86-simd-sort and NumPy maintainer.</p>
+<div class="go"><a href="https://github.com/r-devulap">GitHub</a><a href="https://www.linkedin.com/in/raghuveer-devulapalli-27685917/">LinkedIn</a><a href="mailto:devulapalli.raghuveer@gmail.com">devulapalli.raghuveer@gmail.com</a></div>
+<svg id="net" role="img" aria-label="Eight numbers enter a sorting network on the left and leave in order on the right"></svg>
+<div class="cap"><p>A sorting network: 19 compare-and-swaps in 6 steps, whatever the input. With no branches to predict, each step suits SIMD min and max instructions.</p><button id="mix" type="button">Shuffle the input</button></div>
+</div></header>
+
+<style>
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 28px;padding:13px 0;border-top:1px solid var(--line);align-items:center}
+.row span{color:var(--soft);font-size:15px;display:block}.bar{display:flex;align-items:center;gap:12px}
+.bar i{height:24px;background:var(--hot);flex:none;min-width:3px}.bar b{font-size:22px;font-weight:800;white-space:nowrap}
+.note{font-size:15px;color:var(--soft);margin-top:20px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="results"><div class="in"><h2>Measured speedups in widely used software</h2>
+<div id="bars"></div>
+<p class="note">Each figure is relative to the code it replaced, except the sorting figures, which are relative to C++ <code>std::sort</code> on random data with AVX-512. Results vary with hardware and data.</p>
+</div></section>
+
+<style>
+.tint{background:var(--tint)}.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px}.duo p{margin-top:8px}
+.big{grid-column:1/-1}.big h3{font-size:clamp(26px,3.4vw,36px);font-weight:800}.big p{font-size:19px}
+@media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band tint" id="projects"><div class="in"><h2>Open source</h2><div class="duo">
+<article class="big"><h3><a href="https://github.com/numpy/x86-simd-sort">x86-simd-sort</a></h3><p>I created and lead this C++ library for sorting with AVX-512 and AVX2. It covers quicksort, nth-element, top-k, index sort and key-value sort, and picks the best instruction set at run time.</p><p>Its optimizations have been adopted by <a href="https://github.com/numpy/numpy/pull/22315">NumPy</a>, <a href="https://github.com/pytorch/pytorch/pull/127936">PyTorch</a> and <a href="https://github.com/openjdk/jdk/pull/14227">OpenJDK</a>.</p></article>
+<article><h3><a href="https://github.com/numpy/numpy/pulls?q=is%3Apr+author%3Ar-devulap+is%3Aclosed">NumPy</a></h3><p>As a maintainer, I lead x86 SIMD work: math kernels, run-time dispatch, sorting, and the integration of Intel's short vector math library, which made half-precision functions up to 140x faster.</p></article>
+<article><h3><a href="https://github.com/datastax/jvector">JVector</a></h3><p>I led the <a href="https://github.com/datastax/jvector/pull/668">port of its vector search kernels</a> from Java's Panama API to C++ with Google Highway, covering x86 and Arm.</p></article>
+<article><h3>PostgreSQL and Valkey</h3><p>SIMD work on checksums, CRC32C and bit counting, developed with the upstream communities.</p></article>
+<article><h3>ONNX Runtime, glibc and Pixman</h3><p>A <a href="https://github.com/microsoft/onnxruntime/pull/20612">tanh kernel</a> up to 40% faster in ONNX Runtime, a new 512-bit string search for glibc, and 1.7x faster alpha compositing in Pixman.</p></article>
+</div></div></section>
+
+<style>
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:10px 40px;padding:28px 0;border-top:3px solid var(--ink)}
+.job>p{font-weight:600}.job ul{padding-left:20px;margin-top:12px}.job li{margin-bottom:9px}.org{color:var(--soft)}
+@media(max-width:700px){.job{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="experience"><div class="in"><h2>Experience</h2>
+<div class="job"><p>February 2026 to present</p><div><h3>Senior Staff Software Engineer</h3><p class="org">IBM, DataStax Vector Engineering, Hyderabad</p><ul>
+<li>Lead performance engineering for vector databases.</li>
+<li>Delivered 25–35% faster SIMD kernels in JVector by moving them to Google Highway.</li>
+<li>Built SIMD acceleration for AVX-512, AVX2, SSE4.2, NEON and SVE, with index construction up to 25.5% faster on 10-million-vector datasets.</li></ul></div></div>
+<div class="job"><p>June 2017 to September 2025</p><div><h3>Senior Staff Cloud Software Engineer</h3><p class="org">Intel, Software and Advanced Technology Group, Hillsboro, Oregon</p><ul>
+<li>Led four engineers improving PostgreSQL and Valkey on Intel platforms, working closely with the AWS RDS and ElastiCache teams.</li>
+<li>Led Intel's open source collaboration with NumPy, representing the community's needs inside the company.</li>
+<li>Doubled logistic regression training speed and made scikit-learn K-means 1.3x faster through NumPy kernel work.</li>
+<li>Founding member and largest contributor to <a href="https://www.intel.com/content/www/us/en/download/15951/intel-processor-diagnostic-tool.html">Intel DCDiag</a>, which finds CPUs that silently produce wrong results. Wrote several hundred tests with hardware architects; it is used in Intel manufacturing and by major cloud providers.</li>
+<li>Received the 2021 Intel Achievement Award, the company's top individual honor, for DCDiag.</li></ul></div></div>
+<div class="job"><p>July 2014 to June 2017</p><div><h3>Software Engineer</h3><p class="org">Intel, Computational Imaging Technology, Hillsboro, Oregon</p><ul>
+<li>Built C++ and Python software that analyzed about a million images a week, including feature extraction, pattern matching, distortion correction and stitching.</li></ul></div></div>
+</div></section>
+
+<style>.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px}.edu p{margin-top:6px}.skills{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 28px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}dt{font-weight:600}@media(max-width:700px){.edu{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:12px}}</style>
+<section class="band" id="education" style="padding-top:0"><div class="in"><h2>Education and skills</h2><div class="edu">
+<div><h3>Ph.D., Industrial and Systems Engineering</h3><p>University of Minnesota, 2014. Research in geometric algorithms for resource allocation and facility location.</p></div>
+<div><h3>M.S., Aerospace Engineering</h3><p>University of Minnesota, 2011</p></div>
+<div><h3>B.Tech., Aerospace Engineering</h3><p>Indian Institute of Technology, Kharagpur, 2009</p></div></div>
+<dl class="skills"><dt>Languages</dt><dd>C, C++, x86 assembly, Python, Java</dd><dt>SIMD</dt><dd>AVX-512, AVX2, SSE4.2, NEON, SVE, Google Highway</dd><dt>Tools</dt><dd>VTune, perf, gdb, GitHub Copilot</dd></dl>
+</div></section>
+
+<footer class="band hero" id="contact" style="padding-top:clamp(40px,6vw,72px)"><div class="in"><h2 style="margin:0">Get in touch</h2><p class="lead">Based in Hyderabad, India. Email is the best way to reach me.</p>
+<div class="go"><a href="mailto:devulapalli.raghuveer@gmail.com">devulapalli.raghuveer@gmail.com</a><a href="https://www.linkedin.com/in/raghuveer-devulapalli-27685917/">LinkedIn</a><a href="https://github.com/r-devulap">GitHub</a></div></div></footer>
+
+<script>{
+const pg='https://www.postgresql.org/message-id/';
+const data=[
+['Single-precision math functions','NumPy, with Intel SVML',32,'32x','https://github.com/numpy/numpy/pull/19478'],
+['16-bit integer sort','NumPy',16,'about 16x','https://github.com/numpy/numpy/pull/22315'],
+['Double-precision math functions','NumPy, with Intel SVML',14,'14x','https://github.com/numpy/numpy/pull/19478'],
+['64-bit sort','NumPy',10,'about 10x','https://github.com/numpy/numpy/pull/22315'],
+['CRC32C','PostgreSQL',3,'3x',pg+'PH8PR11MB828644925A421E20A2845B23FBD32@PH8PR11MB8286.namprd11.prod.outlook.com'],
+['Page checksums','PostgreSQL',2,'2x',pg+'flat/CA%2BYyo5RihTRUdUdanuNYhjQeXQY6412FWjzaxJAQR5MGX83=EQ@mail.gmail.com'],
+['String search (strstr)','glibc',2,'up to 2x','https://inbox.sourceware.org/libc-alpha/20220526202209.1382238-1-raghuveer.devulapalli@intel.com/'],
+['Bit counting','PostgreSQL',1.46,'1.46x',pg+'flat/BL1PR11MB5304097DF7EA81D04C33F3D1DCA6A@BL1PR11MB5304.namprd11.prod.outlook.com'],
+['Bit counting','Valkey',1.27,'1.27x','https://github.com/valkey-io/valkey/pull/2213']];
+document.getElementById('bars').innerHTML=data.map(([n,p,v,t,u])=>`<div class="row"><div><a href="${u}">${n}</a><span>${p}</span></div><div class="bar"><i style="width:${v/32*72}%"></i><b>${t}</b></div></div>`).join('');
+
+const layers=[[[0,1],[2,3],[4,5],[6,7]],[[0,2],[1,3],[4,6],[5,7]],[[1,2],[5,6]],[[0,4],[1,5],[2,6],[3,7]],[[2,4],[3,5]],[[1,2],[3,4],[5,6]]];
+const svg=document.getElementById('net');let vals=[62,17,91,38,8,75,29,54];
+const mixc=t=>`rgb(255,${Math.round(226-t*124)},${Math.round(110-t*22)})`;
+function draw(){
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const pad=38,y=i=>18+i*(H-36)/7,step=(W-2*pad)/6,sorted=[...vals].sort((a,b)=>a-b);
+ const a=[...vals],path=new Map(vals.map((v,i)=>[v,`M${pad} ${y(i)}`]));let guides='';
+ layers.forEach((L,k)=>{
+  const x0=pad+k*step+step*.16,x1=pad+(k+1)*step-step*.16,m=(x0+x1)/2;
+  L.forEach(([p,q],j)=>{
+   const gx=m+(j%4-(L.length-1)/2)*step*.07;
+   guides+=`<path d="M${gx} ${y(p)}V${y(q)}" stroke="#fff" stroke-opacity=".32" stroke-width="2"/><circle cx="${gx}" cy="${y(p)}" r="3" fill="#fff" fill-opacity=".5"/><circle cx="${gx}" cy="${y(q)}" r="3" fill="#fff" fill-opacity=".5"/>`;
+   if(a[p]>a[q]){const go=(v,s,e)=>path.set(v,path.get(v)+`L${x0} ${y(s)}C${m} ${y(s)} ${m} ${y(e)} ${x1} ${y(e)}`);
+    go(a[p],p,q);go(a[q],q,p);[a[p],a[q]]=[a[q],a[p]];}
+  });
+ });
+ const w=Math.max(5,Math.min(11,H/36));let lines='',text='';
+ a.forEach((v,i)=>{const c=mixc(sorted.indexOf(v)/7);
+  lines+=`<path d="${path.get(v)}L${W-pad} ${y(i)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  const t=(x,yy,an)=>`<text x="${x}" y="${yy+6}" text-anchor="${an}" fill="#fff" font-size="17" font-weight="600">${v}</text>`;
+  text+=t(pad-10,y(vals.indexOf(v)),'end')+t(W-pad+10,y(i),'start');});
+ svg.innerHTML=lines+guides+text;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+document.getElementById('mix').addEventListener('click',()=>{const s=new Set();while(s.size<8)s.add(1+Math.floor(Math.random()*99));vals=[...s];draw();});
+}</script>
+</body></html>
