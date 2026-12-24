@@ -46,7 +46,7 @@ button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:0 20px
 <header class="band hero"><div class="in">
 <nav aria-label="Sections"><a href="#results">Results</a><a href="#projects">Open source</a><a href="#experience">Experience</a><a class="wide" href="#demos">Demos</a><a class="wide" href="#publications">Publications</a><a class="wide" href="#education">Education</a><a href="#contact">Contact</a><a class="cv" href="Raghuveer-Devulapalli-CV.pdf" download>Download CV (PDF)</a></nav>
 <h1>Raghuveer Devulapalli</h1>
-<p class="lead">I make databases, AI and scientific software run faster on modern CPUs. Senior Staff Software Engineer at IBM and SIMD lead for JVector, creator of x86-simd-sort and NumPy maintainer. Winner, with the DCDiag team, of the 2021 Intel Achievement Award, Intel's top honor. Ph.D. from the University of Minnesota and B.Tech. from IIT Kharagpur.</p>
+<p class="lead">I make databases, AI and scientific software <strong>run faster on modern CPUs</strong>. Senior Staff Software Engineer at IBM and <strong>SIMD lead for JVector</strong>, <strong>creator of x86-simd-sort</strong> and <strong>NumPy maintainer</strong>. Winner, with the DCDiag team, of the <strong>2021 Intel Achievement Award</strong>, Intel's top honor. <strong>Ph.D.</strong> from the University of Minnesota and B.Tech. from <strong>IIT Kharagpur</strong>.</p>
 <div class="go"><a href="https://github.com/r-devulap">GitHub</a><a href="https://www.linkedin.com/in/raghuveer-devulapalli-27685917/">LinkedIn</a><a href="mailto:devulapalli.raghuveer@gmail.com">devulapalli.raghuveer@gmail.com</a></div>
 <div class="hl"><div><b><small>about </small>16x</b><span>faster <a href="https://github.com/numpy/numpy/pull/22315">16-bit sorting in NumPy</a>, with AVX-512</span></div><div><b>57%</b><span>less JVector index build time from <a href="https://github.com/datastax/jvector/pull/681">removing lock contention</a></span></div><div><b>3x</b><span>faster CRC32C checksums in PostgreSQL</span></div><div><b>30 million</b><span>developers served by NumPy and OpenJDK, which ship x86-simd-sort (<a href="#projects">estimate</a>)</span></div></div>
 </div></header>
@@ -64,7 +64,7 @@ button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:0 20px
 <section class="band" id="results"><div class="in"><h2>Measured speedups in widely used software</h2>
 <div id="bars"></div>
 <p class="basis">Each figure compares with the code it replaced, with a few exceptions listed below.</p>
-<details class="more"><summary>How these were measured</summary><p class="note">Each figure is relative to the code it replaced, with three exceptions. The 16-bit and 64-bit sorts are relative to C++ <code>std::sort</code>, int8 search to the same vectors stored as float32, and the Graviton results to JVector's Panama backend when Arm support was released, on 1-million-vector datasets. The int8 figure is from 176,582 embeddings with 1,024 dimensions. The exp and log figures are with AVX-512. All sorting figures are for random data with AVX-512, and the 32-bit range covers int32, uint32 and float32. The two JVector index build figures are separate changes, both on 1 million OpenAI vectors: removing lock contention was measured with the C++ backend on an AWS x8i.24xlarge, and the move from Java to C++ on an x8i.8xlarge. Results vary with hardware and data.</p></details>
+<details class="more"><summary>How these were measured</summary><p class="note">Each figure is relative to the code it replaced, with three exceptions. The 16-bit and 64-bit sorts are relative to C++ <code>std::sort</code>, int8 search to the same vectors stored as float32, and the Graviton results to JVector's Panama backend when Arm support was released, on 1-million-vector datasets. The int8 figure is from 176,582 embeddings with 1,024 dimensions. The NumPy figures are all with AVX-512, and sorting is on random data: about 16x for 16-bit, 11–14x for 32-bit and 10x for 64-bit. The SVML figure is the average across its float32 functions; float64 averages 14x. The two JVector index build figures are separate changes, both on 1 million OpenAI vectors: removing lock contention was measured with the C++ backend on an AWS x8i.24xlarge, and the move from Java to C++ on an x8i.8xlarge. Results vary with hardware and data.</p></details>
 </div></section>
 
 <style>
@@ -326,7 +326,7 @@ button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:0 20px
 .trD{padding:0 max(5vw,16px)}.trD svg{max-width:1180px;margin:auto}.trD path{fill:none;stroke-linecap:round}.trD .gr{stroke:var(--line);stroke-width:2;stroke-dasharray:2 9}.trD .fl{stroke:var(--link);stroke-width:4}.trD .pt{stroke:var(--link);stroke-width:14}.trD .now{stroke:var(--hot);stroke-width:18}
 section.band{padding-top:clamp(64px,9vw,128px);padding-bottom:clamp(64px,9vw,128px)}
 h2{margin-bottom:clamp(32px,4vw,52px)}
-header.hero{padding-bottom:clamp(44px,6vw,80px)}header .lead{margin-top:22px}header .go{margin-top:26px}
+header.hero{padding-bottom:clamp(44px,6vw,80px)}header .lead{margin-top:22px;color:rgba(255,255,255,.88)}header .lead strong{font-weight:800;color:#ffe9a8}header .go{margin-top:26px}
 .hl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 36px;margin-top:clamp(36px,4.5vw,60px);padding-top:clamp(28px,3.5vw,44px);border-top:1px solid rgba(255,255,255,.3)}.hl b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1.05;color:#ffd23f}.hl small{font-size:16px}.hl span{display:block;font-size:15px;line-height:1.4;margin-top:8px}@media(max-width:900px){.hl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #demos{padding-bottom:clamp(28px,3.5vw,44px)}#demos .pick{margin-top:0;padding-top:0;border:0;gap:18px}
 section#merge{padding-top:0;padding-bottom:clamp(56px,7vw,96px)}
@@ -369,16 +369,15 @@ const data=[
 ['CRC32C',3,'3x',pg+'PH8PR11MB828644925A421E20A2845B23FBD32@PH8PR11MB8286.namprd11.prod.outlook.com'],
 ['Page checksums',2,'2x',pg+'flat/CA%2BYyo5RihTRUdUdanuNYhjQeXQY6412FWjzaxJAQR5MGX83=EQ@mail.gmail.com'],
 ['Bit counting',1.46,'1.46x',pg+'flat/BL1PR11MB5304097DF7EA81D04C33F3D1DCA6A@BL1PR11MB5304.namprd11.prod.outlook.com']]],
-['NumPy: x86-simd-sort and math kernels',[
-['16-bit sort',16,'about 16x','https://github.com/numpy/numpy/pull/22315'],
-['32-bit sort',12.5,'11–14x','https://github.com/numpy/numpy/pull/20133'],
-['64-bit sort',10,'about 10x','https://github.com/numpy/numpy/pull/22315'],
-['float32 log',7.64,'7.6x','https://github.com/numpy/numpy/pull/13134'],
-['float32 exp',7.25,'7.3x','https://github.com/numpy/numpy/pull/13134']]],
+['NumPy',[
+['Math functions with SVML, float32 average',32,'32x','https://github.com/numpy/numpy/pull/19478'],
+['Sorting with x86-simd-sort, 16 to 64-bit',16,'10–16x','https://github.com/numpy/numpy/pull/22315'],
+['Mandelbrot set',3.5,'3.5x','https://github.com/numpy/numpy/pull/15408'],
+['K-means clustering in scikit-learn',1.3,'1.3x','https://github.com/numpy/numpy/pull/14867']]],
 ['More projects',[
 ['glibc string search (strstr)',2,'up to 2x','https://inbox.sourceware.org/libc-alpha/20220526202209.1382238-1-raghuveer.devulapalli@intel.com/'],
 ['oneDAL random forest and extra trees, 16 threads, using x86-simd-sort',1.39,'up to 1.39x','https://github.com/uxlfoundation/oneDAL/pull/4074']]]];
-document.getElementById('bars').innerHTML=data.map(([g,rows])=>`<div><h3>${g}</h3>${rows.map(([n,v,t,u])=>`<div class="row"><a href="${u}">${n}</a><i style="width:${v/16*100}%"></i><b>${t}</b></div>`).join('')}</div>`).join('');
+document.getElementById('bars').innerHTML=data.map(([g,rows])=>`<div><h3>${g}</h3>${rows.map(([n,v,t,u])=>`<div class="row"><a href="${u}">${n}</a><i style="width:${v/32*100}%"></i><b>${t}</b></div>`).join('')}</div>`).join('');
 
 // Bitonic merge of four sorted 4-lane vectors: pairs first, then the two runs of eight.
 const steps=[],flip=(n)=>{const L=[];for(let b=0;b<16;b+=n)for(let i=0;i<n/2;i++)L.push([b+i,b+n-1-i]);steps.push(L);},half=d=>{const L=[];for(let i=0;i<16;i++)if(!(i&d))L.push([i,i+d]);steps.push(L);};
