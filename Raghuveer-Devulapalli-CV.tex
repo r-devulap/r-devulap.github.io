@@ -1,0 +1,202 @@
+% LaTeX Curriculum Vitae Template
+%
+% Copyright (C) 2004-2009 Jason Blevins <jrblevin@sdf.lonestar.org>
+% http://jblevins.org/projects/cv-template/
+%
+% You may use use this document as a template to create your own CV
+% and you may redistribute the source code freely. No attribution is
+% required in any resulting documents. I do ask that you please leave
+% this notice and the above URL in the source code if you choose to
+% redistribute this file.
+
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{url}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% Set your name here
+\def\name{Raghuveer Devulapalli}
+
+\geometry{verbose,tmargin=0.8cm,bmargin=1.55cm,lmargin=1.4cm,rmargin=1.6cm}
+
+% Custom section fonts
+\usepackage{sectsty}
+\sectionfont{\rmfamily\mdseries\Large}
+\subsectionfont{\rmfamily\mdseries\itshape\large}
+
+% Tighter spacing, so the resume fits on two pages
+\setlist[itemize]{itemsep=1.2pt,parsep=0pt,topsep=2pt}
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.4ex plus .4ex minus .2ex}{.3ex}{\normalfont\normalsize\bfseries}}
+\renewcommand\section{\@startsection{section}{1}{\z@}{2ex plus .5ex minus .5ex}{.9ex}{\rmfamily\mdseries\Large}}
+\makeatother
+
+% Don't indent paragraphs.
+\setlength\parindent{0em}
+
+%% Make lists without bullets
+\renewenvironment{enumerate}{
+  \begin{list}{}{
+    \setlength{\leftmargin}{1.0em}
+  }
+}{
+  \end{list}
+}
+
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\begin{document}
+\date{}
+\pagestyle{fancy}
+\lhead{}
+\chead{}
+\rhead{}
+\lfoot{\bfseries Raghuveer Devulapalli }
+\cfoot{}
+\rfoot{Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.0pt}
+\renewcommand{\footrulewidth}{0.1pt}
+\thispagestyle{fancy}
+
+{\centering\LARGE \name\par}
+
+\vspace{0.05in}
+
+\begin{tabular*}{1\textwidth}{@{\extracolsep{\fill} } l r }
+  Hyderabad, India&  \href{mailto:devulapalli.raghuveer@gmail.com}{\ttfamily devulapalli.raghuveer@gmail.com}\\
+  \href{https://github.com/r-devulap}{https://github.com/r-devulap} & \href{https://r-devulap.github.io}{r-devulap.github.io} $|$ \href{https://www.linkedin.com/in/raghuveer-devulapalli-27685917/}{LinkedIn} \\
+\end{tabular*}
+
+\rule{\textwidth}{.4mm}
+\section*{\centering {Summary of Qualifications}}
+\begin{itemize}
+  \setlength{\itemsep}{1.2pt}
+  \setlength{\parskip}{0pt}
+  \setlength{\parsep}{0pt}
+
+\item \textbf{Senior Staff Software Engineer} at IBM, leading performance engineering for vector databases with deep expertise in \textbf{x86 micro-architecture}, \textbf{SIMD optimization}, and \textbf{8+ years} of open source contributions.
+
+\item \textbf{\hyperref[par:AWS]{Led}} a cross-functional team of 4 engineers in delivering x86 performance optimizations for critical AWS data services PostgreSQL and Valkey.
+
+\item \textbf{\hyperref[par:numpy]{Core contributor}} and \textbf{maintainer} for NumPy's x86 performance optimization initiatives, implementing SIMD enhancements and architectural improvements across Python's core scientific computing library with \textbf{1 billion+} monthly downloads.
+
+\item \textbf{\hyperref[par:simdsort]{Founder}} and \textbf{lead author} of \href{https://github.com/numpy/x86-simd-sort}{\underline{\textbf{x86-simd-sort}}}, a high-performance C++ sorting library for x86 architecture.
+
+\item \hyperref[par:dcdiag]{2021 \textbf{Intel Achievement Award} winner with the DCDiag team} -- Intel's top honor, for exceptional contributions driving significant business impact.
+
+\item \textbf{\hyperref[sec:ed]{Ph.D. in Industrial and Systems Engineering}} from University of Minnesota - Twin Cities, leading research in geometric algorithms with expertise in geographic resource allocation and facility location problems.
+
+\item {\bfseries{Coding skills}}: C, C++, x86 assembly, Python, Java. {\bfseries{SIMD}}: AVX-512, AVX2, SSE4.2, NEON, SVE, Google Highway, Java Panama Vector API. {\bfseries{Tools}}: gdb, VTune, perf, and GenAI tools like Copilot.
+
+\end{itemize}
+
+\section*{\centering{Work Experience}}
+\begin{enumerate}
+\item {\bfseries Senior Staff Software Engineer} \\
+DataStax Vector Engineering, IBM, Hyderabad, India \hfill {\textit{February 2026 - Present}}
+
+\paragraph*{Vector Database Performance Engineering: SIMD lead for \href{https://github.com/datastax/jvector}{JVector}}
+\label{vectorDB}
+\begin{itemize}
+\item Led JVector's \href{https://github.com/datastax/jvector/pull/668}{migration} from Java Panama to Google Highway SIMD, using data-driven analysis to deliver \textbf{17-32\%} faster distance kernels and \textbf{24-26\%} faster index builds on 1M-vector datasets.
+
+\item Architected and implemented cross-platform SIMD acceleration for x86 (AVX-512, AVX2, SSE4.2) and Arm (NEON, SVE, SVE2), reducing ANN query latency by up to \textbf{40\%} and index build time by up to \textbf{29\%} on \href{https://github.com/datastax/jvector/pull/723}{AWS Graviton}.
+
+\item \href{https://github.com/datastax/jvector/pull/681}{Removed lock contention} in vector serialization, cutting index build time by a further \textbf{57\%} on 1M OpenAI embeddings on a high-core-count server.
+
+\item Added native \href{https://github.com/datastax/jvector/pull/709}{int8 vectors}, giving \textbf{3.6x} the queries per second of float32 with a \textbf{3.6x} smaller index at matching recall.
+\end{itemize}
+
+\vspace{0.5em}
+
+\item {\bfseries Senior Staff Cloud Software Engineer} \\
+Software \& Advanced Technology Group, Intel Corporation, Hillsboro, USA \hfill {\textit{June 2017 - Sept 2025}}
+
+\paragraph*{High-Performance SIMD Kernel Engineering for AI}
+\label{par:AI}
+\begin{itemize}
+    \item \href{https://github.com/microsoft/onnxruntime/pull/22952}{Optimized} onnxruntime's AVX-VNNI QGEMV inner kernel through efficient register usage and deeper loop unrolling techniques, improving single-threaded performance by \textbf{30\%}.
+
+    \item \href{https://github.com/numpy/numpy/pull/13134}{Engineered} highly optimized and accurate AVX2/AVX-512 float32 \textit{exp} and \textit{log} kernels using first-principles floating-point algorithm design, delivering up to \textbf{2}x faster performance in critical machine learning workloads.
+
+    \item Ported the \textit{tanh} activation function from the Intel SVML library and \href{https://github.com/microsoft/onnxruntime/pull/20612}{proposed} it to onnxruntime, with up to {\bfseries{40\%}} faster execution.
+\end{itemize}
+
+\paragraph*{Technical Leader \& Architect: PostgreSQL and Valkey for AWS services}
+\label{par:AWS}
+\begin{itemize}
+    \item Led a team of 4 engineers to drive performance improvements in PostgreSQL and Valkey ecosystems, while working closely with AWS RDS and ElastiCache teams.
+    \item Identified strategic opportunities, and set the technical direction for these work-streams with the goal to improve their performance on Intel platforms.
+    \item Improved PostgreSQL performance by adding SIMD optimizations, delivering \textbf{46\%} faster \href{https://tinyurl.com/me8huwap}{bitcount}, \textbf{3x} faster \href{https://tinyurl.com/bdewcxj5}{CRC32C} computations and \textbf{2x} faster \href{https://tinyurl.com/bd4bc6cx}{checksum} operations, and proposed a \textbf{27\%} faster \href{https://github.com/valkey-io/valkey/pull/2213}{bitcount} for Valkey.
+    \item Led \href{https://tinyurl.com/4kaysjmm}{efforts} to use x86-simd-sort in PostgreSQL, with early results showing \textbf{15\%} faster ORDER BY queries and \textbf{10\%} faster PGVector HNSW index builds.
+\end{itemize}
+
+\paragraph*{\href{https://github.com/numpy/numpy}{NumPy}: Maintainer and contributor}
+\label{par:numpy}
+\begin{itemize}
+    \item Led Intel's open source collaboration strategy with NumPy, bridging corporate and community interests by shepherding internal open sourcing processes and advocating for NumPy community needs within Intel.
+
+    \item \href{https://github.com/numpy/numpy/pulls?q=is\%3Apr+author\%3Ar-devulap+is\%3Aclosed}{Led} x86 SIMD optimization efforts for NumPy, developing and maintaining AVX-512/AVX2 math kernels, enabling automatic runtime selection of optimal instruction sets and delivering measurable performance improvements.
+
+    \item Engineered vectorized SIMD math kernels for transcendental functions (\textit{\href{https://github.com/numpy/numpy/pull/13134}{exp, log}, \href{https://github.com/numpy/numpy/pull/13368}{sin, cos}}) using first-principles approach, achieving performance improvements of \textbf{3.5x} to \textbf{22.1x} through optimized floating-point algorithms.
+
+    \item \href{https://github.com/numpy/numpy/pull/19478}{Integrated} Intel Short Vector Math (SVML) library into NumPy, which sped up single and double precision floating point math functions by {\bfseries 32x} and {\bfseries 14x} on average, and \href{https://github.com/numpy/numpy/pull/23351}{half precision} by up to {\bfseries 140x} with AVX-512 FP16 on Sapphire Rapids.
+    \item \href{https://github.com/numpy/SVML/pull/2/commits/b4607aa32009d6656f3cb93f6ac1d0ab37629437}{Redesigned table lookup architecture} in AVX512 FP16 SVML hot loops, delivering \textbf{100\%} performance gain through reduced memory access overhead.
+    \item Sped up NumPy \href{https://github.com/numpy/numpy/pull/22315}{sort} and \href{https://github.com/numpy/numpy/pull/24201}{partition} functions on AVX-512 by {\bfseries{8-25x}}, and \href{https://github.com/numpy/numpy/pull/23707}{argsort} by up to {\bfseries{6x}}.
+
+    \item Delivered measurable performance improvements across machine learning benchmarks: \textbf{2x} speedup in logistic regression training, \textbf{1.3x} in sklearn K-means clustering, and \textbf{3.5x} in Mandelbrot set computation.
+\end{itemize}
+
+\paragraph*{\href{https://github.com/numpy/x86-simd-sort}{x86-simd-sort}: Founder and lead author}
+\label{par:simdsort}
+\begin{itemize}
+    \item Creator and maintainer of a comprehensive vectorized sorting library featuring AVX-512/AVX2 optimizations for quicksort, nth-element, topk, index sort, key-value sorting operations, with automatic runtime selection of optimal instruction sets.
+    \item Engineered state-of-the-art vectorized sorting algorithms combining optimal sorting networks, SIMD-based array partitioning, adaptive pivot selection and multi-threading to achieve dramatic \textbf{10-16x} performance gains (relative to C++ STL's {\textit{std::sort}}).
+    \item Optimizations adopted by major open source projects including \href{https://github.com/numpy/numpy/pull/22315}{NumPy}, \href{https://github.com/openjdk/jdk/pull/14227}{OpenJDK}, \href{https://github.com/uxlfoundation/oneDAL/pull/4074}{oneDAL} and \href{https://github.com/alibaba/libgrape-lite}{alibaba/libGrape}, demonstrating broad industry impact.
+\end{itemize}
+
+\paragraph*{Intel \href{https://www.intel.com/content/www/us/en/download/15951/intel-processor-diagnostic-tool.html}{DCDiag}: Founding member and largest contributor}
+\label{par:dcdiag}
+\begin{itemize}
+    \item Core contributor and maintainer of Intel DCDiag, an industry-pioneering software tool designed to identify faulty CPUs with silent data errors (\href{https://www.intel.com/content/www/us/en/content-details/788204/data-center-silent-data-errors-technical-paper.html}{SDE}) or logic bugs.
+    \item Collaborated with hardware architects and validators and created several hundred unique tests aimed at stress-testing specific microarchitectural features to increase the chances of failure.
+    \item Deployed at scale by Intel manufacturing and major cloud service providers to weed out faulty CPUs from their data centers.
+\end{itemize}
+
+\vspace{0.5em}
+
+\item {\bfseries Software Engineer} \hfill {\textit{July 2014 - June 2017}}\\
+Computational Imaging Technology, Intel Corporation, Hillsboro
+\begin{itemize}
+    \item {Member of the team responsible for developing and maintaining an in-house software that automates analysis of images on a massive scale ($\sim$1 million images per week)}.
+    \item {Implemented several image processing algorithms such as feature extraction, pattern matching, distortion correction, image stitching and image quality monitoring in C++ and Python}.
+    \item {Identified systematic bias/patterns through analysis of big data generated from analyzing millions of images}.
+\end{itemize}
+\end{enumerate}
+
+\section*{\centering{Education}}
+\label{sec:ed}
+\begin{enumerate}
+    \item {\bfseries Ph.D. in Industrial and Systems Engineering}  \hfill {\textit{September 2011 - July 2014}}\\
+    University of Minnesota-Twin Cities, Minneapolis, USA
+
+    \item {\bfseries Master of Science in Aerospace Engineering} \hfill {\textit{September 2009 - August 2011}}\\
+    University of Minnesota-Twin Cities, Minneapolis, USA
+
+    \item {\bfseries Bachelor of Technology in Aerospace Engineering}  \hfill {\textit{August 2004 - August 2009}}\\
+    Indian Institute of Technology, Kharagpur, India
+\end{enumerate}
+
+\section*{\centering{Selected Publications}}
+\begin{enumerate}
+   \setlength{\itemsep}{0pt}
+   \item \textbf{R. Devulapalli}, M. Quist, J. G. Carlsson. \emph{Spatial partitioning algorithms for data visualization}. Visualization and Data Analysis, 2014.
+   \item J. G. Carlsson, E. Carlsson, \textbf{R. Devulapalli}. \emph{Balancing workloads of service vehicles over a geographic territory}. IEEE/RSJ IROS, 2013.
+   \item J. G. Carlsson, \textbf{R. Devulapalli}. \emph{Dividing a territory among several facilities}. INFORMS Journal on Computing, 2013.
+\end{enumerate}
+
+\end{document}

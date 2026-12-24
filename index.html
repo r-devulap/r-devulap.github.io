@@ -44,7 +44,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 22px;margin-bottom:clamp(20px,4vw,48px)}na
 button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:0 20px;border:0;border-radius:6px;background:#ffd23f;color:#102324;cursor:pointer}button:hover{background:#ffe27a}
 </style>
 <header class="band hero"><div class="in">
-<nav aria-label="Sections"><a href="#results">Results</a><a href="#projects">Open source</a><a href="#experience">Experience</a><a href="#demos">Demos</a><a href="#publications">Publications</a><a href="#education">Education</a><a href="#contact">Contact</a><a class="cv" href="Raghuveer-Devulapalli-CV.pdf" download>Download CV (PDF)</a></nav>
+<nav aria-label="Sections"><a href="#results">Results</a><a href="#projects">Open source</a><a href="#experience">Experience</a><a class="wide" href="#demos">Demos</a><a class="wide" href="#publications">Publications</a><a class="wide" href="#education">Education</a><a href="#contact">Contact</a><a class="cv" href="Raghuveer-Devulapalli-CV.pdf" download>Download CV (PDF)</a></nav>
 <h1>Raghuveer Devulapalli</h1>
 <p class="lead">I make databases, AI and scientific software run faster on modern CPUs. Senior Staff Software Engineer at IBM and SIMD lead for JVector, creator of x86-simd-sort and NumPy maintainer. Winner, with the DCDiag team, of the 2021 Intel Achievement Award, Intel's top honor. Ph.D. from the University of Minnesota and B.Tech. from IIT Kharagpur.</p>
 <div class="go"><a href="https://github.com/r-devulap">GitHub</a><a href="https://www.linkedin.com/in/raghuveer-devulapalli-27685917/">LinkedIn</a><a href="mailto:devulapalli.raghuveer@gmail.com">devulapalli.raghuveer@gmail.com</a></div>
@@ -91,7 +91,7 @@ button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:0 20px
 <div class="fig"><b>30 million</b><span>developers served by NumPy and OpenJDK, which ship it (estimate)</span></div></article>
 <article class="pj"><h3><small>Maintainer</small><a href="https://github.com/numpy/numpy/pulls?q=is%3Apr+author%3Ar-devulap+is%3Aclosed">NumPy</a></h3>
 <div><p>I lead x86 SIMD work: math kernels such as <a href="https://github.com/numpy/numpy/pull/13134">exp and log</a> and <a href="https://github.com/numpy/numpy/pull/15408">complex arithmetic</a>, run-time dispatch, sorting, and the integration of <a href="https://github.com/numpy/numpy/pull/19478">Intel's short vector math library</a>. This work doubled logistic regression training speed and made scikit-learn K-means 1.3x faster. <a href="#numpy">Try the demo</a></p></div>
-<div class="fig"><b><small>up to </small>140x</b><span>faster half-precision math functions</span></div></article>
+<div class="fig"><b><small>up to </small>140x</b><span>faster half-precision math functions, with <a href="https://github.com/numpy/numpy/pull/23351">AVX-512 FP16</a> on Intel Sapphire Rapids</span></div></article>
 <article class="pj"><h3><small>SIMD lead</small><a href="https://github.com/datastax/jvector">JVector</a></h3>
 <div><p>A vector search engine in Java. I led the <a href="https://github.com/datastax/jvector/pull/668">port of its kernels</a> from Java's Panama API to C++ with Google Highway, then <a href="https://github.com/datastax/jvector/pull/723">extended them to Arm</a>, so a kernel written once runs on both x86 and Arm. I also added <a href="https://github.com/datastax/jvector/pull/709">int8 vectors</a>, which shrink the index 3.6x at matching recall, and <a href="https://github.com/datastax/jvector/pull/681">removed a lock bottleneck</a> that kept index builds from scaling on large servers. <a href="#jvector">Try the demo</a></p>
 <p class="use"><b>Powers vector search in</b> <a href="https://docs.spring.io/spring-ai/reference/2.1/api/vectordbs/apache-cassandra.html">Apache Cassandra</a>, <a href="https://github.com/datastax/cassandra">DataStax Astra DB</a>, <a href="https://docs.arcadedb.com/arcadedb/concepts/vector-search">ArcadeDB</a> and <a href="https://github.com/opensearch-project/opensearch-jvector">OpenSearch</a>, through a plugin started by DataStax</p></div>
@@ -162,7 +162,7 @@ button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:0 20px
 <div class="chip"><div class="lane"><p><b>Query</b> <span id="jq"></span></p><div class="reg" id="g0"></div></div><div class="lane"><p><b>Centroids</b> <span id="jc"></span></p><div class="reg" id="g1"></div></div><div class="lane"><p><b>Subtract, square</b> all 16 at once</p><div class="reg" id="g2"></div></div><div class="lane"><p><b>Add up</b> <span id="ja"></span></p><div class="reg" id="g3"></div></div>
 <p id="jsay"></p>
 <div class="tabs"><div><p><span>One centroid per pass</span><span id="jn0"></span></p><canvas id="jt0" role="img" aria-label="Distance table filled one centroid at a time"></canvas></div><div><p><span id="jk"></span><span id="jn1"></span></p><canvas id="jt1" role="img" aria-label="Distance table filled by packed registers"></canvas></div></div></div>
-<div class="pk"><h3>What it did for search</h3><p>Change in search latency, C++ against Java, from the fastest search setting to the most accurate one:</p><table class="pkt"><thead><tr><th>1 million vectors</th><th>4 per piece<br><span>4 centroids packed</span></th><th>8 per piece<br><span>2 centroids packed</span></th><th>16 per piece<br><span>none packed</span></th></tr></thead><tbody><tr><th>ada-002</th><td>−27% to even</td><td>−18% to even</td><td>−44% to −36%</td></tr><tr><th>OpenAI, 1,536 numbers</th><td>−21% to even</td><td>−12% to even</td><td>−43% to −35%</td></tr><tr><th>Gemma</th><td>−19% to −16%</td><td>−6% to −9%</td><td>−45% to −36%</td></tr></tbody></table><p class="small">Java 25 on an AWS x8i.8xlarge (Intel Granite Rapids). With pieces of 16 nothing is packed: that gain comes from loading the query only once and adding up each register faster.</p></div>
+<div class="pk"><h3>What it did for search</h3><p>Change in search latency, C++ against Java, from the fastest search setting to the most accurate one:</p><table class="pkt"><thead><tr><th>1 million vectors</th><th>4 per piece<br><span>4 centroids packed</span></th><th>8 per piece<br><span>2 centroids packed</span></th><th>16 per piece<br><span>none packed</span></th></tr></thead><tbody><tr><th>ada-002</th><td data-l="4 per piece">−27% to even</td><td data-l="8 per piece">−18% to even</td><td data-l="16 per piece">−44% to −36%</td></tr><tr><th>OpenAI, 1,536 numbers</th><td data-l="4 per piece">−21% to even</td><td data-l="8 per piece">−12% to even</td><td data-l="16 per piece">−43% to −35%</td></tr><tr><th>Gemma</th><td data-l="4 per piece">−19% to −16%</td><td data-l="8 per piece">−6% to −9%</td><td data-l="16 per piece">−45% to −36%</td></tr></tbody></table><p class="small">Java 25 on an AWS x8i.8xlarge (Intel Granite Rapids). With pieces of 16 nothing is packed: that gain comes from loading the query only once and adding up each register faster.</p></div>
 <h3 class="pkh">Earlier test, with pieces of 16</h3>
 <div class="jres" style="margin-top:14px"><div><h3>Top 10 results</h3><table><thead><tr><th>Over&shy;query</th><th>Queries/s, Java</th><th>Queries/s, native</th><th>Speedup</th><th>Latency</th></tr></thead><tbody><tr><th>1x</th><td>8,987</td><td>26,101</td><td>2.9x</td><td>−63%</td></tr><tr><th>2x</th><td>8,361</td><td>21,706</td><td>2.6x</td><td>−60%</td></tr><tr><th>5x</th><td>7,199</td><td>14,364</td><td>2.0x</td><td>−51%</td></tr><tr><th>10x</th><td>5,796</td><td>9,640</td><td>1.7x</td><td>−41%</td></tr></tbody></table></div>
 <div><h3>Top 100 results</h3><table><thead><tr><th>Over&shy;query</th><th>Queries/s, Java</th><th>Queries/s, native</th><th>Speedup</th><th>Latency</th></tr></thead><tbody><tr><th>1x</th><td>5,743</td><td>9,568</td><td>1.7x</td><td>−40%</td></tr><tr><th>2x</th><td>4,174</td><td>5,574</td><td>1.3x</td><td>−28%</td></tr></tbody></table><p class="small" style="margin-top:10px">Overquery is how many extra candidates are fetched and rechecked.</p></div></div>
@@ -317,10 +317,11 @@ button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:0 20px
 
 <style>
 /* whitespace and transitions */
-.tr svg{display:block;width:100%;height:clamp(96px,12vw,180px)}.tr path{vector-effect:non-scaling-stroke}
-.trA{padding-top:clamp(56px,7vw,104px)}.trA path{fill:none;stroke-width:clamp(3px,.45vw,6px)}
+.tr svg{display:block;width:100%;height:clamp(64px,8vw,110px)}.tr path{vector-effect:non-scaling-stroke}
+.trA{padding-top:clamp(40px,5vw,64px)}.trA path{fill:none;stroke-width:clamp(3px,.45vw,6px)}
 .trB path{fill:var(--tint)}
 .trC path{fill:var(--tint)}.trC .hot{fill:#ff8a75}
+.trC svg{height:max(64px,7.4vw)}.trD svg{overflow:visible}
 .trD{padding:0 max(5vw,16px)}.trD svg{max-width:1180px;margin:auto}.trD path{fill:none;stroke-linecap:round}.trD .gr{stroke:var(--line);stroke-width:2;stroke-dasharray:2 9}.trD .fl{stroke:var(--link);stroke-width:4}.trD .pt{stroke:var(--link);stroke-width:14}.trD .now{stroke:var(--hot);stroke-width:18}
 section.band{padding-top:clamp(64px,9vw,128px);padding-bottom:clamp(64px,9vw,128px)}
 h2{margin-bottom:clamp(32px,4vw,52px)}
@@ -343,6 +344,13 @@ section#experience{padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(48px,6v
 .job{padding:clamp(36px,4.2vw,56px) 0;row-gap:18px}.job:last-child{padding-bottom:0}.job li{margin-bottom:15px}.job ul{margin-top:22px}.role{margin-top:20px}
 section#education{padding-top:clamp(48px,6vw,88px)}.edu{gap:40px clamp(36px,5vw,72px)}.edu p{margin-top:12px}.skills{margin-top:clamp(44px,5vw,68px);padding-top:clamp(36px,4vw,52px);row-gap:18px}
 @media(max-width:700px){.skills{row-gap:4px}.skills dd{margin-bottom:18px}}
+/* phones */
+@media(max-width:760px){
+nav{gap:0 16px}nav a{font-size:15px}nav a.wide{display:none}
+.row{grid-template-columns:minmax(0,1fr) 84px;gap:6px 12px}.row a{grid-column:1/-1}
+.ls.dbl{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}
+.pkt thead{display:none}.pkt tr{display:block;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}.pkt th,.pkt th:first-child,.pkt td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;font-size:16px}.pkt tbody th{font-weight:800}.pkt td::before{content:attr(data-l);font-weight:400}
+}
 </style>
 <footer class="band hero" id="contact" style="padding-top:clamp(40px,6vw,72px)"><div class="in"><h2 style="margin:0">Get in touch</h2><p class="lead">Based in Hyderabad, India. Email is the best way to reach me.</p>
 <div class="go"><a href="mailto:devulapalli.raghuveer@gmail.com">devulapalli.raghuveer@gmail.com</a><a href="https://www.linkedin.com/in/raghuveer-devulapalli-27685917/">LinkedIn</a><a href="https://github.com/r-devulap">GitHub</a></div></div></footer>
@@ -368,8 +376,7 @@ const data=[
 ['float32 exp',7.25,'7.3x','https://github.com/numpy/numpy/pull/13134']]],
 ['More projects',[
 ['glibc string search (strstr)',2,'up to 2x','https://inbox.sourceware.org/libc-alpha/20220526202209.1382238-1-raghuveer.devulapalli@intel.com/'],
-['oneDAL random forest and extra trees, 16 threads, using x86-simd-sort',1.39,'up to 1.39x','https://github.com/uxlfoundation/oneDAL/pull/4074'],
-['Valkey bit counting',1.27,'1.27x','https://github.com/valkey-io/valkey/pull/2213']]]];
+['oneDAL random forest and extra trees, 16 threads, using x86-simd-sort',1.39,'up to 1.39x','https://github.com/uxlfoundation/oneDAL/pull/4074']]]];
 document.getElementById('bars').innerHTML=data.map(([g,rows])=>`<div><h3>${g}</h3>${rows.map(([n,v,t,u])=>`<div class="row"><a href="${u}">${n}</a><i style="width:${v/16*100}%"></i><b>${t}</b></div>`).join('')}</div>`).join('');
 
 // Bitonic merge of four sorted 4-lane vectors: pairs first, then the two runs of eight.
